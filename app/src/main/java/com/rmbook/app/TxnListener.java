@@ -9,6 +9,7 @@ import android.util.Log;
 import org.json.JSONObject;
 
 import java.util.Collections;
+import java.util.regex.Pattern;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -27,10 +28,18 @@ public class TxnListener extends NotificationListenerService {
         }
     });
 
+    private static final Pattern MONEY = Pattern.compile("(?i)(rm|myr)\\s*[-+]?\\s*\\d");
+
     @Override
     public void onListenerConnected() {
+        Diag.connected(this, true);
         // the listener runs all day, so it is a good place to make sure the evening reminder is armed
         try { Reminder.schedule(this); } catch (Exception ignored) { }
+    }
+
+    @Override
+    public void onListenerDisconnected() {
+        Diag.connected(this, false);
     }
 
     @Override
@@ -39,11 +48,12 @@ public class TxnListener extends NotificationListenerService {
             if (sbn == null) return;
             String pkg = sbn.getPackageName();
             if (pkg == null || pkg.equals(getPackageName())) return;
+            Diag.seen(this, pkg, sbn.getPostTime());
             if (!Store.getMonitored(this).contains(pkg)) return;
             Notification n = sbn.getNotification();
-            if (n == null || (n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;
+            if (n == null) return;
             Bundle ex = n.extras;
-            if (ex == null) return;
+            if (ex == null) { Diag.log(this, pkg, "", sbn.getPostTime(), "没有内容"); return; }
 
             String title = str(ex.getCharSequence(Notification.EXTRA_TITLE));
             String text = str(ex.getCharSequence(Notification.EXTRA_BIG_TEXT));
@@ -55,11 +65,16 @@ public class TxnListener extends NotificationListenerService {
                 text = sb.toString();
             }
             text = text.trim();
-            if (title.isEmpty() && text.isEmpty()) return;
+            if (title.isEmpty() && text.isEmpty()) { Diag.log(this, pkg, "", sbn.getPostTime(), "没有文字"); return; }
+            // Some apps post each transaction as a "group summary". Keep those when they carry an amount;
+            // a summary that just repeats a transaction is dropped later as a duplicate.
+            if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0 && !MONEY.matcher(title + " " + text).find()) {
+                Diag.log(this, pkg, title, sbn.getPostTime(), "汇总通知，没有金额"); return;
+            }
 
             String sig = title + "|" + text;
             String prev = LAST.put(sbn.getKey(), sig);
-            if (sig.equals(prev)) return;
+            if (sig.equals(prev)) { Diag.log(this, pkg, title, sbn.getPostTime(), "同一条通知更新，跳过"); return; }
 
             JSONObject o = new JSONObject();
             o.put("pkg", pkg);
@@ -68,6 +83,7 @@ public class TxnListener extends NotificationListenerService {
             o.put("text", text);
             o.put("time", sbn.getPostTime());
             Store.appendNotif(this, o);
+            Diag.log(this, pkg, title, sbn.getPostTime(), "已收下");
             MainActivity.onNotifQueued();
         } catch (Throwable t) {
             Log.w(TAG, "notification skipped", t);

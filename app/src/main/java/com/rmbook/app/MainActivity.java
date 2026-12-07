@@ -805,6 +805,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void setReminder(boolean on, int h, int m) { Reminder.set(MainActivity.this, on, h, m); }
         /** Home-screen icon to match the theme. Switched when the app goes to the background, so the screen you are on is not disturbed. */
         @JavascriptInterface public void setAppIcon(String key) { getSharedPreferences("cfg", MODE_PRIVATE).edit().putString("icon_want", key).apply(); }
+        @JavascriptInterface public String listenerDiag() { return Diag.report(MainActivity.this); }
         @JavascriptInterface public int testReminder() { return Reminder.check(MainActivity.this, true); }
         @JavascriptInterface
         public void askPostNotif() {

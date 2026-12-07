@@ -226,6 +226,7 @@
   const PROMO = /(cashback up to|up to rm|promo|voucher|\bwin\b|\boffer|\bdeal|% off|discount|diskaun|limited time|claim now|reward|\bfree\b|percuma|优惠|抢购|限时|赢取|抽奖)/i;
   const IN_RX = /(receive|received|credited|deposit|incoming|refund|cashback|terima|diterima|dikreditkan|masuk|收到|入账|已到账|转入|退款|money in|you got)/i;
   const OUT_TO = /\b(sent|paid|transfer(?:red)?)\s+to\b/i;
+  const IN_FROM = /\b(transferred|sent)\s+from\s+(?!your\b|my\b|akaun\b|account\b)/i;
   const RELOAD = /(reload|top[\s-]?up|tambah nilai|充值)/i;
   const WALLET = /(tng|touch\s*'?n\s*'?go|e-?wallet|boost|grabpay|shopeepay|bigpay|setel)/i;
   const TELCO = /(hotlink|maxis|celcom|digi|u ?mobile|xpax|yes|unifi mobile|tonewow|redone|prepaid|\b01\d[-\s]?\d{3,4}[-\s]?\d{4}\b)/i;
@@ -271,7 +272,7 @@
     if (pick == null) return { skip: '没有金额' };
     const strong = STRONG.test(low);
     if (PROMO.test(low) && !strong) return { skip: '像是促销通知' };
-    let type = sign === '+' ? 'in' : sign === '-' ? 'out' : (IN_RX.test(low) && !OUT_TO.test(low) ? 'in' : 'out');
+    let type = sign === '+' ? 'in' : sign === '-' ? 'out' : ((IN_RX.test(low) || IN_FROM.test(low)) && !OUT_TO.test(low) ? 'in' : 'out');
     const app = String(opts.app || '');
     const internal = RELOAD.test(low) && (WALLET.test(low) || WALLET.test(app)) && !TELCO.test(low);
     const merchant = findMerchant(s, type);
