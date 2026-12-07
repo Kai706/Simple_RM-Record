@@ -33,6 +33,7 @@ public class TxnListener extends NotificationListenerService {
     @Override
     public void onListenerConnected() {
         Diag.connected(this, true);
+        KeepAlive.start(this);
         // the listener runs all day, so it is a good place to make sure the evening reminder is armed
         try { Reminder.schedule(this); } catch (Exception ignored) { }
     }

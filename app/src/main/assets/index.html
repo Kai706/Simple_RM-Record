@@ -902,7 +902,8 @@ function renderMore() {
       '<p>通知读取：' + (on ? '<span class="ok">已开启</span>' : '<span class="no">未开启</span>') + ' · 正在监听 <b class="num">' + mon + '</b> 个 App</p>' + (on ? '<p class="diag-line">' + diagLine() + '</p>' : '') +
       '<div class="btns">' + (on ? '' : '<button class="btn solid" data-act="perm">开启通知读取</button><button class="btn" data-act="howto">开不了？</button>') + '<button class="btn" data-act="pick">选择要监听的 App</button></div>' +
       '<label class="tog"><input type="checkbox" id="auto"' + (S.settings.autoConfirm ? ' checked' : '') + '>自动入账：有把握的交易不用确认，直接记进账本</label>' +
-      '<p style="margin-top:10px">有些手机会在后台关掉通知读取（小米、OPPO、vivo、华为常见）。如果收不到，把这个 App 的电池设成「不限制」。</p>' +
+      (A.keepAlive ? '<label class="tog"><input type="checkbox" id="keepAlive"' + (A.keepAlive() ? ' checked' : '') + '>常驻后台（推荐）：通知栏留一条小通知，把 App 划掉也会继续记账</label>' : '') +
+      '<p style="margin-top:10px">小米、OPPO、vivo、华为会在后台关掉记账。除了打开上面的「常驻后台」，还要在手机设置里给这个 App 打开「自启动」、电池设成「无限制」，并在多任务界面长按 App 卡片把它锁住。</p>' +
       '<div class="btns"><button class="btn" data-act="battery">电池优化设置</button><button class="btn" data-act="rebind">重新连接</button><button class="btn" data-act="test">模拟一条通知</button><button class="btn" data-act="diag">诊断记录</button></div>');
     const rm = remindCfg(), canPost = (() => { try { return JSON.parse(A.reminder ? A.reminder() : '{}').canPost !== false; } catch (e) { return true; } })();
     h += card('每晚提醒',
@@ -947,6 +948,7 @@ function renderMore() {
   if (A) {
     $('#auto').onchange = e => { S.settings.autoConfirm = e.target.checked; saveSettings(); toast(e.target.checked ? '已开启自动入账' : '已关闭自动入账，交易会先进「待确认」'); };
     $('#vlang').onchange = e => { S.settings.voiceLang = e.target.value; saveSettings(); };
+    if ($('#keepAlive')) $('#keepAlive').onchange = e => { try { A.setKeepAlive(e.target.checked); } catch (er) { } toast(e.target.checked ? '已开启常驻后台，通知栏会多一条小通知' : '已关闭常驻后台，把 App 划掉后可能就收不到通知了'); };
     $('#autoUpd').onchange = e => { S.settings.autoUpdate = e.target.checked; saveSettings(); };
     $('#rmOn').onchange = e => { const r = remindCfg(); r.on = e.target.checked; S.settings.remind = r; syncRemind(); saveSettings(); toast(r.on ? '每晚 ' + pad(r.h) + ':' + pad(r.m) + ' 会检查待确认的交易' : '已关闭每晚提醒'); };
     $('#rmT').onchange = e => { const m = /^(\d{1,2}):(\d{2})/.exec(e.target.value); if (!m) return; const r = remindCfg(); r.h = +m[1]; r.m = +m[2]; S.settings.remind = r; syncRemind(); saveSettings(); toast('提醒时间改为 ' + pad(r.h) + ':' + pad(r.m)); };
