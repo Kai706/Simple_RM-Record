@@ -301,7 +301,8 @@ table.top td span{color:var(--mute);font-size:12px;margin-left:6px;font-weight:5
 .crow{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;font-size:15px;font-weight:600}
 .crow:last-child{border-bottom:0}
 .crow span:last-child{color:var(--mute);font-size:13px;font-weight:500}
-.page{position:fixed;inset:0;z-index:8;background:var(--bg);overflow-y:auto;transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);padding:env(safe-area-inset-top) 0 calc(30px + env(safe-area-inset-bottom))}
+html.noscroll,html.noscroll body{overflow:hidden;overscroll-behavior:none}
+.page{overscroll-behavior:contain;position:fixed;inset:0;z-index:8;background:var(--bg);overflow-y:auto;transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);padding:env(safe-area-inset-top) 0 calc(30px + env(safe-area-inset-bottom))}
 .page.on{transform:none}
 .pghead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;max-width:560px;margin:0 auto;padding:10px 10px 8px;background:var(--bg)}
 .pghead button{width:44px;height:44px;border:0;border-radius:22px;background:var(--card);box-shadow:var(--sh);font-size:26px;line-height:1;color:var(--ink)}
@@ -313,6 +314,15 @@ table.top td span{color:var(--mute);font-size:12px;margin-left:6px;font-weight:5
 .dlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .drow{background:var(--soft);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px}
 .drow b{font-size:14px}.drow span{color:var(--mute)}.drow p{grid-column:1/-1;margin:0;color:var(--ink)}.drow small{grid-column:1/-1;color:var(--mute)}
+.navrow .sw.pay{display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--onb,#fff);background:linear-gradient(135deg,var(--g1),var(--g2))}
+.prow{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--rule)}.prow:last-child{border-bottom:0}
+.prow .tx{flex:1;min-width:0}.prow .tx b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow .tx small{color:var(--mute);font-size:12px}
+.prow .btn{padding:8px 12px;min-height:36px;font-size:14px}
+.who{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--soft)}.who span{flex:1;font-size:14px;font-weight:600}.who .btn{padding:6px 12px;min-height:34px;font-size:14px}
+.tips{margin:4px 0 0;padding-left:1.2em;color:var(--mute);font-size:14px;line-height:1.7}
+.pick2{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:14px 16px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.opt b{font-size:16px}.opt small{color:var(--mute);font-size:13px}
 .notes{white-space:pre-line;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink);margin:4px 0 2px}
 .upd-line:empty{display:none}
 .navrow{display:flex;align-items:center;gap:14px;width:100%;border:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
@@ -408,7 +418,7 @@ details.log summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 
 <style>
 .scrim{position:fixed;inset:0;background:rgba(10,12,20,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:90vh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:6px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);z-index:10}
+.sheet{overscroll-behavior:contain;position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:90vh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:6px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);z-index:10}
 .sheet.on{transform:none}
 .sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--rule);margin:4px auto 0}
 .sh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-6px;background:var(--card);padding:8px 0;z-index:1}
@@ -567,6 +577,42 @@ function guessAcc(t) {
   return S.settings.defaultAcc || 'cash';
 }
 const isTNG = t => t.acc === 'tng' || /\btng\b|touch\s*'?n\s*'?go|tngdigital/i.test((t.app || '') + ' ' + (t.raw || ''));
+// ---------- 转账名单: names you marked as 朋友 (friend) or 店家 (shop) ----------
+const payKey = x => String(x || '').toUpperCase().replace(/[^A-Z0-9一-鿿@&]+/g, ' ').trim();
+const GENERIC_NAME = /successful|berjaya|^transfer|payment|^received|incoming|ka-ching|成功|^转账|^付款/i;
+function payeeOf(t) { const n = String(t.note || '').trim(), k = payKey(n); return k.length >= 3 && !GENERIC_NAME.test(n) ? k : ''; }
+function payees() { if (!S.settings.payees || typeof S.settings.payees !== 'object') S.settings.payees = {}; return S.settings.payees; }
+function payeeCat(r, type) { return r.kind === 'friend' ? (type === 'in' ? 'repay' : 'transfer') : (type === 'out' && r.cat && P.CAT[r.cat] ? r.cat : null); }
+function payeeRule(t) {
+  if (t.internal || t.type === 'owe') return t;
+  const r = payees()[payeeOf(t)];
+  if (!r) return t;
+  const c = payeeCat(r, t.type); if (c) t.cat = c;
+  t.known = true;
+  return t;
+}
+const needsSort = t => !t.internal && t.type !== 'owe' && isTransferLike(t) && !!payeeOf(t) && !payees()[payeeOf(t)];
+function rules(t) { return payeeRule(tngRule(t)); }
+const isTransferLike = t => ['transfer', 'transfer_in', 'repay'].includes(t.cat) || /transfer|received from|duitnow|转账|pindahan/i.test(t.raw || '');
+/** Remember a name, and fix the records that already have it. Returns how many were changed. */
+function rememberPayee(key, rule) {
+  payees()[key] = rule; saveSettings();
+  const fix = allRaw().filter(t => payeeOf(t) === key && !t.internal && t.type !== 'owe').map(t => { const c = payeeCat(rule, t.type); return c && c !== t.cat ? Object.assign({}, t, { cat: c }) : null; }).filter(Boolean);
+  if (fix.length) putMany(fix);
+  return fix.length;
+}
+function askRemember(nt, old) {
+  const key = payeeOf(nt);
+  if (!key || !old || old.cat === nt.cat || nt.internal || nt.type === 'owe') return;
+  const friend = ['transfer', 'transfer_in', 'repay'].includes(nt.cat);
+  if (!friend && nt.type !== 'out') return;
+  const rule = friend ? { kind: 'friend' } : { kind: 'shop', cat: nt.cat }, cur = payees()[key];
+  if (cur && cur.kind === rule.kind && cur.cat === rule.cat) return;
+  const name = nt.note.length > 24 ? nt.note.slice(0, 24) + '…' : nt.note;
+  setTimeout(() => confirmBox('以后「' + name + '」都这样记？',
+    friend ? '把 TA 当朋友：你转给 TA 记「转账」，TA 转给你记「还款」。' : '付给 TA 的钱都记成「' + cat(nt.cat).n + '」。',
+    '记住', () => { const n = rememberPayee(key, rule); toast('已记住' + (n ? '，以前 ' + n + ' 笔也改好了' : '')); }), 350);
+}
 function tngRule(t) { if (t.type === 'in' && !t.internal && (t.cat === 'transfer_in' || t.cat === 'other_in') && isTNG(t)) t.cat = 'repay'; return t; }
 function settleOwe(t) {
   if (t.type !== 'in' || t.cat !== 'repay') return '';
@@ -901,55 +947,57 @@ function renderMore() {
     h += card('TNG / 银行自动记账',
       '<p>通知读取：' + (on ? '<span class="ok">已开启</span>' : '<span class="no">未开启</span>') + ' · 正在监听 <b class="num">' + mon + '</b> 个 App</p>' + (on ? '<p class="diag-line">' + diagLine() + '</p>' : '') +
       '<div class="btns">' + (on ? '' : '<button class="btn solid" data-act="perm">开启通知读取</button><button class="btn" data-act="howto">开不了？</button>') + '<button class="btn" data-act="pick">选择要监听的 App</button></div>' +
-      '<label class="tog"><input type="checkbox" id="auto"' + (S.settings.autoConfirm ? ' checked' : '') + '>自动入账：有把握的交易不用确认，直接记进账本</label>' +
-      (A.keepAlive ? '<label class="tog"><input type="checkbox" id="keepAlive"' + (A.keepAlive() ? ' checked' : '') + '>常驻后台（推荐）：通知栏留一条小通知，把 App 划掉也会继续记账</label>' : '') +
-      '<p style="margin-top:10px">小米、OPPO、vivo、华为会在后台关掉记账。除了打开上面的「常驻后台」，还要在手机设置里给这个 App 打开「自启动」、电池设成「无限制」，并在多任务界面长按 App 卡片把它锁住。</p>' +
+      '<label class="tog"><input type="checkbox" id="auto"' + (S.settings.autoConfirm ? ' checked' : '') + '>自动入账（有把握的直接记）</label>' +
+      (A.keepAlive ? '<label class="tog"><input type="checkbox" id="keepAlive"' + (A.keepAlive() ? ' checked' : '') + '>常驻后台（划掉 App 也继续记账）</label>' : '') +
       '<div class="btns"><button class="btn" data-act="battery">电池优化设置</button><button class="btn" data-act="rebind">重新连接</button><button class="btn" data-act="test">模拟一条通知</button><button class="btn" data-act="diag">诊断记录</button></div>');
     const rm = remindCfg(), canPost = (() => { try { return JSON.parse(A.reminder ? A.reminder() : '{}').canPost !== false; } catch (e) { return true; } })();
     h += card('每晚提醒',
-      '<label class="tog"><input type="checkbox" id="rmOn"' + (rm.on ? ' checked' : '') + '>每天晚上提醒我确认当天的待确认交易</label>' +
+      '<label class="tog"><input type="checkbox" id="rmOn"' + (rm.on ? ' checked' : '') + '>有待确认的交易时提醒我</label>' +
       '<div class="field"><span style="flex:none;color:var(--mute);font-size:14px">提醒时间</span><input class="inpt" type="time" id="rmT" value="' + pad(rm.h) + ':' + pad(rm.m) + '"' + (rm.on ? '' : ' disabled') + '></div>' +
-      (canPost ? '' : '<p class="no" style="margin-top:10px">手机还没允许绵羊账目本发通知，提醒弹不出来。</p>') +
-      '<div class="btns">' + (canPost ? '' : '<button class="btn solid" data-act="post">允许通知</button>') + '<button class="btn" data-act="rtest">试一下</button></div>' +
-      '<p style="margin-top:8px">只有当天还有待确认的交易才会提醒，没有就不打扰你。</p>');
+      (canPost ? '' : '<p class="no" style="margin-top:10px">还没允许发通知</p>') +
+      '<div class="btns">' + (canPost ? '' : '<button class="btn solid" data-act="post">允许通知</button>') + '<button class="btn" data-act="rtest">试一下</button></div>');
     h += card('版本与更新',
       '<p>当前版本 <b class="num">' + esc(appVer()) + '</b>' + (S.upd && S.upd.version && S.upd.state !== 'latest' ? ' · 新版本 <b class="num">' + esc(S.upd.version) + '</b>' : '') + '</p>' +
       '<p id="updLine" class="upd-line">' + updText() + '</p>' +
-      '<label class="tog"><input type="checkbox" id="autoUpd"' + (S.settings.autoUpdate !== false ? ' checked' : '') + '>自动检查更新，连着 Wi-Fi 时直接下载好</label>' +
       '<div class="btns"><button class="btn" data-act="upd">检查更新</button>' + (S.upd && S.upd.state === 'ready' ? '<button class="btn solid" data-act="updInstall">安装新版本</button>' : '') + '</div>');
-    h += card('语音识别语言', '<div class="field"><select class="inpt" id="vlang">' + [['zh-CN', '普通话'], ['yue-Hant-HK', '粤语'], ['en-MY', 'English'], ['ms-MY', 'Bahasa Melayu']].map(([v, l]) => '<option value="' + v + '"' + (S.settings.voiceLang === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>');
+    h += card('语音识别语言', '<div class="accs" id="vlang">' + [['zh-CN', '普通话'], ['yue-Hant-HK', '粤语'], ['en-MY', 'English'], ['ms-MY', 'Bahasa Melayu']].map(([v, l]) => '<button type="button" data-v="' + v + '" aria-pressed="' + ((S.settings.voiceLang || 'zh-CN') === v) + '">' + l + '</button>').join('') + '</div>');
   }
   const skNow = SKINS.find(x => x[0] === skinKey()) || SKINS[0], icNow = ICSTYLES.find(x => x[0] === (S.settings.iconStyle || 'duo')) || ICSTYLES[0];
+  const pc = Object.values(payees()), nf = pc.filter(r => r.kind === 'friend').length, ns = pc.length - nf, nc = payeeCands().length;
+  h += '<button class="card navrow" id="openPay"><span class="sw pay" aria-hidden="true">⇄</span><span class="nv"><b>转账名单</b><small>' + (pc.length ? '朋友 ' + nf + ' · 店家 ' + ns : '分清朋友和店家') + (nc ? ' · ' + nc + ' 个名字待分类' : '') + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
   h += '<button class="card navrow" id="openLook"><span class="sw" style="background:' + skNow[3] + '"></span><span class="nv"><b>外观</b><small>' + skNow[1] + ' · ' + icNow[1] + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
   const withBud = P.OUT.filter(c => catBud(c.k));
-  h += card('分类预算', (withBud.length ? '<p>记账时会提醒还剩多少，超了马上告诉你。点一下可以修改。</p>' + withBud.map(c => { const B = catBud(c.k), sp = catSpent(c.k, [new Date().getFullYear(), new Date().getMonth()]); return '<button class="crow" data-ce="' + c.k + '">' + badge(c.k) + '<span>' + esc(cat(c.k).n) + '</span><span class="num">' + (sp > B ? '超出 ' + fmt(sp - B) : '剩 ' + fmt(B - sp)) + ' / ' + fmt(B) + '</span></button>'; }).join('') : '<p>还没有设分类预算。给常超支的分类（比如餐饮、购物）设一个，记账时就会提醒你还剩多少。</p>') +
+  h += card('分类预算', (withBud.length ? withBud.map(c => { const B = catBud(c.k), sp = catSpent(c.k, [new Date().getFullYear(), new Date().getMonth()]); return '<button class="crow" data-ce="' + c.k + '">' + badge(c.k) + '<span>' + esc(cat(c.k).n) + '</span><span class="num">' + (sp > B ? '超出 ' + fmt(sp - B) : '剩 ' + fmt(B - sp)) + ' / ' + fmt(B) + '</span></button>'; }).join('') : '<p>还没有分类预算</p>') +
     '<div class="btns">' + (withBud.length < P.OUT.length ? '<button class="btn solid" id="addBud">+ 添加分类预算</button>' : '') + '<button class="btn" id="editCats">改分类图标和名字</button></div>');
-  h += card('默认账户', '<p>手动记账时默认用哪个账户（TNG、银行的通知会自动分好）。</p><div class="accs" id="defAcc">' + accChips(S.settings.defaultAcc || 'cash') + '</div>');
-  h += card('每月预算', '<p>填了之后，首页会显示还剩多少、每天还能花多少。</p><div class="field"><input id="budget" inputmode="decimal" placeholder="例如 2000" value="' + (S.settings.budget ? esc(S.settings.budget) : '') + '" aria-label="每月预算"><button class="btn solid" id="saveB">保存</button></div>');
-  h += card('数据', '<p>' + (S.mode === 'cloud' ? '共 ' + n + ' 笔，保存在你的 Claude 账号里，只有你看得到；换手机登录同一个账号也在。' : S.mode === 'device' ? '共 ' + n + ' 笔，只存在这台手机里，不会上传。卸载 App 会把数据一起删掉，记得偶尔下载备份。网页版的备份（.json）或导出的表格（.csv）都可以在这里导入。' : '共 ' + n + ' 笔，目前只存在这个浏览器里。用登录了 Claude 的浏览器打开，才会同步到账号。') + '</p><div class="btns"><button class="btn" id="csv">导出 Excel 表格 (CSV)</button><button class="btn" id="bak">下载备份</button><button class="btn" id="res">导入备份 / 表格</button></div><input type="file" id="resFile" accept=".json,.csv,application/json,text/csv,text/comma-separated-values,text/plain" hidden>');
+  h += card('默认账户', '<div class="accs" id="defAcc">' + accChips(S.settings.defaultAcc || 'cash') + '</div>');
+  h += card('每月预算', '<div class="field"><input id="budget" inputmode="decimal" placeholder="例如 2000" value="' + (S.settings.budget ? esc(S.settings.budget) : '') + '" aria-label="每月预算"><button class="btn solid" id="saveB">保存</button></div>');
+  h += card('数据', '<p>' + (S.mode === 'cloud' ? '共 ' + n + ' 笔，存在你的 Claude 账号里' : S.mode === 'device' ? '共 ' + n + ' 笔，只存在这台手机里' : '共 ' + n + ' 笔，存在这个浏览器里') + '</p><div class="btns"><button class="btn" id="bak">下载备份</button><button class="btn" id="res">导入</button></div><input type="file" id="resFile" accept=".json,.csv,application/json,text/csv,text/comma-separated-values,text/plain" hidden>');
   if (A) {
-    h += card('小提示', '<ul style="padding-left:1.2em;margin:6px 0"><li><p>在 TNG 或银行 App 里截图后，点「分享」选 绵羊账目本，就会直接识别。</p></li><li><p>银行卡消费如果是用短信通知，在「选择要监听的 App」里把信息 / Messages 也勾上。</p></li><li><p>钱包充值（Reload / Top up）会标成「不计入」，避免和银行扣款重复算。</p></li><li><p>拍照识别在手机里离线完成，图片不会上传。</p></li></ul>');
+    h += card('小提示', '<ul class="tips"><li>截图后点「分享」选绵羊账目本，直接识别</li><li>钱包充值记为「不计入」，不会重复算</li></ul>');
   } else {
     h += card('放到手机桌面', '<ol><li>用 Chrome 打开这个页面的链接（要登录 Claude）。</li><li>点右上角「⋮」→「添加到主屏幕」。</li><li>以后点桌面图标就能直接记账，语音也是在 Chrome 里最好用。</li></ol>');
     h += card('TNG / 银行自动记账', '<p>网页没办法读取手机通知，所以现在的做法是：在 TNG 或银行 App 里截图交易记录，点相机选这张截图，一次认出多笔；或者把通知、短信复制贴进输入框。</p><p>想要完全自动，可以装 Android 安装版（APK）。</p>');
-    h += card('小提示', '<ul style="padding-left:1.2em;margin:6px 0"><li><p>钱包充值（Reload / Top up）会标成「不计入」，避免和银行扣款重复算。</p></li><li><p>点任何一笔可以修改或删除，删了可以撤销。</p></li><li><p>图片识别会把图片发给 Claude 读取，第一次会问你是否允许。</p></li></ul>');
+    h += card('小提示', '<ul class="tips"><li>点任何一笔可以修改或删除</li><li>钱包充值记为「不计入」，不会重复算</li></ul>');
   }
   $('#v-more').innerHTML = h;
   $('#saveB').onclick = () => { const v = parseFloat(String($('#budget').value).replace(/[^\d.]/g, '')) || 0; S.settings.budget = Math.round(v * 100) / 100; saveSettings(); toast(v ? '预算已设为 ' + money(Math.round(v * 100)) : '已取消预算'); };
-  $('#csv').onclick = exportCSV;
   $('#openLook').onclick = openLook;
+  $('#openPay').onclick = openPayees;
   $('#v-more').querySelectorAll('[data-ce]').forEach(b => b.onclick = () => openCatEdit(b.dataset.ce));
   if ($('#addBud')) $('#addBud').onclick = () => pickCat('给哪个分类设预算？', P.OUT.filter(c => !catBud(c.k)), k => openCatEdit(k, true));
   $('#editCats').onclick = () => pickCat('改哪个分类？', P.OUT.concat(P.IN), k => openCatEdit(k));
   $('#defAcc').onclick = e => { const b = e.target.closest('[data-acc]'); if (!b) return; S.settings.defaultAcc = b.dataset.acc; $('#defAcc').innerHTML = accChips(b.dataset.acc); saveSettings(); };
-  $('#bak').onclick = () => saveFile('绵羊账目本备份-' + ymd(Date.now()) + '.json', JSON.stringify({ app: 'rmbook', v: 1, exported: Date.now(), settings: S.settings, txns: allRaw() }, null, 1));
+  $('#bak').onclick = () => {
+    openSheet('下载备份', '<div class="pick2"><button class="opt" id="bkCsv"><b>表格（CSV）</b><small>用 Excel、Google 表格打开</small></button><button class="opt" id="bkJson"><b>完整备份（JSON）</b><small>换手机或重装后可以导回来</small></button></div>');
+    $('#bkCsv').onclick = () => { closeSheet(); exportCSV(); };
+    $('#bkJson').onclick = () => { closeSheet(); saveFile('绵羊账目本备份-' + ymd(Date.now()) + '.json', JSON.stringify({ app: 'rmbook', v: 1, exported: Date.now(), settings: S.settings, txns: allRaw() }, null, 1)); };
+  };
   $('#res').onclick = () => $('#resFile').click();
   $('#resFile').onchange = restore;
   if (A) {
     $('#auto').onchange = e => { S.settings.autoConfirm = e.target.checked; saveSettings(); toast(e.target.checked ? '已开启自动入账' : '已关闭自动入账，交易会先进「待确认」'); };
-    $('#vlang').onchange = e => { S.settings.voiceLang = e.target.value; saveSettings(); };
+    $('#vlang').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; S.settings.voiceLang = b.dataset.v; saveSettings(); $('#vlang').querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); };
     if ($('#keepAlive')) $('#keepAlive').onchange = e => { try { A.setKeepAlive(e.target.checked); } catch (er) { } toast(e.target.checked ? '已开启常驻后台，通知栏会多一条小通知' : '已关闭常驻后台，把 App 划掉后可能就收不到通知了'); };
-    $('#autoUpd').onchange = e => { S.settings.autoUpdate = e.target.checked; saveSettings(); };
     $('#rmOn').onchange = e => { const r = remindCfg(); r.on = e.target.checked; S.settings.remind = r; syncRemind(); saveSettings(); toast(r.on ? '每晚 ' + pad(r.h) + ':' + pad(r.m) + ' 会检查待确认的交易' : '已关闭每晚提醒'); };
     $('#rmT').onchange = e => { const m = /^(\d{1,2}):(\d{2})/.exec(e.target.value); if (!m) return; const r = remindCfg(); r.h = +m[1]; r.m = +m[2]; S.settings.remind = r; syncRemind(); saveSettings(); toast('提醒时间改为 ' + pad(r.h) + ':' + pad(r.m)); };
   }
@@ -1061,13 +1109,13 @@ function csvTxns(rows) {
 function openPage(title, html, wire) {
   const pg = $('#page');
   $('#pgTitle').textContent = title; $('#pgBody').innerHTML = html;
-  pg.hidden = false; requestAnimationFrame(() => pg.classList.add('on'));
+  pg.hidden = false; scrollLock(); requestAnimationFrame(() => pg.classList.add('on'));
   S.page = { title, wire }; if (wire) wire();
 }
 function closePage() {
   const pg = $('#page'); if (pg.hidden) return false;
   pg.classList.remove('on'); S.page = null;
-  setTimeout(() => { if (!S.page) pg.hidden = true; }, 260);
+  setTimeout(() => { if (!S.page) { pg.hidden = true; scrollLock(); } }, 260);
   if (S.tab === 'more') renderMore();
   return true;
 }
@@ -1093,14 +1141,50 @@ function openLook() {
   openPage('外观', lookHTML(), wire);
 }
 
+function payeeCands() {
+  const pl = payees(), m = new Map();
+  for (const t of allRaw()) {
+    if (t.internal || t.type === 'owe' || !isTransferLike(t)) continue;
+    const k = payeeOf(t); if (!k || pl[k]) continue;
+    const e = m.get(k) || { k, name: t.note.trim(), n: 0, last: 0, amt: 0, type: t.type };
+    e.n++; if (t.t > e.last) { e.last = t.t; e.amt = t.amt; e.type = t.type; }
+    m.set(k, e);
+  }
+  return [...m.values()].sort((a, b) => b.n - a.n || b.last - a.last).slice(0, 60);
+}
+function payeesHTML() {
+  const pl = payees(), keys = Object.keys(pl).sort(), cands = payeeCands();
+  let h = '<p class="lede">朋友：你转给 TA 记「转账」，TA 转给你记「还款」。店家：按你选的分类记。点过之后，以前和以后的记录都会照这样记。</p>';
+  h += '<h3 class="pgsec">还没分类' + (cands.length ? '（' + cands.length + '）' : '') + '</h3>';
+  h += cands.length ? '<div class="icl">' + cands.map(c => '<div class="prow"><span class="tx"><b>' + esc(c.name) + '</b><small>' + c.n + ' 笔 · 最近' + (c.type === 'in' ? '收到 ' : '转出 ') + money(c.amt) + '</small></span><button class="btn" data-pk="' + esc(c.k) + '" data-kind="friend">朋友</button><button class="btn" data-pk="' + esc(c.k) + '" data-kind="shop">店家</button></div>').join('') + '</div>'
+    : '<p class="lede">转账记录里的名字都分好了。以后遇到新名字，会在「待确认」里问你。</p>';
+  h += '<h3 class="pgsec">名单' + (keys.length ? '（' + keys.length + '）' : '') + '</h3>';
+  h += keys.length ? '<div class="icl">' + keys.map(k => { const r = pl[k]; return '<div class="prow"><span class="tx"><b>' + esc(k) + '</b><small>' + (r.kind === 'friend' ? '朋友 · 转出记转账，收到记还款' : '店家 · ' + esc(cat(r.cat).n)) + '</small></span><button class="btn" data-del="' + esc(k) + '">移除</button></div>'; }).join('') + '</div>'
+    : '<p class="lede">还没有名字。也可以在修改某一笔的分类时，顺手把名字记住。</p>';
+  return h;
+}
+function openPayees() {
+  const wire = () => {
+    $('#pgBody').querySelectorAll('[data-pk]').forEach(b => b.onclick = () => {
+      const k = b.dataset.pk;
+      if (b.dataset.kind === 'friend') { const n = rememberPayee(k, { kind: 'friend' }); toast('已记为朋友' + (n ? '，改好了 ' + n + ' 笔' : '')); refresh(); }
+      else pickCat('「' + k.slice(0, 20) + '」记成哪个分类？', P.OUT, c => { closeSheet(); const n = rememberPayee(k, { kind: 'shop', cat: c }); toast('已记为店家 · ' + cat(c).n + (n ? '，改好了 ' + n + ' 笔' : '')); refresh(); });
+    });
+    $('#pgBody').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { delete payees()[b.dataset.del]; saveSettings(); toast('已移除，以前的记录不变'); refresh(); });
+  };
+  const refresh = () => { const y = $('#page').scrollTop; $('#pgBody').innerHTML = payeesHTML(); wire(); $('#page').scrollTop = y; };
+  openPage('转账名单', payeesHTML(), wire);
+}
+
 // ---------- sheets ----------
+function scrollLock() { document.documentElement.classList.toggle('noscroll', $('#sheet').classList.contains('on') || !$('#page').hidden); }
 function openSheet(t, html, onClose) {
   $('#shTitle').textContent = t; $('#shBody').innerHTML = html;
-  $('#scrim').classList.add('on'); $('#sheet').classList.add('on');
+  $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); scrollLock();
   S.onClose = onClose || null;
 }
 function closeSheet() {
-  $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on');
+  $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); scrollLock();
   if (S.onClose) { const f = S.onClose; S.onClose = null; f(); }
   if (S.updDeferred) { const o = S.updDeferred; S.updDeferred = null; setTimeout(() => { if (!$('#sheet').classList.contains('on')) updSheet(o); else S.updDeferred = o; }, 450); }
 }
@@ -1155,7 +1239,7 @@ function openEditor(id, preset) {
     }
     const nt = { id: old ? old.id : newId(), amt: mine, type, cat: ck, note, t: tv, src: t.src, internal: $('#eInt').checked, app: t.app, raw: t.raw, acc };
     put(nt);
-    closeSheet(); toast((old ? '已修改' : N >= 2 ? '已记你那份 ' + money(mine) + '，' + (N - 1) + ' 人欠你' : '已记一笔') + budgetNote(nt) + (old && old.status !== 'pending' ? '' : settleOwe(nt)));
+    closeSheet(); askRemember(nt, old); toast((old ? '已修改' : N >= 2 ? '已记你那份 ' + money(mine) + '，' + (N - 1) + ' 人欠你' : '已记一笔') + budgetNote(nt) + (old && old.status !== 'pending' ? '' : settleOwe(nt)));
   };
   if (old) $('#eDel').onclick = () => { closeSheet(); del(old.id); toast('已删除「' + title(old) + '」', [['撤销', () => put(old)]]); };
 }
@@ -1387,7 +1471,7 @@ function fromAI(r, src) {
     if (!(type === 'in' ? P.IN : P.OUT).some(c => c.k === ck)) ck = P.guessCategory(merchant + ' ' + note, type);
     const label = merchant && note && !merchant.includes(note) ? merchant + ' · ' + note : (merchant || note);
     const kind = String(x.source || (r && r.kind) || '');
-    return tngRule({ amt, type, cat: x.internal ? (type === 'in' ? 'transfer_in' : 'transfer') : ck, note: label.slice(0, 80), t: toT(x.date, x.time), src, internal: !!x.internal, acc: kind === 'tng' ? 'tng' : kind === 'bank' ? 'bank' : undefined });
+    return rules({ amt, type, cat: x.internal ? (type === 'in' ? 'transfer_in' : 'transfer') : ck, note: label.slice(0, 80), t: toT(x.date, x.time), src, internal: !!x.internal, acc: kind === 'tng' ? 'tng' : kind === 'bank' ? 'bank' : undefined });
   }).filter(Boolean);
 }
 const KIND = { receipt: '看起来是收据', tng: '看起来是 Touch \'n Go 截图', bank: '看起来是银行 App 截图', other: '' };
@@ -1498,7 +1582,7 @@ async function submit(src) {
     if (pasted) return;
     for (const [rx, k] of ACC_WORDS) if (rx.test(it.note)) { it.acc = k; it.note = it.note.replace(rx, ' ').replace(/\s{2,}/g, ' ').trim(); break; }
   });
-  items.forEach(it => { if (pasted) it.raw = text.slice(0, 400); tngRule(it); });
+  items.forEach(it => { if (pasted) it.raw = text.slice(0, 400); rules(it); });
   inp.value = '';
   if (items.length === 1 && !items[0].internal) {
     const t = Object.assign({ id: newId() }, items[0]);
@@ -1582,8 +1666,10 @@ function processNotifs() {
       const r = P.parseNotice(title, text, { app });
       if (r.skip) res = '跳过：' + r.skip;
       else {
-        const ok = S.settings.autoConfirm && r.conf === 'high' && !r.internal;
-        const t = tngRule({ id: newId(), amt: r.amt, type: r.type, cat: r.cat, note: r.note, t: time, src: 'notify', app, raw: (title ? title + ' · ' : '') + text, internal: r.internal, status: ok ? 'ok' : 'pending' });
+        const t = rules({ id: newId(), amt: r.amt, type: r.type, cat: r.cat, note: r.note, t: time, src: 'notify', app, raw: (title ? title + ' · ' : '') + text, internal: r.internal });
+        // a transfer to/from a name you have not sorted yet waits in 待确认, so you can tell 朋友 from 店家 once
+        const ok = S.settings.autoConfirm && r.conf === 'high' && !r.internal && !(r.p2p && !t.known && t.type === 'out');
+        t.status = ok ? 'ok' : 'pending';
         S.txns.set(t.id, Object.assign({ id: t.id }, body(t)));
         if (ok) settleOwe(t);
         added++; if (ok) auto++;
@@ -1607,7 +1693,7 @@ function renderInbox() {
   if (list.length > 1) h += '<div class="btns" style="margin-bottom:4px"><button class="btn solid" data-act="all">全部确认</button></div>';
   h += list.map(t => {
     const inc = t.type === 'in';
-    return '<div class="pend" data-id="' + esc(t.id) + '"><div class="ph"><span>' + esc(t.app || '通知') + ' · ' + when(t.t) + '</span><b class="num' + (inc ? ' in' : '') + '">' + (inc ? '+' : '-') + fmt(t.amt) + '</b></div><div class="pn">' + (t.internal ? '钱包充值 · 确认后不计入收支' : esc(cat(t.cat).n) + ' · ' + esc(title(t))) + '</div><div class="raw">' + esc(t.raw || '') + '</div><div class="btns"><button class="btn" data-act="skip">忽略</button><button class="btn" data-act="edit">修改</button><button class="btn solid" data-act="ok">确认</button></div></div>';
+    return '<div class="pend" data-id="' + esc(t.id) + '"><div class="ph"><span>' + esc(t.app || '通知') + ' · ' + when(t.t) + '</span><b class="num' + (inc ? ' in' : '') + '">' + (inc ? '+' : '-') + fmt(t.amt) + '</b></div><div class="pn">' + (t.internal ? '钱包充值 · 确认后不计入收支' : esc(cat(t.cat).n) + ' · ' + esc(title(t))) + '</div><div class="raw">' + esc(t.raw || '') + '</div>' + (needsSort(t) ? '<div class="who"><span>「' + esc(t.note.length > 22 ? t.note.slice(0, 22) + '…' : t.note) + '」是？</span><button class="btn" data-act="pf">朋友</button><button class="btn" data-act="ps">店家</button></div>' : '') + '<div class="btns"><button class="btn" data-act="skip">忽略</button><button class="btn" data-act="edit">修改</button><button class="btn solid" data-act="ok">确认</button></div></div>';
   }).join('');
   if (S.log.length) h += '<details class="log"><summary>最近收到的通知（' + S.log.length + ' 条）</summary>' + S.log.slice(0, 40).map((l, i) => '<div class="lg"><div><b>' + esc(l.app) + '</b> · ' + when(l.time) + ' · <span>' + esc(l.res) + '</span></div><div class="raw">' + esc((l.title ? l.title + ' · ' : '') + l.text) + '</div>' + (/^(跳过|重复)/.test(l.res) ? '<button class="btn" data-log="' + i + '">手动记一笔</button>' : '') + '</div>').join('') + '</details>';
   else if (on) h += '<p class="lede">还没收到通知。可以去「设置 → 模拟一条通知」试一下，或者下次用 TNG 付款后回来看看。</p>';
@@ -1667,7 +1753,8 @@ function diagLine() {
 }
 function openDiag() {
   const d = readDiag(), list = Array.isArray(d.recent) ? d.recent : [];
-  openSheet('诊断记录', '<p class="lede">这里是监听程序从你选的 App 收到的最近 30 条通知，以及每条的处理结果。只存在这台手机里。' + (d.lastTime ? '任何 App 的通知最近一次是 ' + ago(d.lastTime) + '收到的。' : '') + '</p>' +
+  openSheet('诊断记录', '<p class="lede">从你选的 App 收到的最近 30 条通知。' + (d.lastTime ? '最近一次收到任何通知：' + ago(d.lastTime) + '。' : '') + '</p>' +
+    '<p class="lede">收不到？在手机设置里给绵羊账目本打开「自启动」、电池设成「无限制」，并在多任务界面把它锁住。</p>' +
     (list.length ? '<div class="dlist">' + list.map(x => '<div class="drow"><b>' + esc(x.app || '') + '</b><span class="num">' + hm(x.time) + ' · ' + ymd(x.time).slice(5) + '</span><p>' + esc(x.title || '（无标题）') + '</p><small>' + esc(x.result || '') + '</small></div>').join('') + '</div>'
       : '<p>还没有收到过你选的 App 的通知。</p>'));
 }
@@ -1697,6 +1784,8 @@ function nativeAct(act, el) {
     if (act === 'ok') { confirmTx(t); toast('已记：' + title(t) + ' · ' + money(t.amt)); }
     else if (act === 'skip') { del(t.id); toast('已忽略', [['撤销', () => put(t)]]); }
     else if (act === 'edit') openEditor(t.id);
+    else if (act === 'pf') { const n = rememberPayee(payeeOf(t), { kind: 'friend' }); toast('已记为朋友' + (n > 1 ? '，' + n + ' 笔都改好了' : '') + '，确认一下这笔'); }
+    else if (act === 'ps') pickCat('「' + t.note.slice(0, 20) + '」记成哪个分类？', P.OUT, k => { closeSheet(); const n = rememberPayee(payeeOf(t), { kind: 'shop', cat: k }); toast('已记为店家 · ' + cat(k).n + (n > 1 ? '，' + n + ' 笔都改好了' : '')); });
   }
 }
 ['#v-inbox', '#v-more'].forEach(sel => $(sel).addEventListener('click', e => {
@@ -1728,9 +1817,10 @@ function setupNative() {
     if ($('#updLine')) $('#updLine').textContent = updText();
     if (o.state !== 'downloading' && S.tab === 'more' && $('#page').hidden && !$('#v-more').contains(document.activeElement)) renderMore();
   };
+  // every time the app is opened (and when coming back after 5+ minutes)
   const autoCheck = delay => {
-    if (S.settings.autoUpdate === false || Date.now() - (+S.settings.updChecked || 0) < 30 * 60e3) return;
-    S.settings.updChecked = Date.now(); devSave();
+    if (Date.now() - (S.updAt || 0) < 5 * 60e3) return;
+    S.updAt = Date.now();
     setTimeout(() => { try { A.checkUpdate(false); } catch (e) { } }, delay);
   };
   const keepListening = () => { try { if (A.isNotifEnabled() && readDiag().connected !== true && !S.rebound) { S.rebound = true; A.rebind(); setTimeout(() => { S.rebound = false; if (S.tab === 'more') renderMore(); }, 4000); } } catch (e) { } };

@@ -8,7 +8,7 @@
   // ---------- categories ----------
   const OUT = [
     { k: 'food', n: '餐饮', c: '餐', kw: ['餐', '饭', '宵夜', '夜宵', '下午茶', '吃', '咖啡', '奶茶', '饮料', '喝', '茶', '面条', '面包', '拉面', '炒面', '云吞面', '板面', '米粉', '粿条', '粥', '包子', '点心', '外卖', '火锅', '烧烤', '肉骨茶', '鸡饭', '煮炒', '甜品', '蛋糕', '星巴克', '麦当劳', '肯德基', '必胜客', '瑞幸', '蜜雪', 'kopi', 'teh', 'nasi', 'mee', 'roti', 'mamak', 'makan', 'minum', 'food', 'restaurant', 'restoran', 'cafe', 'café', 'coffee', 'starbucks', 'zus', 'tealive', 'chagee', 'mixue', 'bask bear', 'kenangan', 'luckin', 'mcd', 'mcdonald', 'kfc', 'burger', 'pizza', 'domino', 'subway', 'texas chicken', 'marrybrown', 'secret recipe', 'oldtown', 'papparich', 'sushi', 'bakery', 'grabfood', 'grab food', 'foodpanda', 'shopeefood', 'lunch', 'dinner', 'breakfast', 'supper', 'drink', 'dim sum', 'tapau', 'bubble tea', 'boba', 'dessert', 'cake'] },
-    { k: 'grocery', n: '超市日用', c: '日', kw: ['超市', '买菜', '菜市', '巴刹', '水果', '日用', '纸巾', '洗衣', '99 speedmart', 'speedmart', 'lotus', 'tesco', 'aeon', 'giant', 'mydin', 'jaya grocer', 'village grocer', 'econsave', 'nsk', 'family mart', 'familymart', '7-eleven', '7eleven', '7 eleven', 'kk mart', 'kk super', 'cs grocer', 'hero market', 'grabmart', 'pasar', 'grocer', 'supermarket'] },
+    { k: 'grocery', n: '超市日用', c: '日', kw: ['runcit', 'minimarket', 'pasar', '超市', '买菜', '菜市', '巴刹', '水果', '日用', '纸巾', '洗衣', '99 speedmart', 'speedmart', 'lotus', 'tesco', 'aeon', 'giant', 'mydin', 'jaya grocer', 'village grocer', 'econsave', 'nsk', 'family mart', 'familymart', '7-eleven', '7eleven', '7 eleven', 'kk mart', 'kk super', 'cs grocer', 'hero market', 'grabmart', 'pasar', 'grocer', 'supermarket'] },
     { k: 'bills', n: '账单缴费', c: '账', kw: ['电费', '水费', '网费', '话费', '电话费', '手机费', '月费', '订阅', '保险', '门牌税', '地税', 'tnb', 'tenaga', 'unifi', 'maxis', 'celcom', 'digi', 'u mobile', 'umobile', 'yes 5g', 'hotlink', 'xpax', 'tonewow', 'redone', 'astro', 'indah water', 'air selangor', 'water bill', 'bill', 'jompay', 'netflix', 'spotify', 'youtube premium', 'disney', 'icloud', 'google one', 'subscription', 'insurance', 'takaful', 'prudential', 'great eastern', 'aia', 'allianz', 'etiqa', 'cukai', 'assessment', 'quit rent', 'postpaid', 'prepaid'] },
     { k: 'health', n: '医疗', c: '医', kw: ['药', '医', '诊所', '看病', '牙', '体检', '保健', '维他命', 'clinic', 'klinik', 'hospital', 'pharmacy', 'farmasi', 'doctor', 'dental', 'dentist', 'caring', 'watsons', 'guardian', 'aa pharmacy', 'big pharmacy', 'alpro', 'medical', 'ubat', 'vitamin'] },
     { k: 'transport', n: '交通', c: '行', kw: ['grab', 'taxi', '打车', '的士', '出租车', '加油', '汽油', '油钱', '车费', '停车', '泊车', '过路费', '巴士', '地铁', '捷运', '火车', '机票', '洗车', '路税', '修车', '保养', '轮胎', '机场', 'petrol', 'shell', 'petronas', 'caltex', 'bhp', 'petron', 'setel', 'toll', 'tol', 'plus', 'smart tag', 'parking', 'parkir', 'lrt', 'mrt', 'ktm', 'monorail', 'rapidkl', 'rapid kl', 'bus', 'ets', 'airasia', 'firefly', 'batik air', 'flight', 'car wash', 'jpj', 'road tax', 'indrive', 'maxim', 'airport', 'tyre', 'e-hailing'] },
@@ -228,6 +228,7 @@
   const OUT_TO = /\b(sent|paid|transfer(?:red)?)\s+to\b/i;
   const IN_FROM = /\b(transferred|sent)\s+from\s+(?!your\b|my\b|akaun\b|account\b)/i;
   const RELOAD = /(reload|top[\s-]?up|tambah nilai|充值)/i;
+  const P2P = /\b(transfer(?:red)?|sent)\s+to\b|transfer successful|duitnow transfer|fund transfer|pindahan wang|转账给|转账成功/i;
   const WALLET = /(tng|touch\s*'?n\s*'?go|e-?wallet|boost|grabpay|shopeepay|bigpay|setel)/i;
   const TELCO = /(hotlink|maxis|celcom|digi|u ?mobile|xpax|yes|unifi mobile|tonewow|redone|prepaid|\b01\d[-\s]?\d{3,4}[-\s]?\d{4}\b)/i;
 
@@ -251,7 +252,20 @@
     return cn ? cn[1] : '';
   }
 
-  // -> {amt, type, cat, note, merchant, conf, internal} or {skip: reason}
+  // Is this transfer recipient a person (vs a shop)? Only a guess; the user's 转账名单 overrides it.
+  const BIZ_RX = /\b(sdn|bhd|berhad|enterprise|ent|trading|resources|services|holdings|plt|restoran|restaurant|kedai|cafe|caf[eé]|mart|store|shop|kopitiam|bakery|station|food|foods|kitchen|nasi|mee|kopi|burger|pizza|bubble|coffee|tea|bistro|catering|frozen|minimart|pharmacy|farmasi|klinik|clinic|motor|auto|car wash|laundry|dobi|salon|studio|printing|hardware|supply|supplies)\b|@|\d/i;
+  const PERSON_RX = /\b(bin|binti|bt|bte|a\/l|a\/p|s\/o|d\/o)\b/i;
+  const SURNAME_RX = /^(teh|tan|lim|lee|ng|ong|wong|chan|chong|chew|goh|koh|loh|yap|yeo|lau|lai|low|chia|chua|ho|sim|teo|toh|khoo|ooi|chin|chen|liew|leong|foo|tay|soh|yong|yee|kong|pang|poh|quek|cheah|choo|ang|beh|chai|chang|cheong|choong|chow|chu|eng|fong|gan|hew|hong|kam|khor|kok|kwan|kwong|lam|liang|lin|ling|loke|loo|lum|mah|mok|neo|pua|seah|siow|siew|soo|tang|tee|thong|ting|wee|woo|wu|yam|yau|yew|yip|yu|zhang|wang|liu|huang|zhao|zhou|xu|sun|ma|zhu|guo|he|lu|luo|kang|kho|kuan|leow|lew|liow|loong|ngu|phang|saw|see|tai|tham|tiong|wan|yang|yeoh|yip)\s/i;
+  function looksPerson(name) {
+    const n = String(name || '').trim();
+    if (!n) return true;
+    if (PERSON_RX.test(n)) return true;
+    if (SURNAME_RX.test(n + ' ') && n.split(/\s+/).length <= 5 && !/\b(sdn|bhd|enterprise|trading|restoran|kedai|cafe|mart|store)\b/i.test(n)) return true;
+    if (BIZ_RX.test(n)) return false;
+    return true;
+  }
+
+  // -> {amt, type, cat, note, merchant, conf, internal, p2p} or {skip: reason}
   function parseNotice(title, body, opts) {
     opts = opts || {};
     const raw = toHalf((title ? title + '\n' : '') + (body || ''));
@@ -278,8 +292,12 @@
     const merchant = findMerchant(s, type);
     let cat = guessCategory(merchant + ' ' + low, type);
     if (internal) cat = type === 'in' ? 'transfer_in' : 'transfer';
+    // A transfer to someone: a person stays 转账 even if the name looks like a keyword (TEH…);
+    // a stall or shop that takes money by transfer (NASI LEMAK…, …ENTERPRISE) is guessed from its name.
+    const p2p = !internal && P2P.test(low);
+    if (p2p && type === 'out') cat = looksPerson(merchant) ? 'transfer' : guessCategory(merchant, type);
     const note = merchant || (internal ? '钱包充值' : (title || '').trim().slice(0, 30));
-    return { amt: cents(pick), type, cat, note, merchant, conf: strong ? 'high' : 'low', internal };
+    return { amt: cents(pick), type, cat, note, merchant, conf: strong ? 'high' : 'low', internal, p2p };
   }
 
 
