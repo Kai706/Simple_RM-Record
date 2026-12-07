@@ -28,6 +28,9 @@ android {
 }
 
 dependencies {
+    // AndroidX brings kotlin-stdlib 1.8.22 while ML Kit brings the old split kotlin-stdlib-jdk7/jdk8 1.6.21;
+    // the BOM lines them all up on one version so the classes no longer clash.
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
     implementation 'androidx.core:core:1.13.1'
     // On-device text recognition (Chinese model also reads English / Malay). Works offline.
     implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'

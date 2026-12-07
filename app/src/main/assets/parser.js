@@ -356,7 +356,7 @@
     const rows = ocrRows(ocr && ocr.lines);
     if (!rows.length) return { kind: 'other', items: [] };
     const all = rows.map(r => r.text).join('\n'), low = all.toLowerCase();
-    const kind = /touch\s*'?n\s*'?go|tng\s*e-?wallet|\btng\b/i.test(all) ? 'tng' : /maybank|\bmae\b|cimb|public\s*bank|\brhb\b|hong\s*leong|ambank|bank islam|\bbsn\b|\buob\b|ocbc|hsbc|gxbank|duitnow/i.test(all) ? 'bank' : 'receipt';
+    const kind = /touch\s*'?n\s*'?go|tng\s*e-?wallet|\btngd?\b|transfer to wallet|\+\d+\s*points/i.test(all) ? 'tng' : /maybank|\bmae\b|cimb|public\s*bank|\brhb\b|hong\s*leong|ambank|bank islam|\bbsn\b|\buob\b|ocbc|hsbc|gxbank|duitnow/i.test(all) ? 'bank' : 'receipt';
     const hs = rows.map(r => r.h).sort((a, b) => a - b), medH = hs[Math.floor(hs.length / 2)] || 1;
     const cands = [];
     rows.forEach((r, ri) => { for (const a of moneyIn(r.text)) cands.push(Object.assign({ ri }, a)); });

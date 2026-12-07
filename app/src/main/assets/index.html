@@ -10,10 +10,10 @@
    PICTURE: this month's spending card with its day-by-day bars, then a row of colourful category bubbles
    COLOUR and TYPE: cool paper, violet-to-pink hero gradient, category hues from a validated chart palette; Plus Jakarta Sans + system CJK
    LAYOUT: one phone column of rounded cards; a floating glass dock holds quick entry and the tabs */
-:root{color-scheme:light;--bg:#f3f4f9;--card:#fff;--ink:#141726;--mute:#7b8197;--rule:#eceef4;--soft:#f1f2f8;--g1:#5b5bf6;--g2:#8b5cf6;--g3:#ec4899;--hink:#fff;--brand:#6a4ce2;--in:#16a34a;--warn:#e11d48;--on:#fff;--glass:rgba(255,255,255,.88);--sh:0 12px 32px -14px rgba(28,32,68,.22);--c-transport:#257de0;--c-food:#f47230;--c-grocery:#00b894;--c-bills:#f2a600;--c-shopping:#ee7fac;--c-home:#008a17;--c-fun:#6a4ce2;--c-health:#ec4647;--c-other:#9aa1b2;--c-in:#16a34a}
-@media(prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#0b0d14;--card:#151824;--ink:#f2f3f8;--mute:#8d93a8;--rule:#232739;--soft:#1d2132;--g1:#4338ca;--g2:#7c3aed;--g3:#db2777;--brand:#9887ef;--in:#34d399;--warn:#fb7185;--on:#0b0d14;--glass:rgba(21,24,36,.88);--sh:0 12px 32px -14px rgba(0,0,0,.7);--c-transport:#338ced;--c-food:#e76624;--c-grocery:#00a888;--c-bills:#d28e05;--c-shopping:#e24d8b;--c-home:#0aac23;--c-fun:#9887ef;--c-health:#eb6263;--c-other:#6b7280;--c-in:#34d399}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d14;--card:#151824;--ink:#f2f3f8;--mute:#8d93a8;--rule:#232739;--soft:#1d2132;--g1:#4338ca;--g2:#7c3aed;--g3:#db2777;--brand:#9887ef;--in:#34d399;--warn:#fb7185;--on:#0b0d14;--glass:rgba(21,24,36,.88);--sh:0 12px 32px -14px rgba(0,0,0,.7);--c-transport:#338ced;--c-food:#e76624;--c-grocery:#00a888;--c-bills:#d28e05;--c-shopping:#e24d8b;--c-home:#0aac23;--c-fun:#9887ef;--c-health:#eb6263;--c-other:#6b7280;--c-in:#34d399}
-:root[data-skin=macaron]{color-scheme:light;--bg:#fff4f6;--card:#fff;--ink:#4a3f47;--mute:#968892;--rule:#f6e5ea;--soft:#fff0f3;--g1:#ffb3c8;--g2:#ffcfae;--g3:#b8e2ff;--hink:#4a3f47;--brand:#e0668d;--warn:#e0466f;--glass:rgba(255,250,251,.9)}
+:root{color-scheme:light;--bg:#f3f4f9;--card:#fff;--ink:#141726;--mute:#7b8197;--rule:#eceef4;--soft:#f1f2f8;--g1:#5b5bf6;--g2:#8b5cf6;--g3:#ec4899;--hink:#fff;--brand:#6a4ce2;--in:#16a34a;--out:#e5484d;--warn:#e11d48;--on:#fff;--glass:rgba(255,255,255,.88);--sh:0 12px 32px -14px rgba(28,32,68,.22);--c-transport:#257de0;--c-food:#f47230;--c-grocery:#00b894;--c-bills:#f2a600;--c-shopping:#ee7fac;--c-home:#008a17;--c-fun:#6a4ce2;--c-health:#ec4647;--c-other:#9aa1b2;--c-in:#16a34a}
+@media(prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#0b0d14;--card:#151824;--ink:#f2f3f8;--mute:#8d93a8;--rule:#232739;--soft:#1d2132;--g1:#4338ca;--g2:#7c3aed;--g3:#db2777;--brand:#9887ef;--in:#34d399;--out:#ff6b6b;--warn:#fb7185;--on:#0b0d14;--glass:rgba(21,24,36,.88);--sh:0 12px 32px -14px rgba(0,0,0,.7);--c-transport:#338ced;--c-food:#e76624;--c-grocery:#00a888;--c-bills:#d28e05;--c-shopping:#e24d8b;--c-home:#0aac23;--c-fun:#9887ef;--c-health:#eb6263;--c-other:#6b7280;--c-in:#34d399}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d14;--card:#151824;--ink:#f2f3f8;--mute:#8d93a8;--rule:#232739;--soft:#1d2132;--g1:#4338ca;--g2:#7c3aed;--g3:#db2777;--brand:#9887ef;--in:#34d399;--out:#ff6b6b;--warn:#fb7185;--on:#0b0d14;--glass:rgba(21,24,36,.88);--sh:0 12px 32px -14px rgba(0,0,0,.7);--c-transport:#338ced;--c-food:#e76624;--c-grocery:#00a888;--c-bills:#d28e05;--c-shopping:#e24d8b;--c-home:#0aac23;--c-fun:#9887ef;--c-health:#eb6263;--c-other:#6b7280;--c-in:#34d399}
+:root[data-skin=macaron]{color-scheme:light;--bg:#fff4f6;--card:#fff;--ink:#4a3f47;--mute:#968892;--rule:#f6e5ea;--soft:#fff0f3;--g1:#ffb3c8;--g2:#ffcfae;--g3:#b8e2ff;--hink:#4a3f47;--brand:#e0668d;--warn:#e0466f;--out:#e5566f;--in:#2f9e6e;--glass:rgba(255,250,251,.9)}
 :root{--red:var(--warn);--blue:var(--in);--tint:color-mix(in srgb,var(--brand) 14%,transparent)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -61,7 +61,10 @@ button{cursor:pointer}
 .hero .big span{font-size:.42em;font-weight:700;margin-right:.2em;vertical-align:.6em;opacity:.85}
 .minis{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mini{background:rgba(255,255,255,.16);border-radius:16px;padding:8px 10px}
-.mini small{display:block;font-size:12px;opacity:.8}
+.mini small{display:flex;align-items:center;gap:5px;font-size:12px;opacity:.9;white-space:nowrap}
+.dot{flex:none;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#fff}
+.dot.o{background:#ff6b6b}
+.dot.i{background:#22c55e}
 .mini b{font-size:15px;font-weight:700}
 .meter{position:relative;margin:12px 0 0}
 .meter .track{height:8px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
@@ -126,9 +129,11 @@ button{cursor:pointer}
 .row .main{flex:1;overflow:hidden}
 .row .t1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:600}
 .row .t2{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-.row .amt{font-weight:700;font-size:16px}
+.row .amt{font-weight:700;font-size:16px;color:var(--out)}
 .row .amt.in{color:var(--in)}
 .row.skip .amt{color:var(--mute);text-decoration:line-through}
+.dh .o{color:var(--out);font-weight:700}
+.dh .i{color:var(--in);font-weight:700;margin-left:8px}
 .empty{margin-top:16px;padding:20px;color:var(--mute);font-size:15px;background:var(--card);border-radius:22px;box-shadow:var(--sh)}
 .empty h3{color:var(--ink);font-size:18px;margin:0 0 8px;font-weight:800}
 .empty ol{padding-left:1.2em;margin:8px 0}
@@ -156,6 +161,7 @@ button{cursor:pointer}
 .kpi{background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--sh)}
 .kpi small{display:block;color:var(--mute);font-size:12px;font-weight:600}
 .kpi b{font-size:17px;font-weight:800}
+.kpi b.o{color:var(--out)}
 .donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
 @media(max-width:380px){.donut{grid-template-columns:120px minmax(0,1fr);gap:12px}}
 .dn{width:100%;height:auto;display:block}
@@ -165,7 +171,7 @@ button{cursor:pointer}
 .leg i{width:10px;height:10px;border-radius:3px;background:var(--c)}
 .leg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .leg b{font-weight:700}
-.cat{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.cat{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
 .cat:last-child{border-bottom:0}
 .cat .nm{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
 .cat .nm span{color:var(--mute);font-size:12px;font-weight:500}
@@ -174,8 +180,8 @@ button{cursor:pointer}
 .cat .tr i.over{background:var(--warn)}
 .bars{position:relative;height:150px}
 .bars svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.bars .b{fill:var(--brand)}
-.bars .b.t{fill:var(--g3)}
+.bars .b{fill:var(--out);opacity:.7}
+.bars .b.t{fill:var(--out);opacity:1}
 .bars text{fill:var(--mute);font-size:12px;font-family:inherit}
 .bars line{stroke:var(--rule)}
 table.top{width:100%;border-collapse:collapse;font-size:14px}
@@ -183,10 +189,6 @@ table.top td{padding:10px 0;border-bottom:1px solid var(--rule)}
 table.top tr:last-child td{border-bottom:0}
 table.top td:last-child{text-align:right;font-weight:700}
 table.top td span{color:var(--mute);font-size:12px;margin-left:6px;font-weight:500}
-.city{width:100%;height:auto;display:block;margin:6px 0}
-.city .bd{fill:var(--soft);fill:color-mix(in srgb,var(--c) 22%,var(--card));stroke:var(--c);stroke-width:1.3}
-.city .wn,.city .aw{fill:var(--c)}
-.city .gd{stroke:var(--rule);stroke-width:2;stroke-linecap:round}
 </style>
 <section class="view" id="v-inbox"></section>
 <section class="view" id="v-stats"></section>
@@ -214,7 +216,7 @@ table.top td span{color:var(--mute);font-size:12px;margin-left:6px;font-weight:5
 .no{color:var(--warn);font-weight:700}
 .pend{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:14px 16px;margin:12px 0}
 .pend .ph{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
-.pend .ph b{font-size:20px;color:var(--ink);font-weight:800}
+.pend .ph b{font-size:20px;color:var(--out);font-weight:800}
 .pend .ph b.in{color:var(--in)}
 .pend .pn{font-size:15px;font-weight:600;margin:2px 0 4px}
 .raw{font-size:12px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
@@ -282,6 +284,12 @@ details.log summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;margin:4px 0 12px}
 .seg button{height:40px;border:0;background:none;font-size:15px;font-weight:700;border-radius:11px;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.seg button[data-type=out][aria-pressed=true],.rseg button[data-ty=out][aria-pressed=true]{color:var(--out)}
+.seg button[data-type=in][aria-pressed=true]{color:var(--in)}
+.amtin input{color:var(--out)}
+.amtin.in input{color:var(--in)}
+.kp-amt{color:var(--out)}
+.kp-amt small{color:var(--mute)}
 .amtin{display:flex;align-items:baseline;gap:8px;padding:4px 2px 10px;border-bottom:2px solid var(--rule);margin-bottom:14px}
 .amtin span{font-size:18px;color:var(--mute);font-weight:700}
 .amtin input{flex:1;border:0;background:none;font-size:40px;font-weight:800;padding:0;width:100%}
@@ -299,7 +307,7 @@ details.log summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 
 .rv .l1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .rv .l2{grid-column:2;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
 .rv select,.rv input.inpt{height:44px}
-.rv .amtx{font-weight:800}
+.rv .amtx{font-weight:800;color:var(--out)}
 .rv .amtx.inc{color:var(--in)}
 .rseg{grid-column:2;margin:0;width:160px;padding:3px;border-radius:12px}
 .rseg button{height:32px;font-size:13px;border-radius:9px}
@@ -539,7 +547,7 @@ function renderHero() {
   $('#htotal').innerHTML = '<span>RM</span>' + fmt(s.o);
   const todayOut = cur ? sums(list.filter(t => dkey(t.t) === dkey(Date.now()))).o : null;
   const bal = s.i - s.o, dim = new Date(y, m + 1, 0).getDate();
-  $('#hsub').innerHTML = '<div class="mini"><small>' + (cur ? '今天' : '日均') + '</small><b class="num">' + fmt(cur ? todayOut : Math.round(s.o / dim)) + '</b></div><div class="mini"><small>收入</small><b class="num">' + fmt(s.i) + '</b></div><div class="mini"><small>结余</small><b class="num">' + (bal < 0 ? '-' : '') + fmt(Math.abs(bal)) + '</b></div>';
+  $('#hsub').innerHTML = '<div class="mini"><small><i class="dot o">↓</i>' + (cur ? '今天支出' : '日均支出') + '</small><b class="num">' + fmt(cur ? todayOut : Math.round(s.o / dim)) + '</b></div><div class="mini"><small><i class="dot i">↑</i>收入</small><b class="num">' + fmt(s.i) + '</b></div><div class="mini"><small>结余</small><b class="num">' + (bal < 0 ? '-' : '') + fmt(Math.abs(bal)) + '</b></div>';
   const st = $('#streak'), sn = cur ? streak() : 0;
   st.hidden = !cur;
   st.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 2 1 3 2 3.5C11 9 10.5 5.5 12 2z"/></svg>' + (sn ? '连续记账 ' + sn + ' 天' : '今天还没记');
@@ -629,12 +637,13 @@ function renderList() {
     return;
   }
   const now = Date.now(), yest = now - 864e5;
-  let html = '', cur = '', dayOut = 0, buf = '';
-  const flush = () => { if (!cur) return; const d = new Date(buf.t); const name = (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + WD[d.getDay()] + (cur === dkey(now) ? ' · 今天' : cur === dkey(yest) ? ' · 昨天' : ''); html += '<div class="day" id="d-' + cur + '"><div class="dh"><b>' + name + '</b><span class="num">' + (dayOut ? '支出 RM ' + fmt(dayOut) : '') + '<button class="tk" data-day="' + cur + '">小票</button></span></div><div class="dcard">' + buf.h + '</div></div>'; };
+  let html = '', cur = '', dayOut = 0, dayIn = 0, buf = '';
+  const flush = () => { if (!cur) return; const d = new Date(buf.t); const name = (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + WD[d.getDay()] + (cur === dkey(now) ? ' · 今天' : cur === dkey(yest) ? ' · 昨天' : ''); html += '<div class="day" id="d-' + cur + '"><div class="dh"><b>' + name + '</b><span class="num">' + (dayOut ? '<span class="o">支出 ' + fmt(dayOut) + '</span>' : '') + (dayIn ? '<span class="i">收入 ' + fmt(dayIn) + '</span>' : '') + '<button class="tk" data-day="' + cur + '">小票</button></span></div><div class="dcard">' + buf.h + '</div></div>'; };
   for (const t of list) {
     const k = dkey(t.t);
-    if (k !== cur) { flush(); cur = k; dayOut = 0; buf = { t: t.t, h: '' }; }
+    if (k !== cur) { flush(); cur = k; dayOut = 0; dayIn = 0; buf = { t: t.t, h: '' }; }
     if (t.type !== 'in' && !t.internal) dayOut += t.amt;
+    else if (t.type === 'in' && !t.internal && t.cat !== 'repay') dayIn += t.amt;
     buf.h += rowHTML(t);
   }
   flush();
@@ -655,7 +664,7 @@ function renderStats() {
   const top = rows[0];
   let h = '<h2 class="h2">' + (top ? '钱主要花在' + esc(cat(top[0]).n) + '，占 ' + Math.round(top[1] / s.o * 100) + '%' : (m + 1) + '月还没有支出') + '</h2>';
   h += '<p class="lede">' + (prev ? '比上个月' + (cur ? '同期（1–' + days + '日）' : '') + (s.o >= prev ? '多花 ' : '少花 ') + 'RM ' + fmt(Math.abs(s.o - prev)) + '，上月' + (cur ? '同期' : '') + ' RM ' + fmt(prev) + '。' : '上个月同期没有记录可比较。') + '</p>';
-  h += '<div class="kpis"><div class="kpi"><small>支出</small><b class="num">' + fmt(s.o) + '</b></div><div class="kpi"><small>日均</small><b class="num">' + fmt(Math.round(s.o / days)) + '</b></div><div class="kpi"><small>笔数</small><b class="num">' + list.filter(t => t.type === 'out' && !t.internal).length + '</b></div></div>';
+  h += '<div class="kpis"><div class="kpi"><small>支出</small><b class="num o">' + fmt(s.o) + '</b></div><div class="kpi"><small>日均支出</small><b class="num o">' + fmt(Math.round(s.o / days)) + '</b></div><div class="kpi"><small>笔数</small><b class="num">' + list.filter(t => t.type === 'out' && !t.internal).length + '</b></div></div>';
   if (rows.length) {
     const slots = rows.filter(([k]) => CV[k]).slice(0, 7), keep = new Set(slots.map(r => r[0]));
     const rest = rows.filter(([k]) => !keep.has(k)), restV = rest.reduce((a, r) => a + r[1], 0);
@@ -668,7 +677,7 @@ function renderStats() {
     h += '<div class="card"><h3>花在哪里</h3><div class="donut"><svg class="dn" viewBox="0 0 160 160" role="img" aria-label="支出分类占比"><circle cx="80" cy="80" r="60" fill="none" style="stroke:var(--soft)" stroke-width="20"/>' + arcs + '<text x="80" y="75" text-anchor="middle" font-size="11" style="fill:var(--mute)">' + (m + 1) + '月支出</text><text x="80" y="95" text-anchor="middle" font-size="' + (tot.length > 11 ? 13 : 15) + '" font-weight="800">' + tot + '</text></svg><div class="leg">' + segs.map(g => '<div style="--c:' + g.c + '"><i></i><span>' + esc(g.n) + '</span><b class="num">' + Math.round(g.v / s.o * 100) + '%</b></div>').join('') + '</div></div></div>';
     h += '<div class="card"><h3>每天花了多少</h3><div class="bars" id="dbars"></div></div>';
     const mx = rows[0][1];
-    h += '<div class="card"><h3>分类和预算</h3><p style="margin-top:0">点一下可以设预算、改图标和名字</p>' + rows.map(([k, v]) => { const B = catBud(k), over = B && v > B; return '<div class="cat" data-ce="' + k + '" style="--c:' + cvar(k) + '">' + badge(k) + '<div class="nm">' + esc(cat(k).n) + ' <span class="num">' + (B ? (over ? '超出 RM ' + fmt(v - B) : '预算 ' + fmt(B) + ' · 剩 ' + fmt(B - v)) : Math.round(v / s.o * 100) + '%') + '</span></div><b class="num">RM ' + fmt(v) + '</b><div class="tr"><i class="' + (over ? 'over' : '') + '" style="width:' + (B ? Math.min(100, v / B * 100) : v / mx * 100).toFixed(1) + '%"></i></div></div>'; }).join('') + '</div>';
+    h += '<div class="card"><h3>分类支出</h3>' + rows.map(([k, v]) => { const B = catBud(k), over = B && v > B; return '<div class="cat" style="--c:' + cvar(k) + '">' + badge(k) + '<div class="nm">' + esc(cat(k).n) + ' <span class="num">' + (B ? (over ? '超出 RM ' + fmt(v - B) : '预算 ' + fmt(B) + ' · 剩 ' + fmt(B - v)) : Math.round(v / s.o * 100) + '%') + '</span></div><b class="num">RM ' + fmt(v) + '</b><div class="tr"><i class="' + (over ? 'over' : '') + '" style="width:' + (B ? Math.min(100, v / B * 100) : v / mx * 100).toFixed(1) + '%"></i></div></div>'; }).join('') + '</div>';
     const g = {};
     for (const t of list) { if (t.type !== 'out' || t.internal) continue; const k = (t.note || cat(t.cat).n).trim(); g[k] = g[k] || { v: 0, n: 0 }; g[k].v += t.amt; g[k].n++; }
     const tops = Object.entries(g).sort((a, b) => b[1].v - a[1].v).slice(0, 6);
@@ -678,9 +687,8 @@ function renderStats() {
   for (const t of list) if (t.type === 'out' && !t.internal) { const a = t.acc || guessAcc(t); byAcc[a] = (byAcc[a] || 0) + t.amt; }
   const ar = Object.entries(byAcc).sort((a, b) => b[1] - a[1]);
   if (ar.length) h += '<div class="card"><h3>按账户</h3><table class="top"><tbody>' + ar.map(([a, v]) => '<tr><td>' + esc(accName(a) || a) + '<span>' + Math.round(v / s.o * 100) + '%</span></td><td class="num">RM ' + fmt(v) + '</td></tr>').join('') + '</tbody></table></div>';
-  h += cityHTML(list);
   const ir = Object.entries(inc).sort((a, b) => b[1] - a[1]);
-  if (ir.length) h += '<div class="card"><h3>收入 RM ' + fmt(s.i) + '</h3>' + ir.map(([k, v]) => '<div class="cat" data-ce="' + k + '" style="--c:var(--c-in)">' + badge(k, 'in') + '<div class="nm">' + esc(cat(k).n) + '</div><b class="num">RM ' + fmt(v) + '</b><div class="tr"><i style="width:' + (v / ir[0][1] * 100).toFixed(1) + '%"></i></div></div>').join('') + '</div>';
+  if (ir.length) h += '<div class="card"><h3>收入 <span style="color:var(--in)">RM ' + fmt(s.i) + '</span></h3>' + ir.map(([k, v]) => '<div class="cat" style="--c:var(--c-in)">' + badge(k, 'in') + '<div class="nm">' + esc(cat(k).n) + '</div><b class="num">RM ' + fmt(v) + '</b><div class="tr"><i style="width:' + (v / ir[0][1] * 100).toFixed(1) + '%"></i></div></div>').join('') + '</div>';
   if (repaid) h += '<div class="card"><h3>收回的还款 RM ' + fmt(repaid) + '</h3><p style="margin:0">别人还你的钱（TNG 转入都算这里），不算进收入。</p></div>';
   $('#v-stats').innerHTML = h;
   if ($('#dbars')) dbarsRO.observe($('#dbars'));
@@ -704,39 +712,7 @@ function drawDaily() {
   [1, 10, 20, days].forEach((d, k) => { const x = (d - 1) * (bw + gap) + bw / 2; svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="' + (k === 0 ? 'start' : k === 3 ? 'end' : 'middle') + '">' + d + (k === 0 ? '日' : '') + '</text>'; });
   el.innerHTML = '<svg role="img" aria-label="每天的支出">' + svg + '</svg>';
 }
-$('#v-stats').addEventListener('click', e => { const c = e.target.closest('[data-ce]'); if (c) openCatEdit(c.dataset.ce); });
 
-// ---------- 记账小城 (each expense becomes a building) ----------
-const NOUN = { food: '餐厅', grocery: '杂货店', bills: '电站', health: '诊所', transport: '车站', shopping: '商店', fun: '游乐场', home: '房子', edu: '学校', gift: '礼品店', transfer: '银行', other: '小屋' };
-function cityHTML(list) {
-  const out = list.filter(t => t.type === 'out' && !t.internal).sort((a, b) => a.t - b.t);
-  if (!out.length) return '';
-  const shown = out.slice(-60), mx = Math.max(...shown.map(t => t.amt)), W = 360, RH = 92;
-  let x = 8, row = 0, svg = '';
-  const rows = [[]];
-  for (const t of shown) {
-    const k = cat(t.cat).k, w = k === 'shopping' || k === 'transport' || k === 'grocery' ? 34 : k === 'home' ? 28 : 24;
-    if (x + w > W - 8) { row++; x = 8; rows.push([]); }
-    rows[row].push({ t, k, x, w }); x += w + 4;
-  }
-  rows.forEach((r, ri) => {
-    const base = RH * (ri + 1) - 8;
-    svg += '<line class="gd" x1="4" x2="' + (W - 4) + '" y1="' + base + '" y2="' + base + '"/>';
-    for (const b of r) {
-      const h = 22 + 52 * Math.log(1 + b.t.amt / 100) / Math.log(1 + mx / 100), y = base - h, c = cvar(b.k);
-      let g = '<g style="--c:' + c + '"><rect class="bd" x="' + b.x + '" y="' + y.toFixed(1) + '" width="' + b.w + '" height="' + h.toFixed(1) + '" rx="2"/>';
-      if (b.k === 'home') g += '<path class="bd" d="M' + (b.x - 2) + ',' + y.toFixed(1) + 'L' + (b.x + b.w / 2) + ',' + (y - 12).toFixed(1) + 'L' + (b.x + b.w + 2) + ',' + y.toFixed(1) + 'Z"/>';
-      if (b.k === 'food' || b.k === 'gift') for (let i = 0; i < b.w; i += 6) g += '<rect class="aw" x="' + (b.x + i) + '" y="' + (y + 6).toFixed(1) + '" width="3" height="5"/>';
-      if (b.k === 'shopping' || b.k === 'grocery') g += '<rect class="aw" x="' + (b.x + 4) + '" y="' + (y + 4).toFixed(1) + '" width="' + (b.w - 8) + '" height="4"/>';
-      for (let wy = y + 15; wy < base - 8; wy += 9) for (let wx = b.x + 5; wx < b.x + b.w - 5; wx += 7) g += '<rect class="wn" x="' + wx + '" y="' + wy.toFixed(1) + '" width="3" height="4"/>';
-      svg += '<g><title>' + esc(title(b.t)) + ' RM ' + fmt(b.t.amt) + '</title>' + g + '</g></g>';
-    }
-  });
-  const cnt = {};
-  for (const t of out) { const n = NOUN[cat(t.cat).k] || '小屋'; cnt[n] = (cnt[n] || 0) + 1; }
-  const desc = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n, c]) => c + ' 间' + n).join('、');
-  return '<div class="card"><h3>这个月的记账小城</h3><svg class="city" viewBox="0 0 ' + W + ' ' + (RH * rows.length) + '" role="img" aria-label="记账小城，' + out.length + ' 栋楼">' + svg + '</svg><p class="lede">每记一笔就盖一栋楼，花得越多楼越高。小城现在有 ' + out.length + ' 栋楼：' + desc + (out.length > 60 ? '（只画最近 60 栋）' : '') + '。</p></div>';
-}
 
 // ---------- settings ----------
 function renderMore() {
@@ -836,7 +812,7 @@ function openEditor(id, preset) {
   const d = new Date(t.t), dv = ymd(t.t) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   openSheet(old ? (old.status === 'pending' ? '确认这一笔' : '修改这一笔') : '记一笔',
     '<div class="seg"><button type="button" data-type="out" aria-pressed="' + (t.type !== 'in') + '">支出</button><button type="button" data-type="in" aria-pressed="' + (t.type === 'in') + '">收入</button></div>' +
-    '<label class="amtin"><span>RM</span><input id="eAmt" inputmode="decimal" placeholder="0.00" value="' + (t.amt ? (t.amt / 100).toFixed(2) : '') + '" aria-label="金额"></label>' +
+    '<label class="amtin' + (t.type === 'in' ? ' in' : '') + '"><span>RM</span><input id="eAmt" inputmode="decimal" placeholder="0.00" value="' + (t.amt ? (t.amt / 100).toFixed(2) : '') + '" aria-label="金额"></label>' +
     '<div class="cats" id="eCats">' + catGrid(t.type, t.cat) + '</div>' +
     '<label class="lbl" for="eNote">备注 / 商家</label><input class="inpt" id="eNote" value="' + esc(t.note) + '" placeholder="例如 午餐、ZUS Coffee">' +
     '<span class="lbl">账户</span><div class="accs" id="eAcc">' + accChips(t.acc || guessAcc(t)) + '</div>' +
@@ -849,6 +825,7 @@ function openEditor(id, preset) {
   $('#eAcc').onclick = e => { const b = e.target.closest('[data-acc]'); if (!b) return; acc = b.dataset.acc; $('#eAcc').innerHTML = accChips(acc); };
   sb.querySelectorAll('[data-type]').forEach(b => b.onclick = () => {
     type = b.dataset.type; sb.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    sb.querySelector('.amtin').classList.toggle('in', type === 'in');
     if ($('#eAA')) $('#eAA').hidden = type === 'in';
     ck = P.guessCategory($('#eNote').value, type); $('#eCats').innerHTML = catGrid(type, ck);
   });
@@ -938,7 +915,7 @@ function receiptCanvas(key) {
   for (const t of items) {
     g.textAlign = 'left'; g.font = '13px ' + F; g.fillStyle = mute; g.fillText(hm(t.t), 30, y);
     g.font = '15px ' + F; g.fillStyle = ink; g.fillText(fit(title(t), 170), 76, y);
-    g.textAlign = 'right'; g.fillStyle = t.type === 'in' ? '#16a34a' : ink;
+    g.textAlign = 'right'; g.fillStyle = t.type === 'in' ? '#16a34a' : '#e5484d';
     g.fillText((t.type === 'in' ? '+' : '-') + fmt(t.amt) + (t.internal ? '*' : ''), W - 30, y);
     if (!t.internal && t.cat !== 'repay') { if (t.type === 'in') inc += t.amt; else out += t.amt; }
     y += LH;
@@ -1067,9 +1044,9 @@ function renderReview() {
 const CODES = 'food 餐饮, grocery 超市日用, bills 账单缴费, health 医疗, transport 交通, shopping 购物, fun 娱乐, home 住房, edu 教育, gift 人情红包, transfer 转账, other 其他；收入用 repay 还款, salary 工资, refund 退款返现, transfer_in 转入, other_in 其他收入（Touch \'n Go 收到别人转来的钱一律用 repay）';
 function todayLine() { const d = new Date(); return '今天是 ' + ymd(d) + '（' + WD[d.getDay()] + '），现在 ' + hm(d) + '。'; }
 const SHAPE = '只回复 JSON，格式：{"kind":"receipt|tng|bank|other","items":[{"amount":12.5,"type":"out","merchant":"ZUS Coffee","note":"简短中文说明","category":"food","date":"2026-12-07","time":"14:05","internal":false,"source":"tng"}]}。source 写这一笔来自哪种图：receipt、tng、bank 或 other。没有交易就回复 {"kind":"other","items":[]}。';
-function imgPrompt(n) {
-  return '你在帮一位马来西亚用户记账，货币是 RM（令吉）。' + (n > 1 ? '这里有 ' + n + ' 张图片，每张都要看；同一笔交易如果在两张图里重复出现（例如截图有重叠），只算一次。每张图片可能是：' : '这张图片可能是：') + '收据或发票、Touch \'n Go eWallet 的交易详情或交易记录列表截图、银行 App（Maybank MAE、CIMB OCTO、Public Bank、RHB、Hong Leong 等）的交易截图、DuitNow 转账收据、短信或通知截图。\n' +
-    '找出图里每一笔真实的交易，一张图里有几笔就返回几笔，不要合并成一笔，也不要只取第一笔：\n- 一张收据算一笔，金额用最终实付的总额（含 SST、rounding 之后的 Total / Jumlah），不要用 Subtotal、Cash 收款或 Change 找零；照片里有好几张收据，就每张各算一笔。\n- 交易记录列表（TNG、银行 App、对账单）里每一行都单独算一笔，包括屏幕边缘只露出一部分但金额看得清的行。\n- 收据上的单项商品不要拆开，只记总额。\n- 钱包充值 Reload / Top up（从银行转进自己的钱包）internal 设为 true。\n- 收到的钱 type="in"，付出去的 type="out"。\n- merchant 写商家或对方名字，note 用很短的中文说明买了什么（看得出来的话）。\n' +
+function imgPrompt(n, strips) {
+  return '你在帮一位马来西亚用户记账，货币是 RM（令吉）。' + (strips ? '这 ' + n + ' 张图片是同一张很长的截图，按从上到下的顺序切成的几段，相邻两段之间有一点重叠：重叠部分里的同一笔交易只算一次；被切断、看不全的行，以在另一段里完整出现的为准。整张截图可能是：' : n > 1 ? '这里有 ' + n + ' 张图片，每张都要看；同一笔交易如果在两张图里重复出现（例如截图有重叠），只算一次。每张图片可能是：' : '这张图片可能是：') + '收据或发票、Touch \'n Go eWallet 的交易详情或交易记录列表截图、银行 App（Maybank MAE、CIMB OCTO、Public Bank、RHB、Hong Leong 等）的交易截图、DuitNow 转账收据、短信或通知截图。\n' +
+    '找出图里每一笔真实的交易，一张图里有几笔就返回几笔，不要合并成一笔，也不要只取第一笔：\n- 一张收据算一笔，金额用最终实付的总额（含 SST、rounding 之后的 Total / Jumlah），不要用 Subtotal、Cash 收款或 Change 找零；照片里有好几张收据，就每张各算一笔。\n- 交易记录列表（TNG、银行 App、对账单）里每一行都单独算一笔，包括屏幕边缘只露出一部分但金额看得清的行。TNG 的列表里，日期时间写在商家名字上面一行（例如 30 Nov, 19:24），+25 points 这类积分不是金额。\n- 收据上的单项商品不要拆开，只记总额。\n- 钱包充值 Reload / Top up（从银行转进自己的钱包）internal 设为 true。\n- 收到的钱 type="in"，付出去的 type="out"。\n- merchant 写商家或对方名字，note 用很短的中文说明买了什么（看得出来的话）。\n' +
     todayLine() + '图里写 Today / 今天、Yesterday / 昨天要换算成日期；没写年份就用今年；完全没有日期就 date 留 null。\n' +
     'category 只能用这些代码：' + CODES + '。\n' + SHAPE;
 }
@@ -1110,27 +1087,58 @@ function sampleErr(e) {
   if (c === 'cancelled') return '已停止。';
   if (c === 'not_granted' || c === 'sampling_disabled' || c === 'images_unavailable' || c === 'not_declared') { imgOK = false; return '这里不能使用 Claude 识别，可以手动记。'; }
   if (c === 'rate_limited') return '用得太频繁了，稍等一会儿再试。';
-  if (c === 'image_rejected') return '这张图片打不开，换一张 JPG / PNG 截图试试。';
+  if (c === 'image_rejected') return '这张图片太大了，没能读取。可以把长截图分成几张短一点的再试。';
   if (c === 'invalid_json' || c === 'empty_completion') return '没读懂这张图，换张清楚一点的再试。';
   if (c === 'session_expired') return '需要重新登录 Claude。';
   return '识别失败，请再试一次。';
 }
-const itemKey = it => it.type + '|' + it.amt + '|' + ymd(it.t) + '|' + String(it.note || '').toLowerCase().replace(/\s+/g, '').slice(0, 12);
+const itemKey = it => it.type + '|' + it.amt + '|' + ymd(it.t) + ' ' + hm(it.t) + '|' + String(it.note || '').toLowerCase().replace(/\s+/g, '').slice(0, 12);
 const uniqItems = list => { const seen = new Set(); return list.filter(it => { const k = itemKey(it); if (seen.has(k)) return false; seen.add(k); return true; }); };
+// A scrolling screenshot (e.g. a whole month of TNG history) is far taller than the recogniser accepts
+// (10,000 px a side) and would be shrunk until unreadable, so cut it into overlapping strips.
+const toJpeg = cv => new Promise(res => cv.toBlob(b => res(b), 'image/jpeg', 0.88));
+async function prepImages(files) {
+  const out = [];
+  for (const f of files) {
+    let bmp = null;
+    try { bmp = await createImageBitmap(f); } catch (e) { out.push({ blob: f }); continue; }
+    const w = bmp.width, h = bmp.height, tall = h > w * 2.2 && h > 2600;
+    if (!tall && Math.max(w, h) <= 4000) { out.push({ blob: f }); if (bmp.close) bmp.close(); continue; }
+    if (!tall) {
+      const sc = 3000 / Math.max(w, h), cv = document.createElement('canvas');
+      cv.width = Math.round(w * sc); cv.height = Math.round(h * sc);
+      cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+      out.push({ blob: await toJpeg(cv) }); if (bmp.close) bmp.close(); continue;
+    }
+    const W = Math.min(w, 1080), sc = W / w, srcH = Math.round(1500 / sc), ov = Math.round(160 / sc), ys = [];
+    for (let y = 0; y < h; y += srcH - ov) { ys.push(y); if (y + srcH >= h) break; }
+    for (let k = 0; k < ys.length; k++) {
+      const sh = Math.min(srcH, h - ys[k]), cv = document.createElement('canvas');
+      cv.width = W; cv.height = Math.round(sh * sc);
+      cv.getContext('2d').drawImage(bmp, 0, ys[k], w, sh, 0, 0, cv.width, cv.height);
+      out.push({ blob: await toJpeg(cv), tile: true, part: k + 1, parts: ys.length });
+    }
+    if (bmp.close) bmp.close();
+  }
+  return out.filter(x => x.blob);
+}
 async function readPhotos(files) {
   files = [...files].filter(f => !f.type || /^image\//.test(f.type)).slice(0, 20);
   if (!files.length) return;
   if (!sample || !imgOK) { toast('这里用不了图片识别，先手动记一笔'); openEditor(); return; }
-  const ctl = new AbortController(), n = files.length;
-  openReview([], { thumbs: files.map(f => URL.createObjectURL(f)), busy: true, ctl });
+  const ctl = new AbortController();
+  openReview([], { thumbs: files.map(f => URL.createObjectURL(f)), busy: '正在准备图片…', ctl });
+  const imgs = await prepImages(files);
+  if (!S.review || S.review.ctl !== ctl) return;
+  const n = imgs.length, tiles = imgs.some(x => x.tile);
   let per = 1;
   try { const lim = await sample.limits(); per = Math.max(1, Math.min(4, (lim.images && lim.images.maxCount) || 1)); } catch (e) { }
   const got = [], kinds = new Set(); let err = '';
   for (let i = 0; i < n; i += per) {
-    const batch = files.slice(i, i + per);
-    if (n > 1) { S.review.busy = '正在读第 ' + (i + 1) + (batch.length > 1 ? '–' + (i + batch.length) : '') + ' 张，共 ' + n + ' 张…'; renderReview(); }
+    const batch = imgs.slice(i, i + per);
+    if (n > 1) { S.review.busy = (tiles ? '长截图切成了 ' + n + ' 段，正在读第 ' : '正在读第 ') + (i + 1) + (batch.length > 1 ? '–' + (i + batch.length) : '') + (tiles ? ' 段…' : ' 张，共 ' + n + ' 张…'); renderReview(); }
     try {
-      const r = await sample.json(imgPrompt(batch.length), { images: batch, signal: ctl.signal });
+      const r = await sample.json(imgPrompt(batch.length, batch.some(x => x.tile)), { images: batch.map(x => x.blob), signal: ctl.signal });
       if (!S.review || S.review.ctl !== ctl) return;
       got.push(...fromAI(r, 'photo'));
       if (r && r.kind) kinds.add(r.kind);
@@ -1143,7 +1151,7 @@ async function readPhotos(files) {
   const R = S.review;
   R.busy = false; R.ctl = null;
   R.items = markDups(uniqItems(got));
-  R.kind = n > 1 ? n + ' 张图片，认出 ' + R.items.length + ' 笔' : (kinds.size === 1 ? KIND[[...kinds][0]] || '' : '');
+  R.kind = tiles ? '长截图分 ' + n + ' 段读完，认出 ' + R.items.length + ' 笔' : n > 1 ? n + ' 张图片，认出 ' + R.items.length + ' 笔' : (kinds.size === 1 ? KIND[[...kinds][0]] || '' : '');
   if (!R.items.length) R.err = err || '图里没找到交易金额。';
   else if (err) R.kind += '（有几张没读成功：' + err + '）';
   renderReview();
@@ -1384,6 +1392,10 @@ function setupNative() {
     const txt = ((o && o.lines) || []).map(l => l.text).join('\n');
     R.ocrText = (R.ocrText ? R.ocrText + '\n—— 下一张 ——\n' : '') + txt;
     ocrDone(i, n);
+  };
+  window.__onOcrProgress = (_, k, total) => {
+    const R = S.review; if (!R || !R.nat || !R.busy) return;
+    R.busy = '长截图：已识别 ' + k + ' / ' + total + ' 段…'; renderReview();
   };
   window.__onOcrError = (msg, i, n) => {
     if (!S.review || !S.review.nat) { toast(String(msg || '识别失败')); return; }

@@ -11,6 +11,7 @@ import android.content.pm.ResolveInfo;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.BitmapRegionDecoder;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.Matrix;
@@ -357,6 +358,11 @@ public class MainActivity extends Activity {
         if (i >= list.size()) return;
         final int n = list.size();
         new Thread(() -> {
+            int[] wh = imageSize(list.get(i));
+            if (wh != null && wh[1] > wh[0] * 2.2 && wh[1] > 3000) {
+                ocrTall(list.get(i), wh[0], wh[1], i, n, () -> ocrAt(list, i + 1));
+                return;
+            }
             Bitmap bmp = null;
             try { bmp = loadBitmap(list.get(i), 2200); } catch (Exception ignored) { }
             if (bmp == null) {
@@ -368,6 +374,97 @@ public class MainActivity extends Activity {
             final Bitmap img = bmp;
             runOnUiThread(() -> recognize(img, i, n, () -> ocrAt(list, i + 1)));
         }).start();
+    }
+
+    private int[] imageSize(Uri uri) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            BitmapFactory.decodeStream(in, null, o);
+        } catch (Exception e) {
+            return null;
+        }
+        return o.outWidth > 0 && o.outHeight > 0 ? new int[] { o.outWidth, o.outHeight } : null;
+    }
+
+    /**
+     * A scrolling screenshot (a whole month of TNG history) is too tall to read in one go: shrinking it
+     * makes the text unreadable. Read it in overlapping strips and put the lines back in page coordinates.
+     */
+    private void ocrTall(Uri uri, int w, int h, int i, int n, Runnable next) {
+        BitmapRegionDecoder dec = null;
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in != null) dec = BitmapRegionDecoder.newInstance(in, false);
+        } catch (Exception ignored) { }
+        if (dec == null) {
+            jsCall3("__onOcrError", "第 " + (i + 1) + " 张长截图打不开，已跳过。", i, n);
+            runOnUiThread(next);
+            return;
+        }
+        int sample = 1;
+        while (w / sample > 1440) sample *= 2;
+        final int strip = 2400 * sample, overlap = 200 * sample;
+        final List<Rect> parts = new ArrayList<>();
+        for (int y = 0; y < h; y += strip - overlap) {
+            parts.add(new Rect(0, y, w, Math.min(h, y + strip)));
+            if (y + strip >= h) break;
+        }
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inSampleSize = sample;
+        Bitmap first = null;
+        try { first = dec.decodeRegion(parts.get(0), o); } catch (Exception ignored) { }
+        jsCall3("__onOcrStart", first != null ? thumbnail(first) : "", i, n);
+        final BitmapRegionDecoder d = dec;
+        final int smp = sample;
+        final JSONArray all = new JSONArray();
+        runOnUiThread(() -> stripAt(d, parts, 0, smp, overlap / smp, all, w / smp, h / smp, i, n, next));
+    }
+
+    private void stripAt(BitmapRegionDecoder dec, List<Rect> parts, int k, int sample, int ov, JSONArray all, int outW, int outH, int i, int n, Runnable next) {
+        if (k >= parts.size()) {
+            dec.recycle();
+            try {
+                JSONObject out = new JSONObject();
+                out.put("lines", all);
+                out.put("w", outW);
+                out.put("h", outH);
+                jsCall3("__onOcr", out.toString(), i, n);
+            } catch (JSONException e) {
+                jsCall3("__onOcrError", "识别结果出错了，请再试一次。", i, n);
+            }
+            next.run();
+            return;
+        }
+        Rect r = parts.get(k);
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inSampleSize = sample;
+        Bitmap part = null;
+        try { part = dec.decodeRegion(r, o); } catch (Exception ignored) { }
+        if (part == null) { stripAt(dec, parts, k + 1, sample, ov, all, outW, outH, i, n, next); return; }
+        final int dy = r.top / sample, ph = part.getHeight(), last = parts.size() - 1;
+        if (recognizer == null) recognizer = TextRecognition.getClient(new ChineseTextRecognizerOptions.Builder().build());
+        recognizer.process(InputImage.fromBitmap(part, 0))
+            .addOnSuccessListener(text -> {
+                for (Text.TextBlock block : text.getTextBlocks()) {
+                    for (Text.Line line : block.getLines()) {
+                        Rect b = line.getBoundingBox();
+                        if (b != null) {
+                            // keep each line from one strip only: the overlap is split down the middle
+                            int cy = (b.top + b.bottom) / 2;
+                            if ((k > 0 && cy < ov / 2) || (k < last && cy >= ph - ov / 2)) continue;
+                        }
+                        try {
+                            JSONObject jo = new JSONObject();
+                            jo.put("text", line.getText());
+                            if (b != null) { jo.put("l", b.left); jo.put("t", b.top + dy); jo.put("r", b.right); jo.put("b", b.bottom + dy); }
+                            all.put(jo);
+                        } catch (JSONException ignored) { }
+                    }
+                }
+                jsCall3("__onOcrProgress", "", k + 1, parts.size());
+                stripAt(dec, parts, k + 1, sample, ov, all, outW, outH, i, n, next);
+            })
+            .addOnFailureListener(e -> stripAt(dec, parts, k + 1, sample, ov, all, outW, outH, i, n, next));
     }
 
     private void recognize(Bitmap img, int i, int n, Runnable next) {

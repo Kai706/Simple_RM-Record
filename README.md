@@ -45,8 +45,9 @@
 ## 五、不想装 Android Studio？用 GitHub 自动编译
 
 1. 注册一个免费的 GitHub 账号，新建一个仓库（Repository），可以设成 Private。
-2. 在仓库页面点 *uploading an existing file*，把解压后的 `RMBook-Android` 文件夹里的**所有内容**拖进去（包括隐藏的 `.github` 文件夹：在 Mac 的 Finder 里按 `Cmd + Shift + .` 可以显示隐藏文件），点 *Commit changes*。
-3. 打开仓库的 *Actions* 页面，等「Build APK」跑完（大约 5 分钟），点进去，在 *Artifacts* 下载 `RMBook-APK`，解压就是 APK。
+2. 把解压后的 `RMBook-Android` 文件夹里的**所有内容**（包括隐藏的 `.github` 文件夹）传上去：可以在网页上拖进去，也可以用 `git push`。
+3. 打开仓库的 *Actions* 页面，等「Build APK」跑完（大约 5 分钟，变成绿色勾）。
+4. **在手机上下载**：手机浏览器打开 `https://github.com/你的账号/仓库名/releases/latest`（私有仓库要先登录 GitHub），点 `RMBook.apk` 下载，下载完点开安装。
 
 ---
 
