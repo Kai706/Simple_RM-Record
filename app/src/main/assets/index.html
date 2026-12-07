@@ -316,9 +316,9 @@ html.noscroll,html.noscroll body{overflow:hidden;overscroll-behavior:none}
 .drow b{font-size:14px}.drow span{color:var(--mute)}.drow p{grid-column:1/-1;margin:0;color:var(--ink)}.drow small{grid-column:1/-1;color:var(--mute)}
 .navrow .sw.pay{display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--onb,#fff);background:linear-gradient(135deg,var(--g1),var(--g2))}
 .prow{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--rule)}.prow:last-child{border-bottom:0}
-.prow .tx{flex:1;min-width:0}.prow .tx b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow .tx small{color:var(--mute);font-size:12px}
-.prow .btn{padding:8px 12px;min-height:36px;font-size:14px}
-.who{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--soft)}.who span{flex:1;font-size:14px;font-weight:600}.who .btn{padding:6px 12px;min-height:34px;font-size:14px}
+.prow .tx{flex:1;min-width:0}.prow .tx b{display:block;font-size:15px;line-height:1.35;word-break:break-word}.prow .tx small{color:var(--mute);font-size:12px}
+.prow .btn{flex:none;padding:8px 12px;min-height:36px;font-size:14px}
+.who{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--soft)}.who span{flex:1;min-width:0;font-size:14px;font-weight:600;word-break:break-word}.who .btn{padding:6px 12px;min-height:34px;font-size:14px}
 .tips{margin:4px 0 0;padding-left:1.2em;color:var(--mute);font-size:14px;line-height:1.7}
 .pick2{display:flex;flex-direction:column;gap:10px;margin-top:4px}
 .opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:14px 16px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -580,8 +580,22 @@ const isTNG = t => t.acc === 'tng' || /\btng\b|touch\s*'?n\s*'?go|tngdigital/i.t
 // ---------- 转账名单: names you marked as 朋友 (friend) or 店家 (shop) ----------
 const payKey = x => String(x || '').toUpperCase().replace(/[^A-Z0-9一-鿿@&]+/g, ' ').trim();
 const GENERIC_NAME = /successful|berjaya|^transfer|payment|^received|incoming|ka-ching|成功|^转账|^付款/i;
-function payeeOf(t) { const n = String(t.note || '').trim(), k = payKey(n); return k.length >= 3 && !GENERIC_NAME.test(n) ? k : ''; }
-function payees() { if (!S.settings.payees || typeof S.settings.payees !== 'object') S.settings.payees = {}; return S.settings.payees; }
+/** Just the person/shop name: "TEH KAI MENG · DuitNow 转账" -> "TEH KAI MENG"; "DuitNow 转账 294114230" -> "" */
+function payeeName(note) {
+  let n = String(note || '').split(/\s*[·•|｜]\s*/)[0].trim();
+  n = n.replace(/\s*(?:duitnow\b|ibg\b|instant transfer\b|fund transfer\b|transfer(?:red)?\b|转账|付款|payment\b).*$/i, '').replace(/\b\d{5,}\b/g, '').replace(/\s+/g, ' ').trim();
+  return n.length >= 3 && /[A-Za-z一-鿿]{2}/.test(n) && !GENERIC_NAME.test(n) ? n : '';
+}
+function payeeOf(t) { return payKey(payeeName(t.note)); }
+function payees() {
+  if (!S.settings.payees || typeof S.settings.payees !== 'object') S.settings.payees = {};
+  const pl = S.settings.payees;
+  if (!S.payeesTidy) { // older lists kept the whole note as the name
+    S.payeesTidy = true;
+    for (const k of Object.keys(pl)) { const nk = payKey(payeeName(k)); if (nk !== k) { if (nk && !pl[nk]) pl[nk] = pl[k]; delete pl[k]; } }
+  }
+  return pl;
+}
 function payeeCat(r, type) { return r.kind === 'friend' ? (type === 'in' ? 'repay' : 'transfer') : (type === 'out' && r.cat && P.CAT[r.cat] ? r.cat : null); }
 function payeeRule(t) {
   if (t.internal || t.type === 'owe') return t;
@@ -608,7 +622,7 @@ function askRemember(nt, old) {
   if (!friend && nt.type !== 'out') return;
   const rule = friend ? { kind: 'friend' } : { kind: 'shop', cat: nt.cat }, cur = payees()[key];
   if (cur && cur.kind === rule.kind && cur.cat === rule.cat) return;
-  const name = nt.note.length > 24 ? nt.note.slice(0, 24) + '…' : nt.note;
+  const name = payeeName(nt.note);
   setTimeout(() => confirmBox('以后「' + name + '」都这样记？',
     friend ? '把 TA 当朋友：你转给 TA 记「转账」，TA 转给你记「还款」。' : '付给 TA 的钱都记成「' + cat(nt.cat).n + '」。',
     '记住', () => { const n = rememberPayee(key, rule); toast('已记住' + (n ? '，以前 ' + n + ' 笔也改好了' : '')); }), 350);
@@ -1146,7 +1160,7 @@ function payeeCands() {
   for (const t of allRaw()) {
     if (t.internal || t.type === 'owe' || !isTransferLike(t)) continue;
     const k = payeeOf(t); if (!k || pl[k]) continue;
-    const e = m.get(k) || { k, name: t.note.trim(), n: 0, last: 0, amt: 0, type: t.type };
+    const e = m.get(k) || { k, name: payeeName(t.note), n: 0, last: 0, amt: 0, type: t.type };
     e.n++; if (t.t > e.last) { e.last = t.t; e.amt = t.amt; e.type = t.type; }
     m.set(k, e);
   }
@@ -1154,7 +1168,7 @@ function payeeCands() {
 }
 function payeesHTML() {
   const pl = payees(), keys = Object.keys(pl).sort(), cands = payeeCands();
-  let h = '<p class="lede">朋友：你转给 TA 记「转账」，TA 转给你记「还款」。店家：按你选的分类记。点过之后，以前和以后的记录都会照这样记。</p>';
+  let h = '<p class="lede">朋友：转出记「转账」，收到记「还款」。店家：按你选的分类记。以前的记录会一起改。</p>';
   h += '<h3 class="pgsec">还没分类' + (cands.length ? '（' + cands.length + '）' : '') + '</h3>';
   h += cands.length ? '<div class="icl">' + cands.map(c => '<div class="prow"><span class="tx"><b>' + esc(c.name) + '</b><small>' + c.n + ' 笔 · 最近' + (c.type === 'in' ? '收到 ' : '转出 ') + money(c.amt) + '</small></span><button class="btn" data-pk="' + esc(c.k) + '" data-kind="friend">朋友</button><button class="btn" data-pk="' + esc(c.k) + '" data-kind="shop">店家</button></div>').join('') + '</div>'
     : '<p class="lede">转账记录里的名字都分好了。以后遇到新名字，会在「待确认」里问你。</p>';
@@ -1693,7 +1707,7 @@ function renderInbox() {
   if (list.length > 1) h += '<div class="btns" style="margin-bottom:4px"><button class="btn solid" data-act="all">全部确认</button></div>';
   h += list.map(t => {
     const inc = t.type === 'in';
-    return '<div class="pend" data-id="' + esc(t.id) + '"><div class="ph"><span>' + esc(t.app || '通知') + ' · ' + when(t.t) + '</span><b class="num' + (inc ? ' in' : '') + '">' + (inc ? '+' : '-') + fmt(t.amt) + '</b></div><div class="pn">' + (t.internal ? '钱包充值 · 确认后不计入收支' : esc(cat(t.cat).n) + ' · ' + esc(title(t))) + '</div><div class="raw">' + esc(t.raw || '') + '</div>' + (needsSort(t) ? '<div class="who"><span>「' + esc(t.note.length > 22 ? t.note.slice(0, 22) + '…' : t.note) + '」是？</span><button class="btn" data-act="pf">朋友</button><button class="btn" data-act="ps">店家</button></div>' : '') + '<div class="btns"><button class="btn" data-act="skip">忽略</button><button class="btn" data-act="edit">修改</button><button class="btn solid" data-act="ok">确认</button></div></div>';
+    return '<div class="pend" data-id="' + esc(t.id) + '"><div class="ph"><span>' + esc(t.app || '通知') + ' · ' + when(t.t) + '</span><b class="num' + (inc ? ' in' : '') + '">' + (inc ? '+' : '-') + fmt(t.amt) + '</b></div><div class="pn">' + (t.internal ? '钱包充值 · 确认后不计入收支' : esc(cat(t.cat).n) + ' · ' + esc(title(t))) + '</div><div class="raw">' + esc(t.raw || '') + '</div>' + (needsSort(t) ? '<div class="who"><span>「' + esc(payeeName(t.note)) + '」是？</span><button class="btn" data-act="pf">朋友</button><button class="btn" data-act="ps">店家</button></div>' : '') + '<div class="btns"><button class="btn" data-act="skip">忽略</button><button class="btn" data-act="edit">修改</button><button class="btn solid" data-act="ok">确认</button></div></div>';
   }).join('');
   if (S.log.length) h += '<details class="log"><summary>最近收到的通知（' + S.log.length + ' 条）</summary>' + S.log.slice(0, 40).map((l, i) => '<div class="lg"><div><b>' + esc(l.app) + '</b> · ' + when(l.time) + ' · <span>' + esc(l.res) + '</span></div><div class="raw">' + esc((l.title ? l.title + ' · ' : '') + l.text) + '</div>' + (/^(跳过|重复)/.test(l.res) ? '<button class="btn" data-log="' + i + '">手动记一笔</button>' : '') + '</div>').join('') + '</details>';
   else if (on) h += '<p class="lede">还没收到通知。可以去「设置 → 模拟一条通知」试一下，或者下次用 TNG 付款后回来看看。</p>';
@@ -1785,7 +1799,7 @@ function nativeAct(act, el) {
     else if (act === 'skip') { del(t.id); toast('已忽略', [['撤销', () => put(t)]]); }
     else if (act === 'edit') openEditor(t.id);
     else if (act === 'pf') { const n = rememberPayee(payeeOf(t), { kind: 'friend' }); toast('已记为朋友' + (n > 1 ? '，' + n + ' 笔都改好了' : '') + '，确认一下这笔'); }
-    else if (act === 'ps') pickCat('「' + t.note.slice(0, 20) + '」记成哪个分类？', P.OUT, k => { closeSheet(); const n = rememberPayee(payeeOf(t), { kind: 'shop', cat: k }); toast('已记为店家 · ' + cat(k).n + (n > 1 ? '，' + n + ' 笔都改好了' : '')); });
+    else if (act === 'ps') pickCat('「' + payeeName(t.note) + '」记成哪个分类？', P.OUT, k => { closeSheet(); const n = rememberPayee(payeeOf(t), { kind: 'shop', cat: k }); toast('已记为店家 · ' + cat(k).n + (n > 1 ? '，' + n + ' 笔都改好了' : '')); });
   }
 }
 ['#v-inbox', '#v-more'].forEach(sel => $(sel).addEventListener('click', e => {
