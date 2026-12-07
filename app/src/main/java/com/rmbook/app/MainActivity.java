@@ -822,8 +822,16 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void rebind() {
+            // Switching the listener component off and on makes the system bind it again — this also works after an
+            // app update, when some phones (Xiaomi) leave it unbound while settings still say "已开启".
+            ComponentName cn = new ComponentName(MainActivity.this, TxnListener.class);
+            PackageManager pm = getPackageManager();
+            try {
+                pm.setComponentEnabledSetting(cn, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+                pm.setComponentEnabledSetting(cn, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+            } catch (Exception ignored) { }
             if (Build.VERSION.SDK_INT >= 24) {
-                try { NotificationListenerService.requestRebind(new ComponentName(MainActivity.this, TxnListener.class)); } catch (Exception ignored) { }
+                try { NotificationListenerService.requestRebind(cn); } catch (Exception ignored) { }
             }
         }
 
