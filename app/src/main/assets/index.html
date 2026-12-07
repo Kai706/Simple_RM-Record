@@ -317,8 +317,9 @@ html.noscroll,html.noscroll body{overflow:hidden;overscroll-behavior:none}
 .navrow .sw.pay{display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--onb,#fff);background:linear-gradient(135deg,var(--g1),var(--g2))}
 .prow{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--rule)}.prow:last-child{border-bottom:0}
 .prow .tx{flex:1;min-width:0}.prow .tx b{display:block;font-size:15px;line-height:1.35;word-break:break-word}.prow .tx small{color:var(--mute);font-size:12px}
-.prow .btn{flex:none;padding:8px 12px;min-height:36px;font-size:14px}
-.who{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--soft)}.who span{flex:1;min-width:0;font-size:14px;font-weight:600;word-break:break-word}.who .btn{padding:6px 12px;min-height:34px;font-size:14px}
+.prow .btn{flex:none;padding:8px 10px;min-height:36px;font-size:13px}
+.who{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--soft)}.who span{flex:1;min-width:0;font-size:14px;font-weight:600;word-break:break-word}.who .btn{padding:6px 10px;min-height:34px;font-size:13px}
+.tip1{margin:8px 2px 0;font-size:13px;color:var(--mute)}
 .tips{margin:4px 0 0;padding-left:1.2em;color:var(--mute);font-size:14px;line-height:1.7}
 .pick2{display:flex;flex-direction:column;gap:10px;margin-top:4px}
 .opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:14px 16px;border:0;border-radius:16px;background:var(--soft);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -482,7 +483,6 @@ details.ocr pre{white-space:pre-wrap;font:12px/1.5 inherit;color:var(--mute);bac
 .toast{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:150px;transform:translateY(20px);max-width:520px;background:var(--ink);color:var(--card);padding:10px 8px 10px 16px;border-radius:16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;opacity:0;pointer-events:none;transition:.2s;z-index:20;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:none;pointer-events:auto}
 .toast span{flex:1}
-.sheet.on~.toast{bottom:auto;top:16px}
 .toast button{border:0;background:none;color:var(--card);font-weight:800;text-decoration:underline;padding:6px 8px;min-height:36px;white-space:nowrap;flex:none}
 </style>
 <div id="page" class="page" role="dialog" aria-modal="true" aria-labelledby="pgTitle" hidden><header class="pghead"><button id="pgBack" aria-label="返回">‹</button><b id="pgTitle"></b></header><div id="pgBody" class="pgbody"></div></div>
@@ -596,28 +596,56 @@ function payees() {
   }
   return pl;
 }
-function payeeCat(r, type) { return r.kind === 'friend' ? (type === 'in' ? 'repay' : 'transfer') : (type === 'out' && r.cat && P.CAT[r.cat] ? r.cat : null); }
+function myNames() { return Array.isArray(S.settings.myNames) ? S.settings.myNames : []; }
+/** Is this one of your own names? Same words in any order count ("TEH KAI MENG" = "KAI MENG TEH"). */
+function isMe(key) {
+  if (!key) return false;
+  const kt = key.split(' ').filter(Boolean);
+  return myNames().some(n => {
+    const nt = payKey(n).split(' ').filter(Boolean);
+    if (!nt.length) return false;
+    if (nt.length === 1 || kt.length === 1) return nt.join(' ') === kt.join(' ');
+    const a = new Set(kt), b = new Set(nt);
+    return nt.every(x => a.has(x)) || kt.every(x => b.has(x));
+  });
+}
+function ruleFor(key) { if (!key) return null; return isMe(key) ? { kind: 'self' } : payees()[key] || null; }
+/** Every record with one of your names = money moved between your own accounts: 转账 / 转入, not counted. */
+function applyMe() {
+  const fix = allRaw().filter(t => t.type !== 'owe' && isMe(payeeOf(t))).map(t => {
+    const c = t.type === 'in' ? 'transfer_in' : 'transfer';
+    return c !== t.cat || !t.internal ? Object.assign({}, t, { cat: c, internal: true }) : null;
+  }).filter(Boolean);
+  if (fix.length) putMany(fix);
+  return fix.length;
+}
+function payeeCat(r, type) { return r.kind === 'self' ? (type === 'in' ? 'transfer_in' : 'transfer') : r.kind === 'friend' ? (type === 'in' ? 'repay' : 'transfer') : (type === 'out' && r.cat && P.CAT[r.cat] ? r.cat : null); }
 function payeeRule(t) {
-  if (t.internal || t.type === 'owe') return t;
-  const r = payees()[payeeOf(t)];
-  if (!r) return t;
+  if (t.type === 'owe') return t;
+  const r = ruleFor(payeeOf(t));
+  if (!r || (t.internal && r.kind !== 'self')) return t;
   const c = payeeCat(r, t.type); if (c) t.cat = c;
+  if (r.kind === 'self') t.internal = true;
   t.known = true;
   return t;
 }
-const needsSort = t => !t.internal && t.type !== 'owe' && isTransferLike(t) && !!payeeOf(t) && !payees()[payeeOf(t)];
+const needsSort = t => !t.internal && t.type !== 'owe' && isTransferLike(t) && !!payeeOf(t) && !ruleFor(payeeOf(t));
 function rules(t) { return payeeRule(tngRule(t)); }
 const isTransferLike = t => ['transfer', 'transfer_in', 'repay'].includes(t.cat) || /transfer|received from|duitnow|转账|pindahan/i.test(t.raw || '');
 /** Remember a name, and fix the records that already have it. Returns how many were changed. */
 function rememberPayee(key, rule) {
+  const prev = payees()[key], self = rule.kind === 'self', wasSelf = !!prev && prev.kind === 'self' && !self;
   payees()[key] = rule; saveSettings();
-  const fix = allRaw().filter(t => payeeOf(t) === key && !t.internal && t.type !== 'owe').map(t => { const c = payeeCat(rule, t.type); return c && c !== t.cat ? Object.assign({}, t, { cat: c }) : null; }).filter(Boolean);
+  const fix = allRaw().filter(t => payeeOf(t) === key && (!t.internal || self || wasSelf) && t.type !== 'owe').map(t => {
+    const c = payeeCat(rule, t.type) || t.cat, internal = self ? true : wasSelf ? false : !!t.internal;
+    return c !== t.cat || internal !== !!t.internal ? Object.assign({}, t, { cat: c, internal }) : null;
+  }).filter(Boolean);
   if (fix.length) putMany(fix);
   return fix.length;
 }
 function askRemember(nt, old) {
   const key = payeeOf(nt);
-  if (!key || !old || old.cat === nt.cat || nt.internal || nt.type === 'owe') return;
+  if (!key || isMe(key) || !old || old.cat === nt.cat || nt.internal || nt.type === 'owe') return;
   const friend = ['transfer', 'transfer_in', 'repay'].includes(nt.cat);
   if (!friend && nt.type !== 'out') return;
   const rule = friend ? { kind: 'friend' } : { kind: 'shop', cat: nt.cat }, cur = payees()[key];
@@ -956,6 +984,7 @@ function drawDaily() {
 function renderMore() {
   const n = allRaw().length, card = (t, inner) => '<div class="card"><h3>' + t + '</h3>' + inner + '</div>';
   let h = '<h2 class="h2">设置</h2>';
+  h += card('我的名字', '<div class="field"><input class="inpt" id="myName" value="' + esc(myNames().join(', ')) + '" placeholder="TNG / 银行上显示的全名，例如 TEH KAI MENG" autocapitalize="characters" aria-label="我的名字"><button class="btn solid" id="saveMe">保存</button></div><p class="tip1">转给自己、从自己银行转进来的钱，不计入收支。有几个写法就用逗号分开。</p>');
   if (A) {
     const on = A.isNotifEnabled(), mon = (S.settings.monitored || []).length;
     h += card('TNG / 银行自动记账',
@@ -977,7 +1006,7 @@ function renderMore() {
     h += card('语音识别语言', '<div class="accs" id="vlang">' + [['zh-CN', '普通话'], ['yue-Hant-HK', '粤语'], ['en-MY', 'English'], ['ms-MY', 'Bahasa Melayu']].map(([v, l]) => '<button type="button" data-v="' + v + '" aria-pressed="' + ((S.settings.voiceLang || 'zh-CN') === v) + '">' + l + '</button>').join('') + '</div>');
   }
   const skNow = SKINS.find(x => x[0] === skinKey()) || SKINS[0], icNow = ICSTYLES.find(x => x[0] === (S.settings.iconStyle || 'duo')) || ICSTYLES[0];
-  const pc = Object.values(payees()), nf = pc.filter(r => r.kind === 'friend').length, ns = pc.length - nf, nc = payeeCands().length;
+  const pc = Object.values(payees()), nf = pc.filter(r => r.kind === 'friend').length, ns = pc.filter(r => r.kind === 'shop').length, nc = payeeCands().length;
   h += '<button class="card navrow" id="openPay"><span class="sw pay" aria-hidden="true">⇄</span><span class="nv"><b>转账名单</b><small>' + (pc.length ? '朋友 ' + nf + ' · 店家 ' + ns : '分清朋友和店家') + (nc ? ' · ' + nc + ' 个名字待分类' : '') + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
   h += '<button class="card navrow" id="openLook"><span class="sw" style="background:' + skNow[3] + '"></span><span class="nv"><b>外观</b><small>' + skNow[1] + ' · ' + icNow[1] + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
   const withBud = P.OUT.filter(c => catBud(c.k));
@@ -997,6 +1026,14 @@ function renderMore() {
   $('#saveB').onclick = () => { const v = parseFloat(String($('#budget').value).replace(/[^\d.]/g, '')) || 0; S.settings.budget = Math.round(v * 100) / 100; saveSettings(); toast(v ? '预算已设为 ' + money(Math.round(v * 100)) : '已取消预算'); };
   $('#openLook').onclick = openLook;
   $('#openPay').onclick = openPayees;
+  $('#saveMe').onclick = () => {
+    S.settings.myNames = [...new Set(String($('#myName').value).split(/[,，、;；\n]+/).map(x => x.replace(/\s+/g, ' ').trim().toUpperCase()).filter(x => x.length >= 2))].slice(0, 5);
+    const pl = payees(); for (const k of Object.keys(pl)) if (isMe(k)) delete pl[k];
+    saveSettings();
+    const n = applyMe();
+    toast(myNames().length ? '已保存' + (n ? '，' + n + ' 笔改成自己账户互转' : '') : '已清空你的名字');
+    renderMore();
+  };
   $('#v-more').querySelectorAll('[data-ce]').forEach(b => b.onclick = () => openCatEdit(b.dataset.ce));
   if ($('#addBud')) $('#addBud').onclick = () => pickCat('给哪个分类设预算？', P.OUT.filter(c => !catBud(c.k)), k => openCatEdit(k, true));
   $('#editCats').onclick = () => pickCat('改哪个分类？', P.OUT.concat(P.IN), k => openCatEdit(k));
@@ -1159,7 +1196,7 @@ function payeeCands() {
   const pl = payees(), m = new Map();
   for (const t of allRaw()) {
     if (t.internal || t.type === 'owe' || !isTransferLike(t)) continue;
-    const k = payeeOf(t); if (!k || pl[k]) continue;
+    const k = payeeOf(t); if (!k || ruleFor(k)) continue;
     const e = m.get(k) || { k, name: payeeName(t.note), n: 0, last: 0, amt: 0, type: t.type };
     e.n++; if (t.t > e.last) { e.last = t.t; e.amt = t.amt; e.type = t.type; }
     m.set(k, e);
@@ -1168,12 +1205,12 @@ function payeeCands() {
 }
 function payeesHTML() {
   const pl = payees(), keys = Object.keys(pl).sort(), cands = payeeCands();
-  let h = '<p class="lede">朋友：转出记「转账」，收到记「还款」。店家：按你选的分类记。以前的记录会一起改。</p>';
+  let h = '<p class="lede">' + (myNames().length ? '你的名字（' + esc(myNames().join('、')) + '）的转账算自己账户互转，不计入收支。' : '在「设置 → 我的名字」写上你的名字，转给自己的钱就不会算进收支。') + '朋友：转出记「转账」，收到记「还款」。店家：按你选的分类记。以前的记录会一起改。</p>';
   h += '<h3 class="pgsec">还没分类' + (cands.length ? '（' + cands.length + '）' : '') + '</h3>';
   h += cands.length ? '<div class="icl">' + cands.map(c => '<div class="prow"><span class="tx"><b>' + esc(c.name) + '</b><small>' + c.n + ' 笔 · 最近' + (c.type === 'in' ? '收到 ' : '转出 ') + money(c.amt) + '</small></span><button class="btn" data-pk="' + esc(c.k) + '" data-kind="friend">朋友</button><button class="btn" data-pk="' + esc(c.k) + '" data-kind="shop">店家</button></div>').join('') + '</div>'
     : '<p class="lede">转账记录里的名字都分好了。以后遇到新名字，会在「待确认」里问你。</p>';
   h += '<h3 class="pgsec">名单' + (keys.length ? '（' + keys.length + '）' : '') + '</h3>';
-  h += keys.length ? '<div class="icl">' + keys.map(k => { const r = pl[k]; return '<div class="prow"><span class="tx"><b>' + esc(k) + '</b><small>' + (r.kind === 'friend' ? '朋友 · 转出记转账，收到记还款' : '店家 · ' + esc(cat(r.cat).n)) + '</small></span><button class="btn" data-del="' + esc(k) + '">移除</button></div>'; }).join('') + '</div>'
+  h += keys.length ? '<div class="icl">' + keys.map(k => { const r = pl[k]; return '<div class="prow"><span class="tx"><b>' + esc(k) + '</b><small>' + (r.kind === 'self' ? '我自己 · 自己账户之间互转，不计入收支' : r.kind === 'friend' ? '朋友 · 转出记转账，收到记还款' : '店家 · ' + esc(cat(r.cat).n)) + '</small></span><button class="btn" data-edit="' + esc(k) + '">修改</button></div>'; }).join('') + '</div>'
     : '<p class="lede">还没有名字。也可以在修改某一笔的分类时，顺手把名字记住。</p>';
   return h;
 }
@@ -1181,10 +1218,20 @@ function openPayees() {
   const wire = () => {
     $('#pgBody').querySelectorAll('[data-pk]').forEach(b => b.onclick = () => {
       const k = b.dataset.pk;
-      if (b.dataset.kind === 'friend') { const n = rememberPayee(k, { kind: 'friend' }); toast('已记为朋友' + (n ? '，改好了 ' + n + ' 笔' : '')); refresh(); }
+      if (b.dataset.kind === 'self') { const n = rememberPayee(k, { kind: 'self' }); toast('已记为你自己，互转不计入收支' + (n ? '，改好了 ' + n + ' 笔' : '')); refresh(); }
+      else if (b.dataset.kind === 'friend') { const n = rememberPayee(k, { kind: 'friend' }); toast('已记为朋友' + (n ? '，改好了 ' + n + ' 笔' : '')); refresh(); }
       else pickCat('「' + k.slice(0, 20) + '」记成哪个分类？', P.OUT, c => { closeSheet(); const n = rememberPayee(k, { kind: 'shop', cat: c }); toast('已记为店家 · ' + cat(c).n + (n ? '，改好了 ' + n + ' 笔' : '')); refresh(); });
     });
-    $('#pgBody').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { delete payees()[b.dataset.del]; saveSettings(); toast('已移除，以前的记录不变'); refresh(); });
+    $('#pgBody').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+      const k = b.dataset.edit;
+      openSheet('「' + k + '」是？', '<div class="pick2"><button class="opt" data-k2="self"><b>我自己</b><small>自己账户之间互转，不计入收支</small></button><button class="opt" data-k2="friend"><b>朋友</b><small>转出记转账，收到记还款</small></button><button class="opt" data-k2="shop"><b>店家</b><small>选一个分类</small></button><button class="opt" data-k2="del"><b>从名单移除</b><small>以前的记录保持不变</small></button></div>');
+      $('#shBody').querySelectorAll('[data-k2]').forEach(o => o.onclick = () => {
+        const v = o.dataset.k2; closeSheet();
+        if (v === 'del') { delete payees()[k]; saveSettings(); toast('已移除，以前的记录不变'); refresh(); }
+        else if (v === 'shop') setTimeout(() => pickCat('「' + k.slice(0, 20) + '」记成哪个分类？', P.OUT, c => { closeSheet(); const n = rememberPayee(k, { kind: 'shop', cat: c }); toast('已改为店家 · ' + cat(c).n + (n ? '，改好了 ' + n + ' 笔' : '')); refresh(); }), 280);
+        else { const n = rememberPayee(k, { kind: v }); toast((v === 'self' ? '已改为你自己' : '已改为朋友') + (n ? '，改好了 ' + n + ' 笔' : '')); refresh(); }
+      });
+    });
   };
   const refresh = () => { const y = $('#page').scrollTop; $('#pgBody').innerHTML = payeesHTML(); wire(); $('#page').scrollTop = y; };
   openPage('转账名单', payeesHTML(), wire);
@@ -1682,7 +1729,7 @@ function processNotifs() {
       else {
         const t = rules({ id: newId(), amt: r.amt, type: r.type, cat: r.cat, note: r.note, t: time, src: 'notify', app, raw: (title ? title + ' · ' : '') + text, internal: r.internal });
         // a transfer to/from a name you have not sorted yet waits in 待确认, so you can tell 朋友 from 店家 once
-        const ok = S.settings.autoConfirm && r.conf === 'high' && !r.internal && !(r.p2p && !t.known && t.type === 'out');
+        const ok = S.settings.autoConfirm && r.conf === 'high' && (!t.internal || t.known) && !(r.p2p && !t.known && t.type === 'out');
         t.status = ok ? 'ok' : 'pending';
         S.txns.set(t.id, Object.assign({ id: t.id }, body(t)));
         if (ok) settleOwe(t);
@@ -1798,6 +1845,7 @@ function nativeAct(act, el) {
     if (act === 'ok') { confirmTx(t); toast('已记：' + title(t) + ' · ' + money(t.amt)); }
     else if (act === 'skip') { del(t.id); toast('已忽略', [['撤销', () => put(t)]]); }
     else if (act === 'edit') openEditor(t.id);
+    else if (act === 'pme') { const n = rememberPayee(payeeOf(t), { kind: 'self' }); toast('已记为你自己的账户，互转不计入收支' + (n > 1 ? '，' + n + ' 笔都改好了' : '')); }
     else if (act === 'pf') { const n = rememberPayee(payeeOf(t), { kind: 'friend' }); toast('已记为朋友' + (n > 1 ? '，' + n + ' 笔都改好了' : '') + '，确认一下这笔'); }
     else if (act === 'ps') pickCat('「' + payeeName(t.note) + '」记成哪个分类？', P.OUT, k => { closeSheet(); const n = rememberPayee(payeeOf(t), { kind: 'shop', cat: k }); toast('已记为店家 · ' + cat(k).n + (n > 1 ? '，' + n + ' 笔都改好了' : '')); });
   }
