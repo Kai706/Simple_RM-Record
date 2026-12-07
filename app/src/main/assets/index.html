@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RM 账本</title>
+<title>绵羊账目本</title>
+<link rel="icon" href="img/icon.png">
 <style>
 /* VOICE: a polished personal-finance app in the spirit of MOZE, Money Pro and Pennies — bright, calm, confident
    IDEA: a wallet of cards: one gradient balance card on top, soft white cards for everything else
@@ -13,7 +14,20 @@
 :root{color-scheme:light;--bg:#f3f4f9;--card:#fff;--ink:#141726;--mute:#7b8197;--rule:#eceef4;--soft:#f1f2f8;--g1:#5b5bf6;--g2:#8b5cf6;--g3:#ec4899;--hink:#fff;--brand:#6a4ce2;--in:#16a34a;--out:#e5484d;--warn:#e11d48;--on:#fff;--glass:rgba(255,255,255,.88);--sh:0 12px 32px -14px rgba(28,32,68,.22);--c-transport:#257de0;--c-food:#f47230;--c-grocery:#00b894;--c-bills:#f2a600;--c-shopping:#ee7fac;--c-home:#008a17;--c-fun:#6a4ce2;--c-health:#ec4647;--c-other:#9aa1b2;--c-in:#16a34a}
 @media(prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#0b0d14;--card:#151824;--ink:#f2f3f8;--mute:#8d93a8;--rule:#232739;--soft:#1d2132;--g1:#4338ca;--g2:#7c3aed;--g3:#db2777;--brand:#9887ef;--in:#34d399;--out:#ff6b6b;--warn:#fb7185;--on:#0b0d14;--glass:rgba(21,24,36,.88);--sh:0 12px 32px -14px rgba(0,0,0,.7);--c-transport:#338ced;--c-food:#e76624;--c-grocery:#00a888;--c-bills:#d28e05;--c-shopping:#e24d8b;--c-home:#0aac23;--c-fun:#9887ef;--c-health:#eb6263;--c-other:#6b7280;--c-in:#34d399}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b0d14;--card:#151824;--ink:#f2f3f8;--mute:#8d93a8;--rule:#232739;--soft:#1d2132;--g1:#4338ca;--g2:#7c3aed;--g3:#db2777;--brand:#9887ef;--in:#34d399;--out:#ff6b6b;--warn:#fb7185;--on:#0b0d14;--glass:rgba(21,24,36,.88);--sh:0 12px 32px -14px rgba(0,0,0,.7);--c-transport:#338ced;--c-food:#e76624;--c-grocery:#00a888;--c-bills:#d28e05;--c-shopping:#e24d8b;--c-home:#0aac23;--c-fun:#9887ef;--c-health:#eb6263;--c-other:#6b7280;--c-in:#34d399}
-:root[data-skin=macaron]{color-scheme:light;--bg:#fff4f6;--card:#fff;--ink:#4a3f47;--mute:#968892;--rule:#f6e5ea;--soft:#fff0f3;--g1:#ffb3c8;--g2:#ffcfae;--g3:#b8e2ff;--hink:#4a3f47;--brand:#e0668d;--warn:#e0466f;--out:#e5566f;--in:#2f9e6e;--glass:rgba(255,250,251,.9)}
+:root[data-skin]{--on:#fff;--sh:0 12px 32px -14px rgba(28,32,68,.18);--c-transport:#257de0;--c-food:#f47230;--c-grocery:#00b894;--c-bills:#f2a600;--c-shopping:#ee7fac;--c-home:#008a17;--c-fun:#6a4ce2;--c-health:#ec4647;--c-other:#9aa1b2;--c-in:#16a34a}
+:root[data-skin=macaron]{color-scheme:light;--bg:#fff4f6;--card:#fff;--ink:#4a3f47;--mute:#968892;--rule:#f6e5ea;--soft:#fff0f3;--g1:#ffb3c8;--g2:#ffcfae;--g3:#b8e2ff;--hink:#4a3f47;--brand:#e0668d;--warn:#e0466f;--out:#e5566f;--in:#2f9e6e;--glass:rgba(255,250,251,.9);--onb:#4a3f47}
+:root[data-skin=teal]{color-scheme:light;--bg:#eef6f5;--card:#fff;--ink:#12302f;--mute:#6b8584;--rule:#dfeceb;--soft:#e5f1f0;--g1:#1f6f8b;--g2:#2a9d8f;--g3:#7fd8b8;--hink:#fff;--onb:#fff;--brand:#1f7f86;--warn:#d64545;--out:#e0524c;--in:#16a34a;--glass:rgba(250,255,254,.9);--sh:0 12px 30px -16px rgba(20,90,100,.35)}
+:root[data-skin=sheep]{color-scheme:light;--bg:#f6f0e6;--card:#fffdf8;--ink:#3a2e27;--mute:#93857a;--rule:#eee4d6;--soft:#f3eadc;--g1:#ffdcb0;--g2:#f6be96;--g3:#eba48f;--hink:#3a2e27;--onb:#3a2e27;--brand:#b5632f;--warn:#d0473f;--out:#d64c45;--in:#2e9465;--c-in:#2e9465;--glass:rgba(255,252,246,.9);--sh:0 12px 30px -16px rgba(110,72,40,.28)}
+:root[data-skin=shark]{color-scheme:light;--bg:#f5f5f5;--card:#fff;--ink:#1c1c1e;--mute:#7c7c80;--rule:#ececec;--soft:#f2f2f2;--g1:#ffdc4f;--g2:#ffd12e;--g3:#ffc81a;--hink:#1c1c1e;--onb:#1c1c1e;--brand:#1c1c1e;--warn:#e5484d;--out:#e5484d;--in:#16a34a;--glass:rgba(255,255,255,.92)}
+:root[data-skin=mono]{color-scheme:light;--bg:#f7f7f7;--card:#fff;--ink:#111;--mute:#8a8a8a;--rule:#ebebeb;--soft:#f1f1f1;--g1:#1b1b1b;--g2:#2a2a2a;--g3:#3d3d3d;--hink:#fff;--onb:#fff;--brand:#111;--warn:#d93c3c;--out:#d93c3c;--in:#1f9d55;--c-in:#1f9d55;--glass:rgba(255,255,255,.92);--sh:0 1px 0 rgba(0,0,0,.05),0 10px 26px -18px rgba(0,0,0,.3)}
+:root[data-skin=mint]{color-scheme:light;--bg:#f2f8f3;--card:#fff;--ink:#16211a;--mute:#6c7b71;--rule:#e1ece4;--soft:#e4f2e8;--g1:#c3ecd1;--g2:#a8e0bf;--g3:#cdeef0;--hink:#0e3a22;--onb:#0e3a22;--brand:#2c7a4b;--warn:#cf3f3f;--out:#d24646;--in:#1b8a4c;--c-in:#1b8a4c;--glass:rgba(250,255,251,.9);--sh:0 10px 28px -18px rgba(20,80,45,.3)}
+:root[data-skin=glass]{color-scheme:light;--bg:#ebe8fb;--card:rgba(255,255,255,.6);--ink:#1b1d2b;--mute:#62678a;--rule:rgba(27,29,43,.08);--soft:rgba(255,255,255,.6);--g1:#7c9cff;--g2:#a78bfa;--g3:#f0a6e8;--hink:#fff;--onb:#fff;--brand:#5b5ce2;--warn:#e11d48;--out:#e5484d;--in:#16a34a;--glass:rgba(255,255,255,.55);--sh:0 10px 30px -16px rgba(60,50,140,.35)}
+[data-skin=glass] body{background:radial-gradient(120% 55% at 0% 0%,#d6e1ff 0,transparent 60%),radial-gradient(90% 55% at 100% 35%,#f5d9ff 0,transparent 60%),radial-gradient(100% 55% at 25% 100%,#ffdfeb 0,transparent 60%),#ece9fb;background-attachment:fixed}
+[data-skin=glass] :is(.card,.dcard,.mnav,.search input,.owe,.tk){-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.8)}
+[data-skin=glass] .sheet{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+[data-skin=shark] .hero::before,[data-skin=shark] .hero::after{background:rgba(255,255,255,.3)}
+[data-skin=mono] .hero::before,[data-skin=mono] .hero::after{background:rgba(255,255,255,.05)}
+[data-skin=mint] :is(.card,.dcard,.hero){border-radius:28px}
 :root{--red:var(--warn);--blue:var(--in);--tint:color-mix(in srgb,var(--brand) 14%,transparent)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -27,6 +41,52 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
+<style>
+#splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f3f4f9;color:#141726;transition:opacity .38s ease,visibility .38s;font-family:"Plus Jakarta Sans",-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+@media(prefers-color-scheme:dark){#splash{background:#0b0d14;color:#f2f3f8}}
+#splash.out{opacity:0;visibility:hidden}
+#splash.out .sp-icon{animation:none;transform:scale(1.12)}
+.sp-icon{position:relative;width:160px;height:160px;border-radius:50%;overflow:hidden;transition:transform .38s ease;animation:spBreath .5s ease-out .05s both;box-shadow:0 18px 40px -20px rgba(20,90,100,.6)}
+.sp-l,.sp-art{position:absolute;left:-40px;top:-40px;width:240px;height:240px}
+.sp-art .sp-l{left:0;top:0}
+.sp-art{transform-origin:50% 72.9%;animation:spHop .6s cubic-bezier(.3,.6,.4,1) .15s 2 both}
+.sp-sprout{transform-origin:54.4% 49%;animation:spSway 1.1s ease-in-out .3s both}
+.sp-shine{position:absolute;left:37%;top:37%;width:16%;height:16%;border-radius:50%;overflow:hidden;clip-path:inset(0 0 24% 0)}
+.sp-shine::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);transform:translateX(-80%);animation:spShine .6s ease-in-out .6s both}
+.sp-spark{position:absolute;width:4.7%;height:4.7%;transform:translate(-50%,-50%);animation:spTwinkle .8s ease-in-out both}
+.sp-spark::before,.sp-spark::after{content:"";position:absolute;background:#f8d773;border-radius:9px}
+.sp-spark::before{left:38%;top:0;width:24%;height:100%}
+.sp-spark::after{top:38%;left:0;height:24%;width:100%}
+.sp-spark.s1{left:39.9%;top:34.3%;animation-delay:.95s}
+.sp-spark.s2{left:36%;top:38%;width:3.7%;height:3.7%;animation-delay:1.08s}
+.sp-spark.s3{left:71%;top:31%;width:3.4%;height:3.4%;opacity:0;animation-name:spPop;animation-delay:1.0s}
+.sp-spark.s4{left:62%;top:57%;width:2.8%;height:2.8%;opacity:0;animation-name:spPop;animation-delay:1.18s}
+.sp-title{margin-top:26px;font-size:24px;font-weight:800;letter-spacing:.06em;animation:spUp .5s ease-out .45s both}
+.sp-tag{margin-top:6px;font-size:13px;color:#8d93a8;letter-spacing:.12em;animation:spUp .5s ease-out .62s both}
+@keyframes spBreath{0%{transform:scale(1)}40%{transform:scale(.93)}100%{transform:scale(1)}}
+@keyframes spHop{0%{transform:translateY(0) scale(1,1)}18%{transform:translateY(0) scale(1.07,.92)}50%{transform:translateY(-7%) scale(.97,1.04)}82%{transform:translateY(0) scale(1.05,.95)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes spSway{0%{transform:rotate(0)}25%{transform:rotate(-11deg) scale(1.04)}55%{transform:rotate(8deg) scale(1.06)}80%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@keyframes spShine{to{transform:translateX(80%)}}
+@keyframes spTwinkle{0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0)}50%{transform:translate(-50%,-50%) scale(1.5) rotate(45deg)}}
+@keyframes spPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(45deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(90deg)}}
+@keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.logo.icon{background:none;padding:0;overflow:hidden;box-shadow:0 6px 16px -8px rgba(20,90,100,.6)}
+.logo.icon img{width:40px;height:40px;display:block}
+</style>
+<div id="splash" aria-hidden="true">
+  <div class="sp-icon"><img class="sp-l" src="img/sp_bg.png" alt=""><div class="sp-art"><img class="sp-l" src="img/sp_wallet.png" alt=""><img class="sp-l sp-sprout" src="img/sp_sprout.png" alt=""><i class="sp-shine"></i><i class="sp-spark s1"></i><i class="sp-spark s2"></i><i class="sp-spark s3"></i><i class="sp-spark s4"></i></div></div>
+  <b class="sp-title">绵羊账目本</b>
+  <small class="sp-tag">数羊，也数清每一笔</small>
+</div>
+<script>
+(() => {
+  const sp = document.getElementById('splash'); if (!sp) return;
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const done = () => { if (sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 450); };
+  sp.addEventListener('click', done);
+  setTimeout(done, calm ? 500 : 1800);
+})();
+</script>
 <div class="app">
 
 <style>
@@ -43,7 +103,7 @@ button{cursor:pointer}
 .banner.on{display:block}
 </style>
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7.5h14.5A1.5 1.5 0 0 1 20 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M4 7.5 15 4.2a1 1 0 0 1 1.3 1V7.5"/><path d="M15.5 13.75h4.5"/><circle cx="16.4" cy="13.75" r=".4"/></svg></span><div><b>RM 账本</b><small id="mode">载入中…</small></div></div>
+  <div class="brand"><span class="logo icon" aria-hidden="true"><img src="img/icon.png" alt=""></span><div><b>绵羊账目本</b><small id="mode">载入中…</small></div></div>
   <nav class="mnav" aria-label="切换月份"><button id="prev" aria-label="上个月">‹</button><b id="mlabel">—</b><button id="next" aria-label="下个月">›</button></nav>
 </header>
 <div id="banner" class="banner" role="status"></div>
@@ -83,7 +143,7 @@ button{cursor:pointer}
 </style>
 <section class="hero" id="hero" aria-live="polite">
   <div class="hrow"><span class="lab" id="hlab">本月支出</span><span class="streak" id="streak" hidden></span></div>
-  <div class="big num" id="htotal"><span>RM</span>0.00</div>
+  <div class="big num" id="htotal"><span>MYR</span>0.00</div>
   <div class="minis" id="hsub"></div>
   <div class="meter" id="meter" hidden><div class="track"><div class="fill" id="mfill"></div></div><p id="mtext"></p></div>
   <div class="fig" id="strip"><svg role="img" aria-label="本月每天的支出"></svg><div class="tip" id="tip"></div></div>
@@ -99,7 +159,20 @@ button{cursor:pointer}
 .cc{flex:none;scroll-snap-align:start;width:74px;border:0;background:none;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
 .ic .f{stroke:none;fill:currentColor;opacity:.3}
-:root[data-icons=line] .ic .f{display:none}
+:root[data-icons=line] .ic .f,:root[data-icons=solid] .ic .f,:root[data-icons=ring] .ic .f{display:none}
+:root[data-icons=solid] .badge{border-radius:50%;background:var(--c);color:#fff}
+:root[data-icons=solid] .bub{border-radius:50%;background:var(--c);box-shadow:0 6px 14px -8px var(--c)}
+:root[data-icons=solid] .cats button b{width:34px;height:34px;border-radius:50%;background:var(--c,var(--brand));color:#fff;display:grid;place-items:center}
+:root[data-icons=solid] .cats button b .ic{width:19px;height:19px}
+:root[data-icons=ring] .badge{border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--ink)}
+:root[data-icons=ring] .bub{border-radius:50%;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
+:root[data-icons=ring] .cats button b{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--ink);display:grid;place-items:center}
+:root[data-icons=ring] .cats button[aria-pressed=true] b{background:var(--g1);box-shadow:none;color:var(--onb,#fff)}
+:root[data-icons=ring] .cats button b .ic{width:19px;height:19px}
+:root[data-icons=emoji] .badge{border-radius:50%}
+:root[data-icons=emoji] .bub{border-radius:50%;background:color-mix(in srgb,var(--c) 18%,var(--card));box-shadow:none}
+.emo{display:block;line-height:1;font-size:20px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.bub .emo{font-size:27px}.cats b .emo{font-size:22px}
 .bub .ic{width:27px;height:27px;stroke-width:2}
 .bub .ic .f{opacity:.35}
 .icgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 4px}
@@ -197,8 +270,7 @@ table.top td span{color:var(--mute);font-size:12px;margin-left:6px;font-weight:5
 .field{display:flex;gap:8px;align-items:center;margin-top:8px}
 .field input{flex:1;height:48px;border:0;border-radius:14px;padding:0 14px;background:var(--soft);font-size:16px}
 .btn{height:46px;padding:0 16px;border-radius:14px;border:0;background:var(--soft);font-weight:700;font-size:15px}
-.btn.solid{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:0 10px 20px -12px var(--g2)}
-[data-skin=macaron] .btn.solid{color:var(--ink)}
+.btn.solid{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onb,#fff);box-shadow:0 10px 20px -12px var(--g2)}
 .btn.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--card))}
 .btn:disabled{opacity:.45}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -210,6 +282,8 @@ table.top td span{color:var(--mute);font-size:12px;margin-left:6px;font-weight:5
 .skins button[aria-pressed=true]{border-color:var(--brand)}
 .skins i{display:block;height:44px;border-radius:12px;margin-bottom:8px}
 .skins small{color:var(--mute);font-weight:500}
+.icprev{display:flex;gap:10px;margin-top:12px}
+.icprev .badge{width:40px;height:40px}
 .tog{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:14px}
 .tog input{width:22px;height:22px;accent-color:var(--brand);flex:none}
 .ok{color:var(--in);font-weight:700}
@@ -243,8 +317,7 @@ details.log summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 
 .ib.on{background:var(--warn);color:#fff;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--warn) 25%,transparent)}}
 .quick input{flex:1;height:44px;border:0;border-radius:15px;padding:0 14px;background:var(--soft);font-size:16px}
-.go{flex:none;height:44px;min-width:52px;padding:0 14px;border-radius:15px;border:0;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-weight:800;font-size:16px;box-shadow:0 8px 18px -10px var(--g2)}
-[data-skin=macaron] .go{color:var(--ink)}
+.go{flex:none;height:44px;min-width:52px;padding:0 14px;border-radius:15px;border:0;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onb,#fff);font-weight:800;font-size:16px;box-shadow:0 8px 18px -10px var(--g2)}
 .help{display:none;margin:4px 6px 6px;padding:10px 12px;border-radius:14px;background:var(--soft);font-size:13px;color:var(--mute)}
 .help.on{display:block}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -331,8 +404,7 @@ details.ocr pre{white-space:pre-wrap;font:12px/1.5 inherit;color:var(--mute);bac
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .keys button{height:56px;border-radius:16px;border:0;background:var(--soft);font-size:22px;font-weight:700}
 .keys button:active{transform:scale(.96)}
-.keys .done{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-size:16px}
-[data-skin=macaron] .keys .done{color:var(--ink)}
+.keys .done{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onb,#fff);font-size:16px}
 .accs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
 .accs button{height:36px;padding:0 13px;border-radius:18px;border:0;background:var(--soft);font-size:13px;font-weight:600;color:var(--mute)}
 .accs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
@@ -417,7 +489,8 @@ const ICONS = {
 };
 const ICON_NAMES = { food: '餐饮', grocery: '超市', bills: '账单', health: '医疗', transport: '汽车', shopping: '购物', fun: '娱乐', home: '住房', edu: '书本', gift: '礼物', transfer: '转账', other: '其他', salary: '钱包', refund: '退款', transfer_in: '进账', repay: '还款', other_in: '收入', coffee: '咖啡', delivery: '外卖', sub: '订阅', petrol: '加油', parking: '停车', phone: '话费', wifi: '网费', bolt: '电费', water: '水费', shield: '保险', wrench: '维修', paw: '宠物', dumbbell: '健身', sparkle: '美容', plane: '旅行', bus: '巴士', train: '地铁', pill: '药品', laptop: '数码', shirt: '衣服', movie: '电影', music: '音乐', cake: '蛋糕', piggy: '存钱' };
 const iconSVG = key => { const d = ICONS[key] || ICONS.other; return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g class="f">' + (d.f || '') + '</g>' + d.s + '</svg>'; };
-const glyph = k => { const b = P.CAT[k] || P.CAT.other, o = (S.settings.catIcon || {})[b.k] || {}; return o.c ? esc(o.c) : iconSVG(ICONS[o.i] ? o.i : b.k); };
+const EMOJI = { food: '🍜', grocery: '🛒', bills: '🧾', health: '🏥', transport: '🚗', shopping: '🛍️', fun: '🎮', home: '🏠', edu: '📚', gift: '🧧', transfer: '🔁', other: '📦', salary: '💰', refund: '🔄', transfer_in: '📥', repay: '🤝', other_in: '🪙', coffee: '☕', delivery: '🛵', sub: '📺', petrol: '⛽', parking: '🅿️', phone: '📱', wifi: '📶', bolt: '💡', water: '💧', shield: '🛡️', wrench: '🔧', paw: '🐾', dumbbell: '🏋️', sparkle: '💅', plane: '✈️', bus: '🚌', train: '🚇', pill: '💊', laptop: '💻', shirt: '👕', movie: '🎬', music: '🎵', cake: '🎂', piggy: '🐷' };
+const glyph = k => { const b = P.CAT[k] || P.CAT.other, o = (S.settings.catIcon || {})[b.k] || {}, key = ICONS[o.i] ? o.i : b.k; return o.c ? esc(o.c) : S.settings.iconStyle === 'emoji' ? '<span class="emo" aria-hidden="true">' + (EMOJI[key] || '📦') + '</span>' : iconSVG(key); };
 const badge = (k, cls) => '<span class="badge' + (cls ? ' ' + cls : '') + '" style="--c:' + cvar(k) + '">' + glyph(k) + '</span>';
 const ACC = [['cash', '现金'], ['tng', 'TNG'], ['bank', '银行卡'], ['card', '信用卡'], ['ewallet', '其他钱包']];
 const accName = k => (ACC.find(a => a[0] === k) || ['', ''])[1];
@@ -440,20 +513,20 @@ function settleOwe(t) {
   const nm = String(t.note || '').toLowerCase();
   const hit = ow.find(o => { const who = String(o.note || '').split(' · ')[0].toLowerCase(); return who && nm.includes(who); }) || ow[0];
   del(hit.id);
-  return '，已划掉「' + String(hit.note).split(' · ')[0] + '」欠你的 RM ' + fmt(hit.amt);
+  return '，已划掉「' + String(hit.note).split(' · ')[0] + '」欠你的 ' + money(hit.amt);
 }
 const catBud = k => Math.round((+((S.settings.catBudget || {})[k]) || 0) * 100);
 const catSpent = (k, ym) => monthTx(ym).filter(t => t.type === 'out' && !t.internal && t.cat === k).reduce((a, t) => a + t.amt, 0);
 function budgetHint(k) {
   const sp = catSpent(k, [new Date().getFullYear(), new Date().getMonth()]), B = catBud(k);
-  return '本月已花 <b class="num">RM ' + fmt(sp) + '</b>' + (B ? (sp > B ? ' · <span class="over">已超预算 RM ' + fmt(sp - B) + '</span>' : ' · 预算还剩 <b class="num">RM ' + fmt(B - sp) + '</b>') : '');
+  return '本月已花 <b class="num">' + money(sp) + '</b>' + (B ? (sp > B ? ' · <span class="over">已超预算 ' + money(sp - B) + '</span>' : ' · 预算还剩 <b class="num">' + money(B - sp) + '</b>') : '');
 }
 function budgetNote(t) {
   if (t.type !== 'out' || t.internal || !inMonth(t.t, [new Date().getFullYear(), new Date().getMonth()])) return '';
   const B = catBud(t.cat), sp = catSpent(t.cat, [new Date().getFullYear(), new Date().getMonth()]);
-  if (B) return sp > B ? '。' + cat(t.cat).n + '已超预算 RM ' + fmt(sp - B) : '。' + cat(t.cat).n + '还剩 RM ' + fmt(B - sp);
+  if (B) return sp > B ? '。' + cat(t.cat).n + '已超预算 ' + money(sp - B) : '。' + cat(t.cat).n + '还剩 ' + money(B - sp);
   const MB = Math.round((+S.settings.budget || 0) * 100);
-  if (MB) { const all = sums(monthTx([new Date().getFullYear(), new Date().getMonth()])).o; return all > MB ? '。本月已超预算 RM ' + fmt(all - MB) : ''; }
+  if (MB) { const all = sums(monthTx([new Date().getFullYear(), new Date().getMonth()])).o; return all > MB ? '。本月已超预算 ' + money(all - MB) : ''; }
   return '';
 }
 function streak() {
@@ -463,14 +536,28 @@ function streak() {
   while (days.has(dkey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
+const SKINS = [
+  ['ledger', '极光', '鲜明，夜间自动变深色', 'linear-gradient(135deg,#5b5bf6,#8b5cf6 52%,#ec4899)'],
+  ['teal', '钱包青', '和新图标同一套颜色', 'linear-gradient(135deg,#1f6f8b,#2a9d8f 52%,#7fd8b8)'],
+  ['sheep', '绵羊奶油', '暖白奶油色，软软的', 'linear-gradient(135deg,#ffdcb0,#f6be96 52%,#eba48f)'],
+  ['macaron', '马卡龙', '柔和粉彩', 'linear-gradient(135deg,#ffb3c8,#ffcfae 52%,#b8e2ff)'],
+  ['shark', '活力黄', '明亮黄配黑字', 'linear-gradient(135deg,#ffdc4f,#ffc81a)'],
+  ['mono', '黑白极简', '只留黑白两色', 'linear-gradient(135deg,#111,#444)'],
+  ['mint', '薄荷', '安卓 Material 风', 'linear-gradient(135deg,#c3ecd1,#a8e0bf 52%,#cdeef0)'],
+  ['glass', '毛玻璃', '半透明、通透', 'linear-gradient(135deg,#bccbff,#e3c6ff 52%,#ffcfe0)'],
+];
+const ICSTYLES = [['duo', '彩色块面'], ['line', '简约线条'], ['solid', '实心圆标'], ['ring', '圆圈描边'], ['emoji', '可爱 Emoji']];
 function applySkin() {
-  if (S.settings.iconStyle === 'line') document.documentElement.dataset.icons = 'line'; else delete document.documentElement.dataset.icons;
-  const sk = S.settings.skin === 'macaron' ? 'macaron' : '';
+  const ics = ICSTYLES.some(x => x[0] === S.settings.iconStyle) && S.settings.iconStyle !== 'duo' ? S.settings.iconStyle : '';
+  if (ics) document.documentElement.dataset.icons = ics; else delete document.documentElement.dataset.icons;
+  const sk = SKINS.some(x => x[0] === S.settings.skin) && S.settings.skin !== 'ledger' ? S.settings.skin : '';
   if ((document.documentElement.dataset.skin || '') !== sk) {
     if (sk) document.documentElement.dataset.skin = sk; else delete document.documentElement.dataset.skin;
     if (A && A.setBackground) { try { A.setBackground(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()); } catch (e) { } }
   }
 }
+const CUR = () => 'MYR';
+const money = c => CUR() + ' ' + fmt(c);
 const title = t => t.note || cat(t.cat).n;
 const allRaw = () => [...S.txns.values()];
 const allTx = () => allRaw().filter(t => t.status !== 'pending' && t.type !== 'owe');
@@ -544,7 +631,7 @@ function renderHero() {
   $('#bdg').textContent = pn ? String(pn) : '';
   const list = monthTx(S.ym), s = sums(list);
   $('#hlab').textContent = (m + 1) + '月支出' + (cur ? '' : '（已结束）');
-  $('#htotal').innerHTML = '<span>RM</span>' + fmt(s.o);
+  $('#htotal').innerHTML = '<span>' + CUR() + '</span>' + fmt(s.o);
   const todayOut = cur ? sums(list.filter(t => dkey(t.t) === dkey(Date.now()))).o : null;
   const bal = s.i - s.o, dim = new Date(y, m + 1, 0).getDate();
   $('#hsub').innerHTML = '<div class="mini"><small><i class="dot o">↓</i>' + (cur ? '今天支出' : '日均支出') + '</small><b class="num">' + fmt(cur ? todayOut : Math.round(s.o / dim)) + '</b></div><div class="mini"><small><i class="dot i">↑</i>收入</small><b class="num">' + fmt(s.i) + '</b></div><div class="mini"><small>结余</small><b class="num">' + (bal < 0 ? '-' : '') + fmt(Math.abs(bal)) + '</b></div>';
@@ -559,8 +646,8 @@ function renderHero() {
     mt.classList.toggle('over', left < 0);
     $('#mfill').style.width = pct + '%';
     $('#mtext').innerHTML = left < 0
-      ? '<span>超出预算 <b class="num">RM ' + fmt(-left) + '</b></span><span class="num">预算 RM ' + fmt(B) + '</span>'
-      : '<span>还剩 <b class="num">RM ' + fmt(left) + '</b>' + (rest ? '，每天约 <b class="num">RM ' + fmt(Math.floor(left / rest)) + '</b>' : '') + '</span><span class="num">已用 ' + Math.round(pct) + '%</span>';
+      ? '<span>超出预算 <b class="num">' + money(-left) + '</b></span><span class="num">预算 ' + money(B) + '</span>'
+      : '<span>还剩 <b class="num">' + money(left) + '</b>' + (rest ? '，每天约 <b class="num">' + money(Math.floor(left / rest)) + '</b>' : '') + '</span><span class="num">已用 ' + Math.round(pct) + '%</span>';
   }
   drawStrip();
 }
@@ -597,7 +684,7 @@ strip.addEventListener('pointermove', ev => {
   const i = stripAt(ev), tip = $('#tip');
   if (i < 0) { tip.classList.remove('on'); return; }
   const [y, m] = S.ym, d = new Date(y, m, i + 1);
-  tip.textContent = (m + 1) + '月' + (i + 1) + '日 ' + WD[d.getDay()] + ' · RM ' + fmt(geo.per[i]);
+  tip.textContent = (m + 1) + '月' + (i + 1) + '日 ' + WD[d.getDay()] + ' · ' + money(geo.per[i]);
   tip.style.left = Math.min(Math.max(70, i * (geo.bw + geo.gap) + geo.bw / 2), strip.clientWidth - 70) + 'px';
   tip.classList.add('on');
 });
@@ -621,7 +708,7 @@ function renderChips() {
   $('#chips').innerHTML = order.map(k => { const sp = catSpent(k, ym), B = catBud(k); return '<button class="cc' + (B && sp > B ? ' over' : '') + '" data-cc="' + k + '" style="--c:' + cvar(k) + '"><span class="bub">' + glyph(k) + '</span>' + esc(cat(k).n) + '<small class="num">' + (B ? (sp > B ? '超 ' + fmt(sp - B) : '剩 ' + fmt(B - sp)) : sp ? fmt(sp) : '点我记') + '</small></button>'; }).join('') +
     '<button class="cc" data-cc="_in" style="--c:var(--c-in)"><span class="bub">' + glyph('salary') + '</span>收入<small>记一笔</small></button>';
   const ow = oweTx(), tot = ow.reduce((a, t) => a + t.amt, 0);
-  $('#oweBox').innerHTML = ow.length ? '<button class="owe" id="oweBtn"><span>别人欠你 <b class="num">RM ' + fmt(tot) + '</b>（' + ow.length + ' 笔）</span><span>›</span></button>' : '';
+  $('#oweBox').innerHTML = ow.length ? '<button class="owe" id="oweBtn"><span>别人欠你 <b class="num">' + money(tot) + '</b>（' + ow.length + ' 笔）</span><span>›</span></button>' : '';
 }
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-cc]'); if (!b) return; if (b.dataset.cc === '_in') openEditor(null, { type: 'in', cat: 'other_in' }); else openKeypad(b.dataset.cc); });
 $('#oweBox').addEventListener('click', e => { if (e.target.closest('#oweBtn')) openOwes(); });
@@ -663,7 +750,7 @@ function renderStats() {
   const prev = sums(monthTx(m ? [y, m - 1] : [y - 1, 11]).filter(t => !cur || new Date(t.t).getDate() <= days)).o;
   const top = rows[0];
   let h = '<h2 class="h2">' + (top ? '钱主要花在' + esc(cat(top[0]).n) + '，占 ' + Math.round(top[1] / s.o * 100) + '%' : (m + 1) + '月还没有支出') + '</h2>';
-  h += '<p class="lede">' + (prev ? '比上个月' + (cur ? '同期（1–' + days + '日）' : '') + (s.o >= prev ? '多花 ' : '少花 ') + 'RM ' + fmt(Math.abs(s.o - prev)) + '，上月' + (cur ? '同期' : '') + ' RM ' + fmt(prev) + '。' : '上个月同期没有记录可比较。') + '</p>';
+  h += '<p class="lede">' + (prev ? '比上个月' + (cur ? '同期（1–' + days + '日）' : '') + (s.o >= prev ? '多花 ' : '少花 ') + money(Math.abs(s.o - prev)) + '，上月' + (cur ? '同期' : '') + ' ' + money(prev) + '。' : '上个月同期没有记录可比较。') + '</p>';
   h += '<div class="kpis"><div class="kpi"><small>支出</small><b class="num o">' + fmt(s.o) + '</b></div><div class="kpi"><small>日均支出</small><b class="num o">' + fmt(Math.round(s.o / days)) + '</b></div><div class="kpi"><small>笔数</small><b class="num">' + list.filter(t => t.type === 'out' && !t.internal).length + '</b></div></div>';
   if (rows.length) {
     const slots = rows.filter(([k]) => CV[k]).slice(0, 7), keep = new Set(slots.map(r => r[0]));
@@ -672,24 +759,24 @@ function renderStats() {
     if (restV) segs.push({ n: rest.length === 1 ? cat(rest[0][0]).n : '其他', v: restV, c: 'var(--c-other)' });
     const C = 2 * Math.PI * 60, gap = segs.length > 1 ? 2.5 : 0;
     let off = 0;
-    const arcs = segs.map(g => { const len = g.v / s.o * C, el = '<circle cx="80" cy="80" r="60" fill="none" style="stroke:' + g.c + '" stroke-width="20" stroke-dasharray="' + Math.max(0.5, len - gap).toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 80 80)"><title>' + esc(g.n) + ' RM ' + fmt(g.v) + '</title></circle>'; off += len; return el; }).join('');
-    const tot = s.o >= 100000 ? 'RM ' + Math.round(s.o / 100).toLocaleString('en-MY') : 'RM ' + fmt(s.o);
+    const arcs = segs.map(g => { const len = g.v / s.o * C, el = '<circle cx="80" cy="80" r="60" fill="none" style="stroke:' + g.c + '" stroke-width="20" stroke-dasharray="' + Math.max(0.5, len - gap).toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 80 80)"><title>' + esc(g.n) + ' ' + money(g.v) + '</title></circle>'; off += len; return el; }).join('');
+    const tot = s.o >= 100000 ? CUR() + ' ' + Math.round(s.o / 100).toLocaleString('en-MY') : money(s.o);
     h += '<div class="card"><h3>花在哪里</h3><div class="donut"><svg class="dn" viewBox="0 0 160 160" role="img" aria-label="支出分类占比"><circle cx="80" cy="80" r="60" fill="none" style="stroke:var(--soft)" stroke-width="20"/>' + arcs + '<text x="80" y="75" text-anchor="middle" font-size="11" style="fill:var(--mute)">' + (m + 1) + '月支出</text><text x="80" y="95" text-anchor="middle" font-size="' + (tot.length > 11 ? 13 : 15) + '" font-weight="800">' + tot + '</text></svg><div class="leg">' + segs.map(g => '<div style="--c:' + g.c + '"><i></i><span>' + esc(g.n) + '</span><b class="num">' + Math.round(g.v / s.o * 100) + '%</b></div>').join('') + '</div></div></div>';
     h += '<div class="card"><h3>每天花了多少</h3><div class="bars" id="dbars"></div></div>';
     const mx = rows[0][1];
-    h += '<div class="card"><h3>分类支出</h3>' + rows.map(([k, v]) => { const B = catBud(k), over = B && v > B; return '<div class="cat" style="--c:' + cvar(k) + '">' + badge(k) + '<div class="nm">' + esc(cat(k).n) + ' <span class="num">' + (B ? (over ? '超出 RM ' + fmt(v - B) : '预算 ' + fmt(B) + ' · 剩 ' + fmt(B - v)) : Math.round(v / s.o * 100) + '%') + '</span></div><b class="num">RM ' + fmt(v) + '</b><div class="tr"><i class="' + (over ? 'over' : '') + '" style="width:' + (B ? Math.min(100, v / B * 100) : v / mx * 100).toFixed(1) + '%"></i></div></div>'; }).join('') + '</div>';
+    h += '<div class="card"><h3>分类支出</h3>' + rows.map(([k, v]) => { const B = catBud(k), over = B && v > B; return '<div class="cat" style="--c:' + cvar(k) + '">' + badge(k) + '<div class="nm">' + esc(cat(k).n) + ' <span class="num">' + (B ? (over ? '超出 ' + money(v - B) : '预算 ' + fmt(B) + ' · 剩 ' + fmt(B - v)) : Math.round(v / s.o * 100) + '%') + '</span></div><b class="num">' + money(v) + '</b><div class="tr"><i class="' + (over ? 'over' : '') + '" style="width:' + (B ? Math.min(100, v / B * 100) : v / mx * 100).toFixed(1) + '%"></i></div></div>'; }).join('') + '</div>';
     const g = {};
     for (const t of list) { if (t.type !== 'out' || t.internal) continue; const k = (t.note || cat(t.cat).n).trim(); g[k] = g[k] || { v: 0, n: 0 }; g[k].v += t.amt; g[k].n++; }
     const tops = Object.entries(g).sort((a, b) => b[1].v - a[1].v).slice(0, 6);
-    h += '<div class="card"><h3>花得最多的</h3><table class="top"><tbody>' + tops.map(([k, o]) => '<tr><td>' + esc(k) + '<span>' + o.n + ' 笔</span></td><td class="num">RM ' + fmt(o.v) + '</td></tr>').join('') + '</tbody></table></div>';
+    h += '<div class="card"><h3>花得最多的</h3><table class="top"><tbody>' + tops.map(([k, o]) => '<tr><td>' + esc(k) + '<span>' + o.n + ' 笔</span></td><td class="num">' + money(o.v) + '</td></tr>').join('') + '</tbody></table></div>';
   }
   const byAcc = {};
   for (const t of list) if (t.type === 'out' && !t.internal) { const a = t.acc || guessAcc(t); byAcc[a] = (byAcc[a] || 0) + t.amt; }
   const ar = Object.entries(byAcc).sort((a, b) => b[1] - a[1]);
-  if (ar.length) h += '<div class="card"><h3>按账户</h3><table class="top"><tbody>' + ar.map(([a, v]) => '<tr><td>' + esc(accName(a) || a) + '<span>' + Math.round(v / s.o * 100) + '%</span></td><td class="num">RM ' + fmt(v) + '</td></tr>').join('') + '</tbody></table></div>';
+  if (ar.length) h += '<div class="card"><h3>按账户</h3><table class="top"><tbody>' + ar.map(([a, v]) => '<tr><td>' + esc(accName(a) || a) + '<span>' + Math.round(v / s.o * 100) + '%</span></td><td class="num">' + money(v) + '</td></tr>').join('') + '</tbody></table></div>';
   const ir = Object.entries(inc).sort((a, b) => b[1] - a[1]);
-  if (ir.length) h += '<div class="card"><h3>收入 <span style="color:var(--in)">RM ' + fmt(s.i) + '</span></h3>' + ir.map(([k, v]) => '<div class="cat" style="--c:var(--c-in)">' + badge(k, 'in') + '<div class="nm">' + esc(cat(k).n) + '</div><b class="num">RM ' + fmt(v) + '</b><div class="tr"><i style="width:' + (v / ir[0][1] * 100).toFixed(1) + '%"></i></div></div>').join('') + '</div>';
-  if (repaid) h += '<div class="card"><h3>收回的还款 RM ' + fmt(repaid) + '</h3><p style="margin:0">别人还你的钱（TNG 转入都算这里），不算进收入。</p></div>';
+  if (ir.length) h += '<div class="card"><h3>收入 <span style="color:var(--in)">' + money(s.i) + '</span></h3>' + ir.map(([k, v]) => '<div class="cat" style="--c:var(--c-in)">' + badge(k, 'in') + '<div class="nm">' + esc(cat(k).n) + '</div><b class="num">' + money(v) + '</b><div class="tr"><i style="width:' + (v / ir[0][1] * 100).toFixed(1) + '%"></i></div></div>').join('') + '</div>';
+  if (repaid) h += '<div class="card"><h3>收回的还款 ' + money(repaid) + '</h3><p style="margin:0">别人还你的钱（TNG 转入都算这里），不算进收入。</p></div>';
   $('#v-stats').innerHTML = h;
   if ($('#dbars')) dbarsRO.observe($('#dbars'));
 }
@@ -706,7 +793,7 @@ function drawDaily() {
   per.forEach((v, i) => {
     if (!v) return;
     const x = i * (bw + gap), bh = Math.max(3, v / mx * (base - 10)), r = Math.min(4, bw / 2), yy = base - bh;
-    svg += '<path class="b' + (i === ti ? ' t' : '') + '" d="M' + x.toFixed(1) + ',' + base + 'V' + (yy + r).toFixed(1) + 'Q' + x.toFixed(1) + ',' + yy.toFixed(1) + ' ' + (x + r).toFixed(1) + ',' + yy.toFixed(1) + 'H' + (x + bw - r).toFixed(1) + 'Q' + (x + bw).toFixed(1) + ',' + yy.toFixed(1) + ' ' + (x + bw).toFixed(1) + ',' + (yy + r).toFixed(1) + 'V' + base + 'Z"><title>' + (m + 1) + '月' + (i + 1) + '日 RM ' + fmt(v) + '</title></path>';
+    svg += '<path class="b' + (i === ti ? ' t' : '') + '" d="M' + x.toFixed(1) + ',' + base + 'V' + (yy + r).toFixed(1) + 'Q' + x.toFixed(1) + ',' + yy.toFixed(1) + ' ' + (x + r).toFixed(1) + ',' + yy.toFixed(1) + 'H' + (x + bw - r).toFixed(1) + 'Q' + (x + bw).toFixed(1) + ',' + yy.toFixed(1) + ' ' + (x + bw).toFixed(1) + ',' + (yy + r).toFixed(1) + 'V' + base + 'Z"><title>' + (m + 1) + '月' + (i + 1) + '日 ' + money(v) + '</title></path>';
   });
   if (avg > 0) { const ay = base - avg / mx * (base - 10); svg += '<line x1="0" x2="' + W + '" y1="' + ay.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke-dasharray="4 4" style="stroke:var(--mute)"/><text x="' + W + '" y="' + (ay - 5).toFixed(1) + '" text-anchor="end">日均 ' + fmt(Math.round(avg)) + '</text>'; }
   [1, 10, 20, days].forEach((d, k) => { const x = (d - 1) * (bw + gap) + bw / 2; svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 3) + '" text-anchor="' + (k === 0 ? 'start' : k === 3 ? 'end' : 'middle') + '">' + d + (k === 0 ? '日' : '') + '</text>'; });
@@ -726,24 +813,33 @@ function renderMore() {
       '<label class="tog"><input type="checkbox" id="auto"' + (S.settings.autoConfirm ? ' checked' : '') + '>自动入账：有把握的交易不用确认，直接记进账本</label>' +
       '<p style="margin-top:10px">有些手机会在后台关掉通知读取（小米、OPPO、vivo、华为常见）。如果收不到，把这个 App 的电池设成「不限制」。</p>' +
       '<div class="btns"><button class="btn" data-act="battery">电池优化设置</button><button class="btn" data-act="rebind">重新连接</button><button class="btn" data-act="test">模拟一条通知</button></div>');
+    const rm = remindCfg(), canPost = (() => { try { return JSON.parse(A.reminder ? A.reminder() : '{}').canPost !== false; } catch (e) { return true; } })();
+    h += card('每晚提醒',
+      '<label class="tog"><input type="checkbox" id="rmOn"' + (rm.on ? ' checked' : '') + '>每天晚上提醒我确认当天的待确认交易</label>' +
+      '<div class="field"><span style="flex:none;color:var(--mute);font-size:14px">提醒时间</span><input class="inpt" type="time" id="rmT" value="' + pad(rm.h) + ':' + pad(rm.m) + '"' + (rm.on ? '' : ' disabled') + '></div>' +
+      (canPost ? '' : '<p class="no" style="margin-top:10px">手机还没允许绵羊账目本发通知，提醒弹不出来。</p>') +
+      '<div class="btns">' + (canPost ? '' : '<button class="btn solid" data-act="post">允许通知</button>') + '<button class="btn" data-act="rtest">试一下</button></div>' +
+      '<p style="margin-top:8px">只有当天还有待确认的交易才会提醒，没有就不打扰你。</p>');
     h += card('语音识别语言', '<div class="field"><select class="inpt" id="vlang">' + [['zh-CN', '普通话'], ['yue-Hant-HK', '粤语'], ['en-MY', 'English'], ['ms-MY', 'Bahasa Melayu']].map(([v, l]) => '<option value="' + v + '"' + (S.settings.voiceLang === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>');
   }
-  h += card('外观', '<div class="skins"><button data-skin="ledger" aria-pressed="' + (S.settings.skin !== 'macaron') + '"><i style="background:linear-gradient(135deg,#5b5bf6,#8b5cf6 52%,#ec4899)"></i>极光<br><small>鲜明、夜间自动变深色</small></button><button data-skin="macaron" aria-pressed="' + (S.settings.skin === 'macaron') + '"><i style="background:linear-gradient(135deg,#ffb3c8,#ffcfae 52%,#b8e2ff)"></i>马卡龙<br><small>柔和粉彩</small></button></div><span class="lbl" style="margin-top:14px">图标风格</span><div class="accs" id="icStyle"><button type="button" data-ics="duo" aria-pressed="' + (S.settings.iconStyle !== 'line') + '">彩色块面</button><button type="button" data-ics="line" aria-pressed="' + (S.settings.iconStyle === 'line') + '">简约线条</button></div>');
+  h += card('外观', '<div class="skins">' + SKINS.map(([k, n, d, g]) => '<button data-skin="' + k + '" aria-pressed="' + ((S.settings.skin || 'ledger') === k || (k === 'ledger' && !SKINS.some(x => x[0] === S.settings.skin))) + '"><i style="background:' + g + '"></i>' + n + '<br><small>' + d + '</small></button>').join('') + '</div>' +
+    '<span class="lbl" style="margin-top:14px">图标风格</span><div class="accs" id="icStyle">' + ICSTYLES.map(([k, n]) => '<button type="button" data-ics="' + k + '" aria-pressed="' + ((S.settings.iconStyle || 'duo') === k) + '">' + n + '</button>').join('') + '</div>' +
+    '<div class="icprev" aria-hidden="true">' + ['food', 'transport', 'shopping', 'coffee', 'salary'].map(k => badge(k)).join('') + '</div>');
   const withBud = P.OUT.filter(c => catBud(c.k));
   h += card('分类预算', (withBud.length ? '<p>记账时会提醒还剩多少，超了马上告诉你。点一下可以修改。</p>' + withBud.map(c => { const B = catBud(c.k), sp = catSpent(c.k, [new Date().getFullYear(), new Date().getMonth()]); return '<button class="crow" data-ce="' + c.k + '">' + badge(c.k) + '<span>' + esc(cat(c.k).n) + '</span><span class="num">' + (sp > B ? '超出 ' + fmt(sp - B) : '剩 ' + fmt(B - sp)) + ' / ' + fmt(B) + '</span></button>'; }).join('') : '<p>还没有设分类预算。给常超支的分类（比如餐饮、购物）设一个，记账时就会提醒你还剩多少。</p>') +
     '<div class="btns">' + (withBud.length < P.OUT.length ? '<button class="btn solid" id="addBud">+ 添加分类预算</button>' : '') + '<button class="btn" id="editCats">改分类图标和名字</button></div>');
   h += card('默认账户', '<p>手动记账时默认用哪个账户（TNG、银行的通知会自动分好）。</p><div class="accs" id="defAcc">' + accChips(S.settings.defaultAcc || 'cash') + '</div>');
-  h += card('每月预算', '<p>填了之后，首页会显示还剩多少、每天还能花多少。</p><div class="field"><input id="budget" inputmode="decimal" placeholder="例如 2000" value="' + (S.settings.budget ? esc(S.settings.budget) : '') + '" aria-label="每月预算 RM"><button class="btn solid" id="saveB">保存</button></div>');
+  h += card('每月预算', '<p>填了之后，首页会显示还剩多少、每天还能花多少。</p><div class="field"><input id="budget" inputmode="decimal" placeholder="例如 2000" value="' + (S.settings.budget ? esc(S.settings.budget) : '') + '" aria-label="每月预算"><button class="btn solid" id="saveB">保存</button></div>');
   h += card('数据', '<p>' + (S.mode === 'cloud' ? '共 ' + n + ' 笔，保存在你的 Claude 账号里，只有你看得到；换手机登录同一个账号也在。' : S.mode === 'device' ? '共 ' + n + ' 笔，只存在这台手机里，不会上传。卸载 App 会把数据一起删掉，记得偶尔下载备份。网页版的备份（.json）或导出的表格（.csv）都可以在这里导入。' : '共 ' + n + ' 笔，目前只存在这个浏览器里。用登录了 Claude 的浏览器打开，才会同步到账号。') + '</p><div class="btns"><button class="btn" id="csv">导出 Excel 表格 (CSV)</button><button class="btn" id="bak">下载备份</button><button class="btn" id="res">导入备份 / 表格</button></div><input type="file" id="resFile" accept=".json,.csv,application/json,text/csv,text/comma-separated-values,text/plain" hidden>');
   if (A) {
-    h += card('小提示', '<ul style="padding-left:1.2em;margin:6px 0"><li><p>在 TNG 或银行 App 里截图后，点「分享」选 RM账本，就会直接识别。</p></li><li><p>银行卡消费如果是用短信通知，在「选择要监听的 App」里把信息 / Messages 也勾上。</p></li><li><p>钱包充值（Reload / Top up）会标成「不计入」，避免和银行扣款重复算。</p></li><li><p>拍照识别在手机里离线完成，图片不会上传。</p></li></ul>');
+    h += card('小提示', '<ul style="padding-left:1.2em;margin:6px 0"><li><p>在 TNG 或银行 App 里截图后，点「分享」选 绵羊账目本，就会直接识别。</p></li><li><p>银行卡消费如果是用短信通知，在「选择要监听的 App」里把信息 / Messages 也勾上。</p></li><li><p>钱包充值（Reload / Top up）会标成「不计入」，避免和银行扣款重复算。</p></li><li><p>拍照识别在手机里离线完成，图片不会上传。</p></li></ul>');
   } else {
     h += card('放到手机桌面', '<ol><li>用 Chrome 打开这个页面的链接（要登录 Claude）。</li><li>点右上角「⋮」→「添加到主屏幕」。</li><li>以后点桌面图标就能直接记账，语音也是在 Chrome 里最好用。</li></ol>');
     h += card('TNG / 银行自动记账', '<p>网页没办法读取手机通知，所以现在的做法是：在 TNG 或银行 App 里截图交易记录，点相机选这张截图，一次认出多笔；或者把通知、短信复制贴进输入框。</p><p>想要完全自动，可以装 Android 安装版（APK）。</p>');
     h += card('小提示', '<ul style="padding-left:1.2em;margin:6px 0"><li><p>钱包充值（Reload / Top up）会标成「不计入」，避免和银行扣款重复算。</p></li><li><p>点任何一笔可以修改或删除，删了可以撤销。</p></li><li><p>图片识别会把图片发给 Claude 读取，第一次会问你是否允许。</p></li></ul>');
   }
   $('#v-more').innerHTML = h;
-  $('#saveB').onclick = () => { const v = parseFloat(String($('#budget').value).replace(/[^\d.]/g, '')) || 0; S.settings.budget = Math.round(v * 100) / 100; saveSettings(); toast(v ? '预算已设为 RM ' + fmt(Math.round(v * 100)) : '已取消预算'); };
+  $('#saveB').onclick = () => { const v = parseFloat(String($('#budget').value).replace(/[^\d.]/g, '')) || 0; S.settings.budget = Math.round(v * 100) / 100; saveSettings(); toast(v ? '预算已设为 ' + money(Math.round(v * 100)) : '已取消预算'); };
   $('#csv').onclick = exportCSV;
   $('#v-more').querySelectorAll('[data-skin]').forEach(b => b.onclick = () => { S.settings.skin = b.dataset.skin; saveSettings(); renderMore(); });
   $('#v-more').querySelectorAll('[data-ce]').forEach(b => b.onclick = () => openCatEdit(b.dataset.ce));
@@ -751,12 +847,14 @@ function renderMore() {
   $('#editCats').onclick = () => pickCat('改哪个分类？', P.OUT.concat(P.IN), k => openCatEdit(k));
   $('#icStyle').onclick = e => { const b = e.target.closest('[data-ics]'); if (!b) return; S.settings.iconStyle = b.dataset.ics; saveSettings(); renderMore(); };
   $('#defAcc').onclick = e => { const b = e.target.closest('[data-acc]'); if (!b) return; S.settings.defaultAcc = b.dataset.acc; $('#defAcc').innerHTML = accChips(b.dataset.acc); saveSettings(); };
-  $('#bak').onclick = () => saveFile('RM账本备份-' + ymd(Date.now()) + '.json', JSON.stringify({ app: 'rmbook', v: 1, exported: Date.now(), settings: S.settings, txns: allRaw() }, null, 1));
+  $('#bak').onclick = () => saveFile('绵羊账目本备份-' + ymd(Date.now()) + '.json', JSON.stringify({ app: 'rmbook', v: 1, exported: Date.now(), settings: S.settings, txns: allRaw() }, null, 1));
   $('#res').onclick = () => $('#resFile').click();
   $('#resFile').onchange = restore;
   if (A) {
     $('#auto').onchange = e => { S.settings.autoConfirm = e.target.checked; saveSettings(); toast(e.target.checked ? '已开启自动入账' : '已关闭自动入账，交易会先进「待确认」'); };
     $('#vlang').onchange = e => { S.settings.voiceLang = e.target.value; saveSettings(); };
+    $('#rmOn').onchange = e => { const r = remindCfg(); r.on = e.target.checked; S.settings.remind = r; syncRemind(); saveSettings(); toast(r.on ? '每晚 ' + pad(r.h) + ':' + pad(r.m) + ' 会检查待确认的交易' : '已关闭每晚提醒'); };
+    $('#rmT').onchange = e => { const m = /^(\d{1,2}):(\d{2})/.exec(e.target.value); if (!m) return; const r = remindCfg(); r.h = +m[1]; r.m = +m[2]; S.settings.remind = r; syncRemind(); saveSettings(); toast('提醒时间改为 ' + pad(r.h) + ':' + pad(r.m)); };
   }
 }
 async function saveFile(name, data) {
@@ -768,7 +866,7 @@ async function saveFile(name, data) {
 function exportCSV() {
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
   const rows = allTx().sort((a, b) => a.t - b.t).map(t => [ymd(t.t), hm(t.t), t.type === 'in' ? '收入' : '支出', cat(t.cat).n, (t.amt / 100).toFixed(2), t.note, SRC[t.src] || '', t.internal ? '不计入' : ''].map(q).join(','));
-  saveFile('RM账本-' + ymd(Date.now()) + '.csv', '﻿日期,时间,类型,分类,金额(RM),备注,来源,说明\n' + rows.join('\n'));
+  saveFile('绵羊账目本-' + ymd(Date.now()) + '.csv', '﻿日期,时间,类型,分类,金额(' + CUR() + '),备注,来源,说明\n' + rows.join('\n'));
 }
 async function restore(ev) {
   const f = ev.target.files[0]; ev.target.value = '';
@@ -777,7 +875,7 @@ async function restore(ev) {
   try { txt = (await f.text()).replace(/^﻿/, ''); } catch (e) { toast('读不了这个文件'); return; }
   if (/^\s*[\[{]/.test(txt)) return restoreJSON(txt);
   const rows = parseCSV(txt), list = rows.length > 1 ? csvTxns(rows) : null;
-  if (!list) { toast('看不懂这个文件，请选 RM账本 的备份（.json）或导出的表格（.csv）'); return; }
+  if (!list) { toast('看不懂这个文件，请选 绵羊账目本 的备份（.json）或导出的表格（.csv）'); return; }
   const have = new Set(allRaw().map(sameKey));
   const fresh = list.filter(t => !have.has(sameKey(t)) && !S.txns.has(t.id));
   if (!fresh.length) { toast(list.length ? '表格里的 ' + list.length + ' 笔都已经在账本里了' : '表格里没有记录'); return; }
@@ -889,7 +987,7 @@ function openEditor(id, preset) {
   const d = new Date(t.t), dv = ymd(t.t) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   openSheet(old ? (old.status === 'pending' ? '确认这一笔' : '修改这一笔') : '记一笔',
     '<div class="seg"><button type="button" data-type="out" aria-pressed="' + (t.type !== 'in') + '">支出</button><button type="button" data-type="in" aria-pressed="' + (t.type === 'in') + '">收入</button></div>' +
-    '<label class="amtin' + (t.type === 'in' ? ' in' : '') + '"><span>RM</span><input id="eAmt" inputmode="decimal" placeholder="0.00" value="' + (t.amt ? (t.amt / 100).toFixed(2) : '') + '" aria-label="金额"></label>' +
+    '<label class="amtin' + (t.type === 'in' ? ' in' : '') + '"><span>' + CUR() + '</span><input id="eAmt" inputmode="decimal" placeholder="0.00" value="' + (t.amt ? (t.amt / 100).toFixed(2) : '') + '" aria-label="金额"></label>' +
     '<div class="cats" id="eCats">' + catGrid(t.type, t.cat) + '</div>' +
     '<label class="lbl" for="eNote">备注 / 商家</label><input class="inpt" id="eNote" value="' + esc(t.note) + '" placeholder="例如 午餐、ZUS Coffee">' +
     '<span class="lbl">账户</span><div class="accs" id="eAcc">' + accChips(t.acc || guessAcc(t)) + '</div>' +
@@ -919,11 +1017,11 @@ function openEditor(id, preset) {
       const share = Math.floor(a / N); mine = a - share * (N - 1);
       const names = String($('#aaW').value).split(/[,，、;；\n]+/).map(x => x.trim()).filter(Boolean);
       for (let i = 0; i < N - 1; i++) put({ id: newId(), type: 'owe', amt: share, cat: ck, note: (names[i] || '朋友' + (i + 1)) + ' · ' + (note || cat(ck).n), t: tv, src: 'aa' });
-      note = (note ? note + ' · ' : '') + 'AA ' + N + '人 共 RM ' + fmt(a);
+      note = (note ? note + ' · ' : '') + 'AA ' + N + '人 共 ' + money(a);
     }
     const nt = { id: old ? old.id : newId(), amt: mine, type, cat: ck, note, t: tv, src: t.src, internal: $('#eInt').checked, app: t.app, raw: t.raw, acc };
     put(nt);
-    closeSheet(); toast((old ? '已修改' : N >= 2 ? '已记你那份 RM ' + fmt(mine) + '，' + (N - 1) + ' 人欠你' : '已记一笔') + budgetNote(nt) + (old && old.status !== 'pending' ? '' : settleOwe(nt)));
+    closeSheet(); toast((old ? '已修改' : N >= 2 ? '已记你那份 ' + money(mine) + '，' + (N - 1) + ' 人欠你' : '已记一笔') + budgetNote(nt) + (old && old.status !== 'pending' ? '' : settleOwe(nt)));
   };
   if (old) $('#eDel').onclick = () => { closeSheet(); del(old.id); toast('已删除「' + title(old) + '」', [['撤销', () => put(old)]]); };
 }
@@ -933,7 +1031,7 @@ const evalExpr = x => Math.round(String(x).split('+').reduce((a, p) => a + (pars
 function openKeypad(k) {
   let expr = '', acc = S.settings.defaultAcc || 'cash';
   openSheet('记一笔' + cat(k).n, '<div class="kp-top">' + badge(k) + '<div class="kp-hint">' + budgetHint(k) + '</div></div><div class="kp-amt num" id="kpA"></div><input class="inpt" id="kpN" placeholder="备注（可不填）" style="margin-top:10px" aria-label="备注"><div class="accs" id="kpAcc">' + accChips(acc) + '</div><div class="keys" id="kpK">' + ['7', '8', '9', '⌫', '4', '5', '6', '+', '1', '2', '3', 'C', '.', '0', '00', '完成'].map(x => '<button type="button" data-k="' + x + '"' + (x === '完成' ? ' class="done"' : '') + ' aria-label="' + (x === '⌫' ? '删除' : x === 'C' ? '清空' : x) + '">' + x + '</button>').join('') + '</div>');
-  const show = () => { $('#kpA').innerHTML = (expr.includes('+') ? '<small>' + esc(expr) + '</small>' : '') + 'RM ' + fmt(evalExpr(expr)); };
+  const show = () => { $('#kpA').innerHTML = (expr.includes('+') ? '<small>' + esc(expr) + '</small>' : '') + money(evalExpr(expr)); };
   show();
   $('#kpK').onclick = e => {
     const b = e.target.closest('[data-k]'); if (!b) return;
@@ -944,7 +1042,7 @@ function openKeypad(k) {
     else if (x === '完成') {
       const v = evalExpr(expr); if (!(v > 0)) { toast('请输入金额'); return; }
       const t = { id: newId(), amt: v, type: 'out', cat: k, note: $('#kpN').value.trim(), t: Date.now(), src: 'manual', acc };
-      closeSheet(); put(t); toast('已记：' + title(t) + ' · RM ' + fmt(v) + budgetNote(t), [['撤销', () => del(t.id)]]); return;
+      closeSheet(); put(t); toast('已记：' + title(t) + ' · ' + money(v) + budgetNote(t), [['撤销', () => del(t.id)]]); return;
     } else {
       const nl = (x === '.' && !last ? '0.' : last + x);
       if (x === '.' && last.includes('.')) return;
@@ -961,7 +1059,7 @@ function openOwes() {
   const draw = () => {
     const ow = oweTx();
     if (!ow.length) { closeSheet(); return; }
-    $('#shTitle').textContent = '别人欠你 RM ' + fmt(ow.reduce((a, t) => a + t.amt, 0));
+    $('#shTitle').textContent = '别人欠你 ' + money(ow.reduce((a, t) => a + t.amt, 0));
     $('#shBody').innerHTML = '<p class="lede">朋友把钱还你后点「收到了」。这些钱不算收入，也不算支出。</p>' + ow.map(t => '<div class="row" style="cursor:default">' + badge(t.cat) + '<span class="main"><div class="t1">' + esc(t.note) + '</div><div class="t2">' + when(t.t) + '</div></span><span class="amt num">' + fmt(t.amt) + '</span><button class="btn" data-paid="' + esc(t.id) + '" style="height:38px;margin-left:8px">收到了</button></div>').join('') + (ow.length > 1 ? '<div class="acts"><button class="btn solid" id="owAll">全部收到了</button></div>' : '');
     $('#shBody').querySelectorAll('[data-paid]').forEach(b => b.onclick = () => { const t = S.txns.get(b.dataset.paid); del(b.dataset.paid); toast('已划掉', [['撤销', () => put(t)]]); draw(); });
     if ($('#owAll')) $('#owAll').onclick = () => { oweTx().forEach(t => del(t.id)); closeSheet(); toast('都收回来了'); };
@@ -974,18 +1072,18 @@ function openOwes() {
 function receiptCanvas(key) {
   const items = allTx().filter(t => dkey(t.t) === key).sort((a, b) => a.t - b.t);
   const d = new Date(items.length ? items[0].t : Date.now());
-  const mac = document.documentElement.dataset.skin === 'macaron';
+  const sk = !!document.documentElement.dataset.skin, cs = getComputedStyle(document.documentElement), V = k => cs.getPropertyValue(k).trim();
   const W = 360, LH = 26, H = 304 + Math.max(1, items.length) * LH, sc = 2;
   const cv = document.createElement('canvas'); cv.width = W * sc; cv.height = H * sc;
   const g = cv.getContext('2d'); g.scale(sc, sc);
-  const ink = mac ? '#4a3f47' : '#141726', mute = mac ? '#8a7c85' : '#7b8197', acc = mac ? '#e0668d' : '#6a4ce2', F = '"Plus Jakarta Sans",-apple-system,"PingFang SC","Noto Sans SC",sans-serif';
-  const bgG = g.createLinearGradient(0, 0, W, H); bgG.addColorStop(0, mac ? '#ffb3c8' : '#5b5bf6'); bgG.addColorStop(.55, mac ? '#ffcfae' : '#8b5cf6'); bgG.addColorStop(1, mac ? '#b8e2ff' : '#ec4899'); g.fillStyle = bgG; g.fillRect(0, 0, W, H);
-  g.fillStyle = mac ? '#fffaf8' : '#ffffff'; g.beginPath(); g.moveTo(14, 14); g.lineTo(W - 14, 14); g.lineTo(W - 14, H - 26);
+  const ink = sk ? V('--ink') : '#141726', mute = sk ? V('--mute') : '#7b8197', acc = sk ? V('--brand') : '#6a4ce2', F = '"Plus Jakarta Sans",-apple-system,"PingFang SC","Noto Sans SC",sans-serif';
+  const bgG = g.createLinearGradient(0, 0, W, H); bgG.addColorStop(0, sk ? V('--g1') : '#5b5bf6'); bgG.addColorStop(.55, sk ? V('--g2') : '#8b5cf6'); bgG.addColorStop(1, sk ? V('--g3') : '#ec4899'); g.fillStyle = bgG; g.fillRect(0, 0, W, H);
+  g.fillStyle = sk ? '#fffdfa' : '#ffffff'; g.beginPath(); g.moveTo(14, 14); g.lineTo(W - 14, 14); g.lineTo(W - 14, H - 26);
   for (let x = W - 14; x > 14; x -= 12) { g.lineTo(x - 6, H - 16); g.lineTo(Math.max(14, x - 12), H - 26); }
   g.closePath(); g.fill();
   const dash = y => { g.strokeStyle = mute; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(30, y); g.lineTo(W - 30, y); g.stroke(); g.setLineDash([]); };
   const fit = (str, w) => { let x = str; if (g.measureText(x).width <= w) return x; while (x.length > 1 && g.measureText(x + '…').width > w) x = x.slice(0, -1); return x + '…'; };
-  g.textAlign = 'center'; g.fillStyle = ink; g.font = '600 21px ' + F; g.fillText('RM 账本 · 今日小票', W / 2, 54);
+  g.textAlign = 'center'; g.fillStyle = ink; g.font = '600 21px ' + F; g.fillText('绵羊账目本 · 今日小票', W / 2, 54);
   g.font = '14px ' + F; g.fillStyle = mute; g.fillText(d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + WD[d.getDay()], W / 2, 78);
   dash(98);
   let y = 126, out = 0, inc = 0;
@@ -1000,15 +1098,15 @@ function receiptCanvas(key) {
   if (!items.length) { g.textAlign = 'center'; g.fillStyle = mute; g.fillText('今天一分钱都没花', W / 2, y); y += LH; }
   dash(y - 8); y += 22;
   g.textAlign = 'left'; g.fillStyle = ink; g.font = '600 16px ' + F; g.fillText('支出合计', 30, y);
-  g.textAlign = 'right'; g.fillStyle = acc; g.font = '600 24px ' + F; g.fillText('RM ' + fmt(out), W - 30, y + 2);
-  y += 26; g.font = '13px ' + F; g.fillStyle = mute; g.textAlign = 'left'; g.fillText('共 ' + items.length + ' 笔' + (inc ? ' · 收入 RM ' + fmt(inc) : '') + (items.some(t => t.internal) ? ' · *不计入' : ''), 30, y);
+  g.textAlign = 'right'; g.fillStyle = acc; g.font = '600 24px ' + F; g.fillText(money(out), W - 30, y + 2);
+  y += 26; g.font = '13px ' + F; g.fillStyle = mute; g.textAlign = 'left'; g.fillText('共 ' + items.length + ' 笔' + (inc ? ' · 收入 ' + money(inc) : '') + (items.some(t => t.internal) ? ' · *不计入' : ''), 30, y);
   y += 22; let seed = d.getDate() * 31 + d.getMonth() * 7 + out % 97; g.fillStyle = ink;
   for (let x = 60; x < W - 60;) { seed = (seed * 9301 + 49297) % 233280; const w = 1 + (seed % 3); g.fillRect(x, y, w, 34); x += w + 1 + (seed % 4); }
   g.textAlign = 'center'; g.font = '12px ' + F; g.fillStyle = mute; g.fillText('每一笔都算数', W / 2, y + 52);
   return cv;
 }
 function openReceipt(key) {
-  const cv = receiptCanvas(key), url = cv.toDataURL('image/png'), name = 'RM账本小票-' + key.replace(/-(\d)(?=-|$)/g, '-0$1') + '.png';
+  const cv = receiptCanvas(key), url = cv.toDataURL('image/png'), name = '绵羊账目本小票-' + key.replace(/-(\d)(?=-|$)/g, '-0$1') + '.png';
   openSheet('今日小票', '<img class="rcpt" src="' + url + '" alt="当天的小票"><div class="acts"><button class="btn" id="rcX">关闭</button><button class="btn solid" id="rcS">' + (A ? '保存 / 分享' : '保存图片') + '</button></div>');
   $('#rcX').onclick = closeSheet;
   $('#rcS').onclick = () => saveImage(name, url.split(',')[1]);
@@ -1036,7 +1134,7 @@ function openCatEdit(k, focusBudget) {
     '<span class="lbl">选一个图标</span><div class="icgrid" id="ceI" style="--c:' + cvar(k) + '">' + grid() + '</div>' +
     '<label class="lbl" for="ceC">或者用一个字 / 表情（会盖过上面的图标）</label><input class="inpt" id="ceC" maxlength="2" placeholder="例如 🍜" value="' + esc(cur.c || '') + '">' +
     '<label class="lbl" for="ceN">名字</label><input class="inpt" id="ceN" maxlength="8" value="' + esc(c.n) + '">' +
-    (isOut ? '<label class="lbl" for="ceB">每月预算 RM（不填就不限）</label><input class="inpt" id="ceB" inputmode="decimal" value="' + esc(bud) + '" placeholder="例如 600">' : '') +
+    (isOut ? '<label class="lbl" for="ceB">每月预算 ' + CUR() + '（不填就不限）</label><input class="inpt" id="ceB" inputmode="decimal" value="' + esc(bud) + '" placeholder="例如 600">' : '') +
     '<div class="acts"><button class="btn" id="ceR">恢复默认</button><button class="btn solid" id="ceS">保存</button></div>');
   $('#ceI').onclick = e => { const x = e.target.closest('[data-ik]'); if (!x) return; pick = x.dataset.ik; $('#ceC').value = ''; cur.c = ''; $('#ceI').querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === x)); };
   const save = (ic, ci, nm, bv) => {
@@ -1271,13 +1369,13 @@ async function submit(src) {
   if (items.length === 1 && !items[0].internal) {
     const t = Object.assign({ id: newId() }, items[0]);
     await put(t);
-    toast('已记：' + title(t) + ' · RM ' + fmt(t.amt) + budgetNote(t) + settleOwe(t), [['修改', () => openEditor(t.id)], ['撤销', () => del(t.id)]]);
+    toast('已记：' + title(t) + ' · ' + money(t.amt) + budgetNote(t) + settleOwe(t), [['修改', () => openEditor(t.id)], ['撤销', () => del(t.id)]]);
   } else openReview(items);
 }
 $('#quick').addEventListener('submit', e => { e.preventDefault(); submit('text'); });
 $('#cam').onclick = () => {
   if (!A) { $('#file').click(); return; }
-  openSheet('识别图片', '<p class="lede">拍收据，或选 TNG / 银行 App 的交易截图，可以一次选好几张。识别在手机里完成，不会上传。</p><div class="acts"><button class="btn solid" id="cShot">拍照</button><button class="btn" id="cPick">选截图 / 照片（可多选）</button></div><p class="lede" style="margin-top:14px">小技巧：在 TNG 里截图后点「分享」→ RM账本，也能直接识别。</p>');
+  openSheet('识别图片', '<p class="lede">拍收据，或选 TNG / 银行 App 的交易截图，可以一次选好几张。识别在手机里完成，不会上传。</p><div class="acts"><button class="btn solid" id="cShot">拍照</button><button class="btn" id="cPick">选截图 / 照片（可多选）</button></div><p class="lede" style="margin-top:14px">小技巧：在 TNG 里截图后点「分享」→ 绵羊账目本，也能直接识别。</p>');
   $('#cShot').onclick = () => { closeSheet(); A.takePhoto(); };
   $('#cPick').onclick = () => { closeSheet(); A.pickImage(); };
 };
@@ -1323,6 +1421,7 @@ function selectTab(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
   $('#quick').classList.toggle('hide', name !== 'list');
   $('#hero').hidden = name === 'inbox' || name === 'more';
+  $('.mnav').hidden = name === 'inbox' || name === 'more';
   if (name === 'more') renderMore();
   render(); window.scrollTo(0, 0);
 }
@@ -1382,7 +1481,7 @@ function renderInbox() {
 }
 function confirmTx(t) { const c = Object.assign({}, t); delete c.status; const p = put(c); const m = settleOwe(c); if (m) toast('已确认' + m); return p; }
 function howto() {
-  openSheet('开不了通知读取？', '<p class="lede">Android 13 以后，自己安装的 App 默认不能开「通知读取」，开关会是灰色，或者提示「受限设置」。这样解决：</p><ol style="padding-left:1.2em;color:var(--mute)"><li>点下面「打开应用信息」。</li><li>点右上角「⋮」→「允许受限设置」（Allow restricted settings），验证指纹或密码。</li><li>回来再点「开启通知读取」，找到 RM账本，打开开关。</li></ol><div class="acts"><button class="btn" id="hApp">打开应用信息</button><button class="btn solid" id="hPerm">开启通知读取</button></div>');
+  openSheet('开不了通知读取？', '<p class="lede">Android 13 以后，自己安装的 App 默认不能开「通知读取」，开关会是灰色，或者提示「受限设置」。这样解决：</p><ol style="padding-left:1.2em;color:var(--mute)"><li>点下面「打开应用信息」。</li><li>点右上角「⋮」→「允许受限设置」（Allow restricted settings），验证指纹或密码。</li><li>回来再点「开启通知读取」，找到 绵羊账目本，打开开关。</li></ol><div class="acts"><button class="btn" id="hApp">打开应用信息</button><button class="btn solid" id="hPerm">开启通知读取</button></div>');
   $('#hApp').onclick = () => A.openAppDetails();
   $('#hPerm').onclick = () => { closeSheet(); A.openNotifSettings(); };
 }
@@ -1399,8 +1498,16 @@ function openPicker() {
   $('#pkL').onchange = e => { const c = e.target; if (!c.dataset.pkg) return; if (c.checked) sel.add(c.dataset.pkg); else sel.delete(c.dataset.pkg); };
   $('#pkOk').onclick = () => { S.settings.monitored = [...sel]; try { A.setMonitored(JSON.stringify(S.settings.monitored)); } catch (e) { } saveSettings(); closeSheet(); toast('正在监听 ' + sel.size + ' 个 App'); };
 }
+function remindCfg() { const r = S.settings.remind || {}; return { on: r.on !== false, h: Number.isInteger(r.h) ? r.h : 20, m: Number.isInteger(r.m) ? r.m : 0 }; }
+function syncRemind() { const r = remindCfg(); try { if (A && A.setReminder) A.setReminder(r.on, r.h, r.m); } catch (e) { } }
 function nativeAct(act, el) {
-  if (act === 'perm') A.openNotifSettings();
+  if (act === 'post') { try { A.askPostNotif(); } catch (e) { } }
+  else if (act === 'rtest') {
+    let n = 0, ok = true;
+    try { ok = JSON.parse(A.reminder()).canPost !== false; if (ok) n = A.testReminder(); } catch (e) { }
+    toast(!ok ? '请先点「允许通知」' : n ? '已发出提醒：今天有 ' + n + ' 笔待确认' : '已发出一条测试提醒，看看通知栏');
+  }
+  else if (act === 'perm') A.openNotifSettings();
   else if (act === 'howto') howto();
   else if (act === 'pick') openPicker();
   else if (act === 'battery') A.openBatterySettings();
@@ -1413,7 +1520,7 @@ function nativeAct(act, el) {
   else {
     const card = el.closest('.pend'), t = card && S.txns.get(card.dataset.id);
     if (!t) return;
-    if (act === 'ok') { confirmTx(t); toast('已记：' + title(t) + ' · RM ' + fmt(t.amt)); }
+    if (act === 'ok') { confirmTx(t); toast('已记：' + title(t) + ' · ' + money(t.amt)); }
     else if (act === 'skip') { del(t.id); toast('已忽略', [['撤销', () => put(t)]]); }
     else if (act === 'edit') openEditor(t.id);
   }
@@ -1435,6 +1542,12 @@ function setupNative() {
   if (!Array.isArray(S.settings.monitored)) { S.settings.monitored = getApps().filter(isBank).map(a => a.pkg); devSave(); }
   try { A.setMonitored(JSON.stringify(S.settings.monitored)); } catch (e) { }
   window.__onNotif = processNotifs;
+  window.__openTab = name => { if (['list', 'inbox', 'stats', 'more'].includes(name)) { closeSheet(); selectTab(name); } };
+  syncRemind();
+  try {
+    const st = JSON.parse(A.reminder ? A.reminder() : '{}');
+    if (remindCfg().on && st.canPost === false && !S.settings.postAsked) { S.settings.postAsked = true; devSave(); setTimeout(() => A.askPostNotif(), 2200); }
+  } catch (e) { }
   window.__onResume = () => { processNotifs(); if (S.tab === 'more' || S.tab === 'inbox') render(); };
   window.__onBack = () => {
     if ($('#sheet').classList.contains('on')) { closeSheet(); return true; }

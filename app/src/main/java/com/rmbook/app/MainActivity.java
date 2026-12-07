@@ -25,7 +25,9 @@ import android.provider.Settings;
 import android.service.notification.NotificationListenerService;
 import android.speech.RecognizerIntent;
 import android.util.Base64;
+import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -70,7 +72,7 @@ import java.util.Set;
  * recognise text on the phone, use speech recognition and save files.
  */
 public class MainActivity extends Activity {
-    private static final int REQ_CAMERA = 11, REQ_GALLERY = 12, REQ_VOICE = 13, REQ_FILE = 14;
+    private static final int REQ_CAMERA = 11, REQ_GALLERY = 12, REQ_VOICE = 13, REQ_FILE = 14, REQ_POST = 15;
     private static WeakReference<MainActivity> current = new WeakReference<>(null);
 
     private WebView web;
@@ -79,6 +81,7 @@ public class MainActivity extends Activity {
     private Uri photoUri;
     private List<Uri> pendingImages;
     private String pendingText;
+    private String pendingOpen;
     private ValueCallback<Uri[]> fileCallback;
     private TextRecognizer recognizer;
 
@@ -96,6 +99,17 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
         setupSystemBars(root);
+        final long t0 = SystemClock.uptimeMillis();
+        root.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                if (!pageReady && SystemClock.uptimeMillis() - t0 < 1500) return false;
+                root.getViewTreeObserver().removeOnPreDrawListener(this);
+                return true;
+            }
+        });
+        Reminder.schedule(this);
+        pendingOpen = getIntent() == null ? null : getIntent().getStringExtra("open");
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -119,6 +133,8 @@ public class MainActivity extends Activity {
                 pageReady = true;
                 if (pendingImages != null) { List<Uri> l = pendingImages; pendingImages = null; runOcrBatch(l); }
                 if (pendingText != null) { String t = pendingText; pendingText = null; jsCall("__onSharedText", t); }
+                if (pendingOpen != null) { String o = pendingOpen; pendingOpen = null; jsCall("__openTab", o); }
+                root.invalidate();
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -185,6 +201,8 @@ public class MainActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         handleShare(intent);
+        String open = intent == null ? null : intent.getStringExtra("open");
+        if (open != null) { if (pageReady) jsCall("__openTab", open); else pendingOpen = open; }
     }
 
     @Override
@@ -329,6 +347,21 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException e) {
             jsCall("__onVoiceError", "这台手机没有语音识别服务。请安装或更新 Google App，或者用键盘上的麦克风键说话。");
         }
+    }
+
+    private void openNotifAppSettings() {
+        try {
+            Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+            startActivity(i);
+        } catch (Exception e) {
+            openSettings(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, true);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] results) {
+        super.onRequestPermissionsResult(req, perms, results);
+        if (req == REQ_POST && pageReady) js("window.__onResume&&__onResume()");
     }
 
     @Override
@@ -672,6 +705,33 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void shareImage(String name, String base64) { runOnUiThread(() -> MainActivity.this.shareImage(name, base64)); }
         @JavascriptInterface public void setBackground(String css) { runOnUiThread(() -> setPageBackground(css)); }
         @JavascriptInterface public String version() { return appVersion(); }
+
+        // ---------- daily reminder ----------
+        @JavascriptInterface
+        public String reminder() {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("on", Reminder.isOn(MainActivity.this));
+                o.put("h", Reminder.hour(MainActivity.this));
+                o.put("m", Reminder.minute(MainActivity.this));
+                o.put("canPost", Reminder.canPost(MainActivity.this));
+                return o.toString();
+            } catch (JSONException e) { return "{}"; }
+        }
+        @JavascriptInterface public void setReminder(boolean on, int h, int m) { Reminder.set(MainActivity.this, on, h, m); }
+        @JavascriptInterface public int testReminder() { return Reminder.check(MainActivity.this, true); }
+        @JavascriptInterface
+        public void askPostNotif() {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED
+                        && getSharedPreferences("cfg", MODE_PRIVATE).getInt("post_asked", 0) < 2) {
+                    getSharedPreferences("cfg", MODE_PRIVATE).edit().putInt("post_asked", getSharedPreferences("cfg", MODE_PRIVATE).getInt("post_asked", 0) + 1).apply();
+                    requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_POST);
+                } else {
+                    openNotifAppSettings();
+                }
+            });
+        }
 
         @JavascriptInterface
         public void rebind() {

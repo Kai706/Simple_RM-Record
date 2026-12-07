@@ -27,7 +27,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
-          name: RM账本 第 ${{ github.run_number }} 版
+          name: 绵羊账目本 第 ${{ github.run_number }} 版
           body: 在手机上点下面的 RMBook.apk 下载并安装。
           files: RMBook.apk
           make_latest: true

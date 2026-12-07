@@ -28,6 +28,12 @@ public class TxnListener extends NotificationListenerService {
     });
 
     @Override
+    public void onListenerConnected() {
+        // the listener runs all day, so it is a good place to make sure the evening reminder is armed
+        try { Reminder.schedule(this); } catch (Exception ignored) { }
+    }
+
+    @Override
     public void onNotificationPosted(StatusBarNotification sbn) {
         try {
             if (sbn == null) return;
