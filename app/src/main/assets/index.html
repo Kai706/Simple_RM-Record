@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>绵羊账目本</title>
+<title>绵羊记账</title>
 <link rel="icon" href="img/icon.png">
 <script>try { document.documentElement.dataset.skin = localStorage.getItem('rm_skin') || 'teal'; } catch (e) { document.documentElement.dataset.skin = 'teal'; }</script>
 <style>
@@ -83,7 +83,7 @@ button{cursor:pointer}
 </style>
 <div id="splash" aria-hidden="true">
   <div class="sp-icon"><i class="sp-l sp-bgc"></i><div class="sp-art"><img class="sp-l" src="img/sp_wallet.png" alt=""><img class="sp-l sp-sprout" src="img/sp_sprout.png" alt=""><i class="sp-shine"></i><i class="sp-spark s1"></i><i class="sp-spark s2"></i><i class="sp-spark s3"></i><i class="sp-spark s4"></i></div></div>
-  <b class="sp-title">绵羊账目本</b>
+  <b class="sp-title">绵羊记账</b>
   <small class="sp-tag">数羊，也数清每一笔</small>
 </div>
 <script>
@@ -111,7 +111,7 @@ button{cursor:pointer}
 .banner.on{display:block}
 </style>
 <header class="topbar">
-  <div class="brand"><span class="logo icon" aria-hidden="true"><img src="img/fg.png" alt=""></span><div><b>绵羊账目本</b><small id="mode">载入中…</small></div></div>
+  <div class="brand"><span class="logo icon" aria-hidden="true"><img src="img/fg.png" alt=""></span><div><b>绵羊记账</b><small id="mode"></small></div></div>
   <nav class="mnav" aria-label="切换月份"><button id="prev" aria-label="上个月">‹</button><b id="mlabel">—</b><button id="next" aria-label="下个月">›</button></nav>
 </header>
 <div id="banner" class="banner" role="status"></div>
@@ -305,7 +305,8 @@ html.noscroll,html.noscroll body{overflow:hidden;overscroll-behavior:none}
 .page{overscroll-behavior:contain;position:fixed;inset:0;z-index:8;background:var(--bg);overflow-y:auto;transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);padding:env(safe-area-inset-top) 0 calc(30px + env(safe-area-inset-bottom))}
 .page.on{transform:none}
 .pghead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;max-width:560px;margin:0 auto;padding:10px 10px 8px;background:var(--bg)}
-.pghead button{width:44px;height:44px;border:0;border-radius:22px;background:var(--card);box-shadow:var(--sh);font-size:26px;line-height:1;color:var(--ink)}
+.pghead button{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:22px;background:var(--card);box-shadow:var(--sh);color:var(--ink);display:grid;place-items:center}
+.pghead button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pghead b{font-size:19px;font-weight:800}
 .pgbody{max-width:560px;margin:0 auto;padding:0 16px}
 .pgsec{margin:24px 2px 10px;font-size:17px;font-weight:800}
@@ -314,7 +315,9 @@ html.noscroll,html.noscroll body{overflow:hidden;overscroll-behavior:none}
 .dlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .drow{background:var(--soft);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px}
 .drow b{font-size:14px}.drow span{color:var(--mute)}.drow p{grid-column:1/-1;margin:0;color:var(--ink)}.drow small{grid-column:1/-1;color:var(--mute)}
-.navrow .sw.pay{display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--onb,#fff);background:linear-gradient(135deg,var(--g1),var(--g2))}
+.navrow .sw.ico{display:grid;place-items:center;color:var(--onb,#fff);background:linear-gradient(135deg,var(--g1),var(--g2))}
+.navrow .sw.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.navrow .sw.ico circle{fill:currentColor;stroke:none}
 .prow{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--rule)}.prow:last-child{border-bottom:0}
 .prow .tx{flex:1;min-width:0}.prow .tx b{display:block;font-size:15px;line-height:1.35;word-break:break-word}.prow .tx small{color:var(--mute);font-size:12px}
 .prow .btn{flex:none;padding:8px 10px;min-height:36px;font-size:13px}
@@ -485,7 +488,7 @@ details.ocr pre{white-space:pre-wrap;font:12px/1.5 inherit;color:var(--mute);bac
 .toast span{flex:1}
 .toast button{border:0;background:none;color:var(--card);font-weight:800;text-decoration:underline;padding:6px 8px;min-height:36px;white-space:nowrap;flex:none}
 </style>
-<div id="page" class="page" role="dialog" aria-modal="true" aria-labelledby="pgTitle" hidden><header class="pghead"><button id="pgBack" aria-label="返回">‹</button><b id="pgTitle"></b></header><div id="pgBody" class="pgbody"></div></div>
+<div id="page" class="page" role="dialog" aria-modal="true" aria-labelledby="pgTitle" hidden><header class="pghead"><button id="pgBack" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="pgTitle"></b></header><div id="pgBody" class="pgbody"></div></div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="sh"><h2 id="shTitle"></h2><button class="x" id="shX" aria-label="关闭">×</button></div><div id="shBody"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -780,7 +783,7 @@ function renderHero() {
   const [y, m] = S.ym, cur = inMonth(Date.now(), S.ym);
   $('#mlabel').textContent = y + '年' + (m + 1) + '月';
   $('#next').disabled = cur;
-  $('#mode').textContent = S.mode === 'cloud' ? '已同步到 Claude' : S.mode === 'device' ? '只存在本机' : S.mode === 'local' ? '只存在本浏览器' : '载入中…';
+  $('#mode').textContent = S.mode === 'cloud' ? '已同步到 Claude' : S.mode === 'device' ? '' : S.mode === 'local' ? '只存在本浏览器' : '载入中…';
   const pn = pendTx().length;
   $('#bdg').textContent = pn ? String(pn) : '';
   const list = monthTx(S.ym), s = sums(list);
@@ -1003,20 +1006,20 @@ function renderMore() {
       '<p>当前版本 <b class="num">' + esc(appVer()) + '</b>' + (S.upd && S.upd.version && S.upd.state !== 'latest' ? ' · 新版本 <b class="num">' + esc(S.upd.version) + '</b>' : '') + '</p>' +
       '<p id="updLine" class="upd-line">' + updText() + '</p>' +
       '<div class="btns"><button class="btn" data-act="upd">检查更新</button>' + (S.upd && S.upd.state === 'ready' ? '<button class="btn solid" data-act="updInstall">安装新版本</button>' : '') + '</div>');
-    h += card('语音识别语言', '<div class="accs" id="vlang">' + [['zh-CN', '普通话'], ['yue-Hant-HK', '粤语'], ['en-MY', 'English'], ['ms-MY', 'Bahasa Melayu']].map(([v, l]) => '<button type="button" data-v="' + v + '" aria-pressed="' + ((S.settings.voiceLang || 'zh-CN') === v) + '">' + l + '</button>').join('') + '</div>');
+    h += card('语音识别语言', '<div class="accs" id="vlang">' + [['zh-CN', '华文'], ['en-MY', 'English']].map(([v, l]) => '<button type="button" data-v="' + v + '" aria-pressed="' + ((S.settings.voiceLang === 'en-MY' ? 'en-MY' : 'zh-CN') === v) + '">' + l + '</button>').join('') + '</div>');
   }
   const skNow = SKINS.find(x => x[0] === skinKey()) || SKINS[0], icNow = ICSTYLES.find(x => x[0] === (S.settings.iconStyle || 'duo')) || ICSTYLES[0];
   const pc = Object.values(payees()), nf = pc.filter(r => r.kind === 'friend').length, ns = pc.filter(r => r.kind === 'shop').length, nc = payeeCands().length;
-  h += '<button class="card navrow" id="openPay"><span class="sw pay" aria-hidden="true">⇄</span><span class="nv"><b>转账名单</b><small>' + (pc.length ? '朋友 ' + nf + ' · 店家 ' + ns : '分清朋友和店家') + (nc ? ' · ' + nc + ' 个名字待分类' : '') + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
-  h += '<button class="card navrow" id="openLook"><span class="sw" style="background:' + skNow[3] + '"></span><span class="nv"><b>外观</b><small>' + skNow[1] + ' · ' + icNow[1] + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
+  h += '<button class="card navrow" id="openPay"><span class="sw ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h12m0 0-3.5-3.5M19 7l-3.5 3.5M17 17H5m0 0 3.5 3.5M5 17l3.5-3.5"/></svg></span><span class="nv"><b>转账名单</b><small>' + (pc.length ? '朋友 ' + nf + ' · 店家 ' + ns : '分清朋友和店家') + (nc ? ' · ' + nc + ' 个名字待分类' : '') + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
+  h += '<button class="card navrow" id="openLook"><span class="sw ico" style="background:' + skNow[3] + '" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.9-.4-1-.2-2.1 1-2.1H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="10" cy="7.2" r="1.3"/><circle cx="14.6" cy="7.2" r="1.3"/></svg></span><span class="nv"><b>外观</b><small>' + skNow[1] + ' · ' + icNow[1] + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
   const withBud = P.OUT.filter(c => catBud(c.k));
   h += card('分类预算', (withBud.length ? withBud.map(c => { const B = catBud(c.k), sp = catSpent(c.k, [new Date().getFullYear(), new Date().getMonth()]); return '<button class="crow" data-ce="' + c.k + '">' + badge(c.k) + '<span>' + esc(cat(c.k).n) + '</span><span class="num">' + (sp > B ? '超出 ' + fmt(sp - B) : '剩 ' + fmt(B - sp)) + ' / ' + fmt(B) + '</span></button>'; }).join('') : '<p>还没有分类预算</p>') +
     '<div class="btns">' + (withBud.length < P.OUT.length ? '<button class="btn solid" id="addBud">+ 添加分类预算</button>' : '') + '<button class="btn" id="editCats">改分类图标和名字</button></div>');
   h += card('默认账户', '<div class="accs" id="defAcc">' + accChips(S.settings.defaultAcc || 'cash') + '</div>');
   h += card('每月预算', '<div class="field"><input id="budget" inputmode="decimal" placeholder="例如 2000" value="' + (S.settings.budget ? esc(S.settings.budget) : '') + '" aria-label="每月预算"><button class="btn solid" id="saveB">保存</button></div>');
-  h += card('数据', '<p>' + (S.mode === 'cloud' ? '共 ' + n + ' 笔，存在你的 Claude 账号里' : S.mode === 'device' ? '共 ' + n + ' 笔，只存在这台手机里' : '共 ' + n + ' 笔，存在这个浏览器里') + '</p><div class="btns"><button class="btn" id="bak">下载备份</button><button class="btn" id="res">导入</button></div><input type="file" id="resFile" accept=".json,.csv,application/json,text/csv,text/comma-separated-values,text/plain" hidden>');
+  h += card('数据', '<p>' + (S.mode === 'cloud' ? '共 ' + n + ' 笔，存在你的 Claude 账号里' : S.mode === 'device' ? '共 ' + n + ' 笔' : '共 ' + n + ' 笔，存在这个浏览器里') + '</p><div class="btns"><button class="btn" id="bak">下载备份</button><button class="btn" id="res">导入</button></div><input type="file" id="resFile" accept=".json,.csv,application/json,text/csv,text/comma-separated-values,text/plain" hidden>');
   if (A) {
-    h += card('小提示', '<ul class="tips"><li>截图后点「分享」选绵羊账目本，直接识别</li><li>钱包充值记为「不计入」，不会重复算</li></ul>');
+    h += card('小提示', '<ul class="tips"><li>截图后点「分享」选绵羊记账，直接识别</li><li>钱包充值记为「不计入」，不会重复算</li></ul>');
   } else {
     h += card('放到手机桌面', '<ol><li>用 Chrome 打开这个页面的链接（要登录 Claude）。</li><li>点右上角「⋮」→「添加到主屏幕」。</li><li>以后点桌面图标就能直接记账，语音也是在 Chrome 里最好用。</li></ol>');
     h += card('TNG / 银行自动记账', '<p>网页没办法读取手机通知，所以现在的做法是：在 TNG 或银行 App 里截图交易记录，点相机选这张截图，一次认出多笔；或者把通知、短信复制贴进输入框。</p><p>想要完全自动，可以装 Android 安装版（APK）。</p>');
@@ -1041,7 +1044,7 @@ function renderMore() {
   $('#bak').onclick = () => {
     openSheet('下载备份', '<div class="pick2"><button class="opt" id="bkCsv"><b>表格（CSV）</b><small>用 Excel、Google 表格打开</small></button><button class="opt" id="bkJson"><b>完整备份（JSON）</b><small>换手机或重装后可以导回来</small></button></div>');
     $('#bkCsv').onclick = () => { closeSheet(); exportCSV(); };
-    $('#bkJson').onclick = () => { closeSheet(); saveFile('绵羊账目本备份-' + ymd(Date.now()) + '.json', JSON.stringify({ app: 'rmbook', v: 1, exported: Date.now(), settings: S.settings, txns: allRaw() }, null, 1)); };
+    $('#bkJson').onclick = () => { closeSheet(); saveFile('绵羊记账备份-' + ymd(Date.now()) + '.json', JSON.stringify({ app: 'rmbook', v: 1, exported: Date.now(), settings: S.settings, txns: allRaw() }, null, 1)); };
   };
   $('#res').onclick = () => $('#resFile').click();
   $('#resFile').onchange = restore;
@@ -1062,7 +1065,7 @@ async function saveFile(name, data) {
 function exportCSV() {
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
   const rows = allTx().sort((a, b) => a.t - b.t).map(t => [ymd(t.t), hm(t.t), t.type === 'in' ? '收入' : '支出', cat(t.cat).n, (t.amt / 100).toFixed(2), t.note, SRC[t.src] || '', t.internal ? '不计入' : ''].map(q).join(','));
-  saveFile('绵羊账目本-' + ymd(Date.now()) + '.csv', '﻿日期,时间,类型,分类,金额(' + CUR() + '),备注,来源,说明\n' + rows.join('\n'));
+  saveFile('绵羊记账-' + ymd(Date.now()) + '.csv', '﻿日期,时间,类型,分类,金额(' + CUR() + '),备注,来源,说明\n' + rows.join('\n'));
 }
 async function restore(ev) {
   const f = ev.target.files[0]; ev.target.value = '';
@@ -1071,7 +1074,7 @@ async function restore(ev) {
   try { txt = (await f.text()).replace(/^﻿/, ''); } catch (e) { toast('读不了这个文件'); return; }
   if (/^\s*[\[{]/.test(txt)) return restoreJSON(txt);
   const rows = parseCSV(txt), list = rows.length > 1 ? csvTxns(rows) : null;
-  if (!list) { toast('看不懂这个文件，请选 绵羊账目本 的备份（.json）或导出的表格（.csv）'); return; }
+  if (!list) { toast('看不懂这个文件，请选 绵羊记账 的备份（.json）或导出的表格（.csv）'); return; }
   const have = new Set(allRaw().map(sameKey));
   const fresh = list.filter(t => !have.has(sameKey(t)) && !S.txns.has(t.id));
   if (!fresh.length) { toast(list.length ? '表格里的 ' + list.length + ' 笔都已经在账本里了' : '表格里没有记录'); return; }
@@ -1362,7 +1365,7 @@ function receiptCanvas(key) {
   g.closePath(); g.fill();
   const dash = y => { g.strokeStyle = mute; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(30, y); g.lineTo(W - 30, y); g.stroke(); g.setLineDash([]); };
   const fit = (str, w) => { let x = str; if (g.measureText(x).width <= w) return x; while (x.length > 1 && g.measureText(x + '…').width > w) x = x.slice(0, -1); return x + '…'; };
-  g.textAlign = 'center'; g.fillStyle = ink; g.font = '600 21px ' + F; g.fillText('绵羊账目本 · 今日小票', W / 2, 54);
+  g.textAlign = 'center'; g.fillStyle = ink; g.font = '600 21px ' + F; g.fillText('绵羊记账 · 今日小票', W / 2, 54);
   g.font = '14px ' + F; g.fillStyle = mute; g.fillText(d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + WD[d.getDay()], W / 2, 78);
   dash(98);
   let y = 126, out = 0, inc = 0;
@@ -1385,7 +1388,7 @@ function receiptCanvas(key) {
   return cv;
 }
 function openReceipt(key) {
-  const cv = receiptCanvas(key), url = cv.toDataURL('image/png'), name = '绵羊账目本小票-' + key.replace(/-(\d)(?=-|$)/g, '-0$1') + '.png';
+  const cv = receiptCanvas(key), url = cv.toDataURL('image/png'), name = '绵羊记账小票-' + key.replace(/-(\d)(?=-|$)/g, '-0$1') + '.png';
   openSheet('今日小票', '<img class="rcpt" src="' + url + '" alt="当天的小票"><div class="acts"><button class="btn" id="rcX">关闭</button><button class="btn solid" id="rcS">' + (A ? '保存 / 分享' : '保存图片') + '</button></div>');
   $('#rcX').onclick = closeSheet;
   $('#rcS').onclick = () => saveImage(name, url.split(',')[1]);
@@ -1435,7 +1438,7 @@ function markDups(items) {
   const ex = allTx();
   for (const it of items) {
     it.dup = ex.some(t => t.amt === it.amt && t.type === it.type && dkey(t.t) === dkey(it.t));
-    if (it.on === undefined) it.on = !it.internal;
+    if (it.on === undefined) it.on = !it.internal || !!it.known;
     if (it.dup) it.on = false;
   }
   return items;
@@ -1456,7 +1459,7 @@ function renderReview() {
   h += R.items.map((it, i) => {
     const opts = (it.type === 'in' ? P.IN : P.OUT).map(c => '<option value="' + c.k + '"' + (c.k === it.cat ? ' selected' : '') + '>' + esc(c.n) + '</option>').join('');
     return '<div class="rv" data-i="' + i + '"><input type="checkbox" data-f="on"' + (it.on ? ' checked' : '') + ' aria-label="保存这一笔"><div class="seg rseg"><button type="button" data-ty="out" aria-pressed="' + (it.type !== 'in') + '">支出</button><button type="button" data-ty="in" aria-pressed="' + (it.type === 'in') + '">收入</button></div><div class="l1"><input class="inpt amtx num' + (it.type === 'in' ? ' inc' : '') + '" data-f="amt" inputmode="decimal" value="' + (it.amt / 100).toFixed(2) + '" aria-label="金额"><select class="inpt" data-f="cat" aria-label="分类">' + opts + '</select></div><div class="l2"><input class="inpt" data-f="note" value="' + esc(it.note) + '" placeholder="备注" aria-label="备注"><input class="inpt" type="date" data-f="date" value="' + ymd(it.t) + '" aria-label="日期"></div>' +
-      (it.dup ? '<div class="tag">这天已经有一笔一样金额的，可能重复，默认不存</div>' : it.internal ? '<div class="tag">像是钱包充值，默认不存（会和银行扣款重复）</div>' : '') + '</div>';
+      (it.dup ? '<div class="tag">这天已经有一笔一样金额的，可能重复，默认不存</div>' : it.internal ? (it.known ? '<div class="tag">自己账户之间互转，不计入收支</div>' : '<div class="tag">像是钱包充值，默认不存（会和银行扣款重复）</div>') : '') + '</div>';
   }).join('');
   if (!R.busy && R.items.length >= 3) h += '<div class="btns" style="margin:4px 0 0"><button class="btn" id="rAll" style="height:36px;font-size:13px">' + (n === R.items.length ? '全不选' : '全选') + '</button></div>';
   if (!R.busy && R.ocrText) h += '<details class="ocr"><summary>手机识别到的文字</summary><pre>' + esc(R.ocrText) + '</pre></details>';
@@ -1654,7 +1657,7 @@ async function submit(src) {
 $('#quick').addEventListener('submit', e => { e.preventDefault(); submit('text'); });
 $('#cam').onclick = () => {
   if (!A) { $('#file').click(); return; }
-  openSheet('识别图片', '<p class="lede">拍收据，或选 TNG / 银行 App 的交易截图，可以一次选好几张。识别在手机里完成，不会上传。</p><div class="acts"><button class="btn solid" id="cShot">拍照</button><button class="btn" id="cPick">选截图 / 照片（可多选）</button></div><p class="lede" style="margin-top:14px">小技巧：在 TNG 里截图后点「分享」→ 绵羊账目本，也能直接识别。</p>');
+  openSheet('识别图片', '<p class="lede">拍收据，或选 TNG / 银行 App 的交易截图，可以一次选好几张。识别在手机里完成，不会上传。</p><div class="acts"><button class="btn solid" id="cShot">拍照</button><button class="btn" id="cPick">选截图 / 照片（可多选）</button></div><p class="lede" style="margin-top:14px">小技巧：在 TNG 里截图后点「分享」→ 绵羊记账，也能直接识别。</p>');
   $('#cShot').onclick = () => { closeSheet(); A.takePhoto(); };
   $('#cPick').onclick = () => { closeSheet(); A.pickImage(); };
 };
@@ -1678,7 +1681,7 @@ function wireDict() {
   });
 }
 $('#mic').onclick = () => {
-  if (A) { A.startVoice(S.settings.voiceLang || 'zh-CN'); return; }
+  if (A) { A.startVoice(S.settings.voiceLang === 'en-MY' ? 'en-MY' : 'zh-CN'); return; }
   if (!dict) { micHelp(); return; }
   if (listening) { dict.stop().catch(() => { }); return; }
   base = inp.value.trim(); voiceOn = true;
@@ -1762,7 +1765,7 @@ function renderInbox() {
 }
 function confirmTx(t) { const c = Object.assign({}, t); delete c.status; const p = put(c); const m = settleOwe(c); if (m) toast('已确认' + m); return p; }
 function howto() {
-  openSheet('开不了通知读取？', '<p class="lede">Android 13 以后，自己安装的 App 默认不能开「通知读取」，开关会是灰色，或者提示「受限设置」。这样解决：</p><ol style="padding-left:1.2em;color:var(--mute)"><li>点下面「打开应用信息」。</li><li>点右上角「⋮」→「允许受限设置」（Allow restricted settings），验证指纹或密码。</li><li>回来再点「开启通知读取」，找到 绵羊账目本，打开开关。</li></ol><div class="acts"><button class="btn" id="hApp">打开应用信息</button><button class="btn solid" id="hPerm">开启通知读取</button></div>');
+  openSheet('开不了通知读取？', '<p class="lede">Android 13 以后，自己安装的 App 默认不能开「通知读取」，开关会是灰色，或者提示「受限设置」。这样解决：</p><ol style="padding-left:1.2em;color:var(--mute)"><li>点下面「打开应用信息」。</li><li>点右上角「⋮」→「允许受限设置」（Allow restricted settings），验证指纹或密码。</li><li>回来再点「开启通知读取」，找到 绵羊记账，打开开关。</li></ol><div class="acts"><button class="btn" id="hApp">打开应用信息</button><button class="btn solid" id="hPerm">开启通知读取</button></div>');
   $('#hApp').onclick = () => A.openAppDetails();
   $('#hPerm').onclick = () => { closeSheet(); A.openNotifSettings(); };
 }
@@ -1815,7 +1818,7 @@ function diagLine() {
 function openDiag() {
   const d = readDiag(), list = Array.isArray(d.recent) ? d.recent : [];
   openSheet('诊断记录', '<p class="lede">从你选的 App 收到的最近 30 条通知。' + (d.lastTime ? '最近一次收到任何通知：' + ago(d.lastTime) + '。' : '') + '</p>' +
-    '<p class="lede">收不到？在手机设置里给绵羊账目本打开「自启动」、电池设成「无限制」，并在多任务界面把它锁住。</p>' +
+    '<p class="lede">收不到？在手机设置里给绵羊记账打开「自启动」、电池设成「无限制」，并在多任务界面把它锁住。</p>' +
     (list.length ? '<div class="dlist">' + list.map(x => '<div class="drow"><b>' + esc(x.app || '') + '</b><span class="num">' + hm(x.time) + ' · ' + ymd(x.time).slice(5) + '</span><p>' + esc(x.title || '（无标题）') + '</p><small>' + esc(x.result || '') + '</small></div>').join('') + '</div>'
       : '<p>还没有收到过你选的 App 的通知。</p>'));
 }

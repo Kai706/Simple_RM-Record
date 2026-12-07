@@ -46,7 +46,7 @@ jobs:
           repository: Kai706/SheepBook-Releases
           token: ${{ secrets.RELEASE_TOKEN }}
           tag_name: v${{ steps.ver.outputs.name }}
-          name: 绵羊账目本 ${{ steps.ver.outputs.name }}
+          name: 绵羊记账 ${{ steps.ver.outputs.name }}
           body_path: app/release-notes.md
           files: RMBook.apk
           make_latest: true
@@ -55,7 +55,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.name }}-b${{ github.run_number }}
-          name: 绵羊账目本 ${{ steps.ver.outputs.name }}（第 ${{ github.run_number }} 次编译）
+          name: 绵羊记账 ${{ steps.ver.outputs.name }}（第 ${{ github.run_number }} 次编译）
           body_path: app/release-notes.md
           files: RMBook.apk
           make_latest: true

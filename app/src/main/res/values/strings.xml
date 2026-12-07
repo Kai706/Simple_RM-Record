@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">绵羊账目本</string>
-    <string name="listener_label">绵羊账目本 · 自动记账</string>
+    <string name="app_name">绵羊记账</string>
+    <string name="listener_label">绵羊记账 · 自动记账</string>
     <string name="remind_channel">每日待确认提醒</string>
 </resources>

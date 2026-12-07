@@ -52,7 +52,7 @@ public class KeepAlive extends Service {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
         Notification n = b.setSmallIcon(R.drawable.ic_stat_wallet)
                 .setColor(0xFF2A9D8F)
-                .setContentTitle("绵羊账目本正在帮你记账")
+                .setContentTitle("绵羊记账正在帮你记账")
                 .setContentText("TNG 和银行的通知会自动记下来")
                 .setContentIntent(pi)
                 .setOngoing(true)
