@@ -734,7 +734,7 @@ function renderMore() {
     '<div class="btns">' + (withBud.length < P.OUT.length ? '<button class="btn solid" id="addBud">+ 添加分类预算</button>' : '') + '<button class="btn" id="editCats">改分类图标和名字</button></div>');
   h += card('默认账户', '<p>手动记账时默认用哪个账户（TNG、银行的通知会自动分好）。</p><div class="accs" id="defAcc">' + accChips(S.settings.defaultAcc || 'cash') + '</div>');
   h += card('每月预算', '<p>填了之后，首页会显示还剩多少、每天还能花多少。</p><div class="field"><input id="budget" inputmode="decimal" placeholder="例如 2000" value="' + (S.settings.budget ? esc(S.settings.budget) : '') + '" aria-label="每月预算 RM"><button class="btn solid" id="saveB">保存</button></div>');
-  h += card('数据', '<p>' + (S.mode === 'cloud' ? '共 ' + n + ' 笔，保存在你的 Claude 账号里，只有你看得到；换手机登录同一个账号也在。' : S.mode === 'device' ? '共 ' + n + ' 笔，只存在这台手机里，不会上传。卸载 App 会把数据一起删掉，记得偶尔下载备份。网页版的备份也可以在这里恢复。' : '共 ' + n + ' 笔，目前只存在这个浏览器里。用登录了 Claude 的浏览器打开，才会同步到账号。') + '</p><div class="btns"><button class="btn" id="csv">导出 Excel 表格 (CSV)</button><button class="btn" id="bak">下载备份</button><button class="btn" id="res">从备份恢复</button></div><input type="file" id="resFile" accept="application/json,.json,text/plain" hidden>');
+  h += card('数据', '<p>' + (S.mode === 'cloud' ? '共 ' + n + ' 笔，保存在你的 Claude 账号里，只有你看得到；换手机登录同一个账号也在。' : S.mode === 'device' ? '共 ' + n + ' 笔，只存在这台手机里，不会上传。卸载 App 会把数据一起删掉，记得偶尔下载备份。网页版的备份（.json）或导出的表格（.csv）都可以在这里导入。' : '共 ' + n + ' 笔，目前只存在这个浏览器里。用登录了 Claude 的浏览器打开，才会同步到账号。') + '</p><div class="btns"><button class="btn" id="csv">导出 Excel 表格 (CSV)</button><button class="btn" id="bak">下载备份</button><button class="btn" id="res">导入备份 / 表格</button></div><input type="file" id="resFile" accept=".json,.csv,application/json,text/csv,text/comma-separated-values,text/plain" hidden>');
   if (A) {
     h += card('小提示', '<ul style="padding-left:1.2em;margin:6px 0"><li><p>在 TNG 或银行 App 里截图后，点「分享」选 RM账本，就会直接识别。</p></li><li><p>银行卡消费如果是用短信通知，在「选择要监听的 App」里把信息 / Messages 也勾上。</p></li><li><p>钱包充值（Reload / Top up）会标成「不计入」，避免和银行扣款重复算。</p></li><li><p>拍照识别在手机里离线完成，图片不会上传。</p></li></ul>');
   } else {
@@ -773,16 +773,93 @@ function exportCSV() {
 async function restore(ev) {
   const f = ev.target.files[0]; ev.target.value = '';
   if (!f) return;
+  let txt = '';
+  try { txt = (await f.text()).replace(/^﻿/, ''); } catch (e) { toast('读不了这个文件'); return; }
+  if (/^\s*[\[{]/.test(txt)) return restoreJSON(txt);
+  const rows = parseCSV(txt), list = rows.length > 1 ? csvTxns(rows) : null;
+  if (!list) { toast('看不懂这个文件，请选 RM账本 的备份（.json）或导出的表格（.csv）'); return; }
+  const have = new Set(allRaw().map(sameKey));
+  const fresh = list.filter(t => !have.has(sameKey(t)) && !S.txns.has(t.id));
+  if (!fresh.length) { toast(list.length ? '表格里的 ' + list.length + ' 笔都已经在账本里了' : '表格里没有记录'); return; }
+  const skip = list.length - fresh.length;
+  confirmBox('从表格导入 ' + fresh.length + ' 笔？', (skip ? '有 ' + skip + ' 笔已经在账本里，会跳过。' : '') + '表格里没有账户信息，会按备注自动猜是 TNG、现金还是银行卡，导入后可以再改。', '导入', async () => {
+    await putMany(fresh);
+    toast('已导入 ' + fresh.length + ' 笔');
+  });
+}
+function restoreJSON(txt) {
   let o;
-  try { o = JSON.parse(await f.text()); } catch (e) { toast('这不是有效的备份文件'); return; }
+  try { o = JSON.parse(txt); } catch (e) { toast('这个备份文件坏了，请重新下载一次'); return; }
   const list = (o && Array.isArray(o.txns) ? o.txns : []).filter(t => t && typeof t.id === 'string' && /^[A-Za-z0-9_-]{1,60}$/.test(t.id) && +t.amt > 0);
   if (!list.length) { toast('备份里没有记录'); return; }
   confirmBox('从备份恢复 ' + list.length + ' 笔？', '同一笔记录会被备份里的版本覆盖，其它记录不受影响。', '恢复', async () => {
     toast('正在恢复…');
     if (o.settings && +o.settings.budget >= 0) { S.settings.budget = +o.settings.budget; saveSettings(); }
-    for (const t of list) await put(Object.assign(body(t), { id: t.id }));
+    await putMany(list);
     toast('已恢复 ' + list.length + ' 笔');
   });
+}
+async function putMany(list) {
+  const bs = list.map(t => [t.id, body(t)]);
+  for (const [id, b] of bs) S.txns.set(id, Object.assign({ id }, b));
+  render();
+  if (S.mode === 'cloud') { for (const [id, b] of bs) await queue(id, () => S.col.doc(id).set(b)).catch(dbErr); return; }
+  if (S.mode === 'device') devSave(); else lsSave();
+}
+const sameKey = t => Math.floor(+t.t / 60000) + '|' + Math.round(t.amt) + '|' + (t.type === 'in' ? 'in' : 'out') + '|' + String(t.note || '').trim();
+function hashStr(s) {
+  let a = 0x811c9dc5, b = 0x9747b28c;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 1540483477); b ^= b >>> 15; }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+}
+function parseCSV(s) {
+  const first = s.split(/\r?\n/, 1)[0] || '';
+  const cnt = ch => first.split(ch).length;
+  const sep = cnt('\t') > cnt(',') ? '\t' : cnt(';') > cnt(',') ? ';' : ',';
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '"') { if (s[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === sep) { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && s[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim() !== ''));
+}
+function csvTxns(rows) {
+  const h = rows[0].map(x => String(x).trim());
+  const col = re => h.findIndex(x => re.test(x));
+  const ci = { d: col(/日期|^date/i), tm: col(/时间|^time/i), ty: col(/类型|^type/i), c: col(/分类|categor/i), a: col(/金额|amount/i), n: col(/备注|note|desc/i), s: col(/来源|source/i), x: col(/说明/) };
+  if (ci.d < 0 || ci.a < 0) return null;
+  const byName = {};
+  for (const k in P.CAT) { byName[P.CAT[k].n] = k; byName[cat(k).n] = k; }
+  const bySrc = {}; for (const k in SRC) bySrc[SRC[k]] = k;
+  const seen = {}, out = [];
+  for (const r of rows.slice(1)) {
+    const g = i => i >= 0 ? String(r[i] == null ? '' : r[i]).trim() : '';
+    const ds = g(ci.d);
+    let y, mo, d, m = ds.match(/(\d{4})\s*[-\/.年]\s*(\d{1,2})\s*[-\/.月]\s*(\d{1,2})/);
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = ds.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/))) { d = +m[1]; mo = +m[2]; y = +m[3]; }
+    else continue;
+    const tm = (g(ci.tm) || (ds.match(/\d{1,2}:\d{2}/) || [''])[0]).match(/(\d{1,2}):(\d{2})/);
+    const tv = new Date(y, mo - 1, d, tm ? +tm[1] : 12, tm ? +tm[2] : 0).getTime();
+    if (!tv || isNaN(tv)) continue;
+    const raw = g(ci.a).replace(/[^\d.\-]/g, ''), v = parseFloat(raw);
+    const amt = Math.round(Math.abs(v) * 100);
+    if (!amt) continue;
+    const tyS = g(ci.ty);
+    const type = /收入|income|^in$|入账/i.test(tyS) ? 'in' : /支出|expense|^out$/i.test(tyS) ? 'out' : 'out';
+    const note = g(ci.n).slice(0, 120);
+    let ck = byName[g(ci.c)];
+    if (!ck || (type === 'in') !== P.IN.some(c => c.k === ck)) ck = P.guessCategory(note + ' ' + g(ci.c), type);
+    const base = [ymd(tv), hm(tv), type, amt, ck, note].join('|');
+    seen[base] = (seen[base] || 0) + 1;
+    out.push({ id: 'c' + hashStr(base + '#' + seen[base]), amt, type, cat: ck, note, t: tv, src: bySrc[g(ci.s)] || 'import', internal: /不计入/.test(g(ci.x)) });
+  }
+  return out;
 }
 
 // ---------- sheets ----------

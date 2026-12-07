@@ -10,11 +10,27 @@ android {
         applicationId = 'com.rmbook.app'
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = '1.0'
+        // Each GitHub Actions run bumps the version so the phone accepts it as an update.
+        def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+        versionCode = run
+        versionName = '1.' + run
+    }
+
+    // A fixed signing key kept in the repo. Without it every cloud build signs with a new random key,
+    // and the phone refuses to update ("签名不一致"), forcing an uninstall that wipes your records.
+    signingConfigs {
+        debug {
+            storeFile = file('rmbook.keystore')
+            storePassword = 'rmbook123'
+            keyAlias = 'rmbook'
+            keyPassword = 'rmbook123'
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.debug
+        }
         release {
             minifyEnabled = false
             signingConfig = signingConfigs.debug

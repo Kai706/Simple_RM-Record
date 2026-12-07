@@ -127,7 +127,20 @@ public class MainActivity extends Activity {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = callback;
                 try {
-                    startActivityForResult(params.createIntent(), REQ_FILE);
+                    // WebView's own intent only uses the first accept type, which greys out .csv / some .json files.
+                    // Images keep the normal picker; anything else opens the file browser with every file selectable.
+                    boolean images = false;
+                    String[] acc = params.getAcceptTypes();
+                    if (acc != null && acc.length > 0) { images = true; for (String a : acc) if (a == null || !a.startsWith("image/")) { images = false; break; } }
+                    Intent pick;
+                    if (images) pick = params.createIntent();
+                    else {
+                        pick = new Intent(Intent.ACTION_GET_CONTENT);
+                        pick.addCategory(Intent.CATEGORY_OPENABLE);
+                        pick.setType("*/*");
+                        if (params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                    }
+                    startActivityForResult(pick, REQ_FILE);
                 } catch (Exception e) {
                     fileCallback = null;
                     return false;
