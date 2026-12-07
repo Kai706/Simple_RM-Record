@@ -2,6 +2,12 @@ plugins {
     id 'com.android.application'
 }
 
+// Version comes from app/version.properties (1.xx.xx). versionCode: 1.02.03 -> 10203, so each new version installs over the old one.
+def versionProps = new Properties()
+file('version.properties').withInputStream { versionProps.load(it) }
+def appVersionName = versionProps.getProperty('VERSION_NAME').trim()
+def appVersionCode = appVersionName.tokenize('.').collect { it as Integer }.with { it[0] * 10000 + it[1] * 100 + it[2] }
+
 android {
     namespace = 'com.rmbook.app'
     compileSdk = 35
@@ -10,10 +16,8 @@ android {
         applicationId = 'com.rmbook.app'
         minSdk = 26
         targetSdk = 35
-        // Each GitHub Actions run bumps the version so the phone accepts it as an update.
-        def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
-        versionCode = run
-        versionName = '1.' + run
+        versionCode = appVersionCode
+        versionName = appVersionName
     }
 
     // A fixed signing key kept in the repo. Without it every cloud build signs with a new random key,

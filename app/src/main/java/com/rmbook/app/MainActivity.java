@@ -82,6 +82,7 @@ public class MainActivity extends Activity {
     private List<Uri> pendingImages;
     private String pendingText;
     private String pendingOpen;
+    private JSONObject update;          // newest release found by the update check
     private ValueCallback<Uri[]> fileCallback;
     private TextRecognizer recognizer;
 
@@ -347,6 +348,30 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException e) {
             jsCall("__onVoiceError", "这台手机没有语音识别服务。请安装或更新 Google App，或者用键盘上的麦克风键说话。");
         }
+    }
+
+    // ---------- in-app update helpers ----------
+    private void runDownload(JSONObject rel, boolean manual) {
+        try {
+            updateState("downloading", manual, rel, "pct", "0");
+            Updater.download(this, rel, pct -> updateState("downloading", manual, rel, "pct", String.valueOf(pct)));
+            updateState("ready", manual, rel, null, null);
+        } catch (Exception e) {
+            updateState("error", manual, rel, "msg", e.getMessage() == null ? "下载失败" : e.getMessage());
+        }
+    }
+
+    private void updateState(String state, boolean manual, JSONObject rel, String k, String v) {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("state", state);
+            o.put("manual", manual);
+            o.put("current", appVersion());
+            if (rel != null) { o.put("version", rel.optString("version")); o.put("notes", rel.optString("notes")); o.put("size", rel.optLong("size")); }
+            if (k != null) o.put(k, v);
+            String js = o.toString();
+            runOnUiThread(() -> { if (pageReady) jsCall("__onUpdate", js); });
+        } catch (JSONException ignored) { }
     }
 
     private void openNotifAppSettings() {
@@ -705,6 +730,38 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void shareImage(String name, String base64) { runOnUiThread(() -> MainActivity.this.shareImage(name, base64)); }
         @JavascriptInterface public void setBackground(String css) { runOnUiThread(() -> setPageBackground(css)); }
         @JavascriptInterface public String version() { return appVersion(); }
+
+        // ---------- in-app update ----------
+        @JavascriptInterface
+        public void checkUpdate(boolean manual) {
+            new Thread(() -> {
+                try {
+                    JSONObject rel = Updater.latest();
+                    String cur = appVersion();
+                    if (Updater.compare(rel.optString("version"), cur) <= 0) { updateState("latest", manual, rel, "current", cur); return; }
+                    update = rel;
+                    if (Updater.isDownloaded(MainActivity.this, rel)) { updateState("ready", manual, rel, null, null); return; }
+                    if (!manual && !Updater.onMeteredNetwork(MainActivity.this)) { runDownload(rel, manual); return; }
+                    updateState("available", manual, rel, "metered", String.valueOf(Updater.onMeteredNetwork(MainActivity.this)));
+                } catch (Exception e) {
+                    updateState("error", manual, null, "msg", e.getMessage() == null ? "网络连不上" : e.getMessage());
+                }
+            }).start();
+        }
+        @JavascriptInterface
+        public void downloadUpdate() {
+            JSONObject rel = update;
+            if (rel == null) { checkUpdate(true); return; }
+            new Thread(() -> runDownload(rel, true)).start();
+        }
+        @JavascriptInterface
+        public void installUpdate() {
+            JSONObject rel = update;
+            if (rel == null || !Updater.isDownloaded(MainActivity.this, rel)) { downloadUpdate(); return; }
+            runOnUiThread(() -> {
+                if (!Updater.install(MainActivity.this, Updater.apkFile(MainActivity.this, rel.optString("version")))) updateState("needPerm", true, rel, null, null);
+            });
+        }
 
         // ---------- daily reminder ----------
         @JavascriptInterface

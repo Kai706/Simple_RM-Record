@@ -60,3 +60,13 @@
 - 新外观：钱包青、绵羊奶油、活力黄、黑白极简、薄荷、毛玻璃；新图标风格：实心圆标、圆圈描边、可爱 Emoji。
 - 「待确认」和「设置」页面不再显示右上角的月份切换。
 - 签名固定：以后的版本可以直接覆盖安装，记录不会丢。
+
+## 1.01.00 起：App 内自动更新
+- 版本号写在 `app/version.properties`（格式 1.xx.xx）。改了版本号再 push，编译好后会自动发到公开仓库 `Kai706/SheepBook-Releases`（只放安装包，不放代码）。
+- 手机上的 App 每 6 小时检查一次；连着 Wi-Fi 会先下载好，再问你要不要安装。也可以在「设置 → 版本与更新」手动检查。
+- 一次性设置（在 Mac 终端）：
+  ```
+  gh repo create Kai706/SheepBook-Releases --public --add-readme --description "绵羊账目本安装包"
+  cd ~/KM_Own_project && gh secret set RELEASE_TOKEN --body "$(gh auth token)"
+  ```
+- 手动下载最新版：https://github.com/Kai706/SheepBook-Releases/releases/latest/download/RMBook.apk
