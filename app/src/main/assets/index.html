@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>绵羊账目本</title>
 <link rel="icon" href="img/icon.png">
+<script>try { document.documentElement.dataset.skin = localStorage.getItem('rm_skin') || 'teal'; } catch (e) { document.documentElement.dataset.skin = 'teal'; }</script>
 <style>
 /* VOICE: a polished personal-finance app in the spirit of MOZE, Money Pro and Pennies — bright, calm, confident
    IDEA: a wallet of cards: one gradient balance card on top, soft white cards for everything else
@@ -15,17 +16,20 @@
 @media(prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#0b0d14;--card:#151824;--ink:#f2f3f8;--mute:#8d93a8;--rule:#232739;--soft:#1d2132;--g1:#4338ca;--g2:#7c3aed;--g3:#db2777;--brand:#9887ef;--in:#34d399;--out:#ff6b6b;--warn:#fb7185;--on:#0b0d14;--glass:rgba(21,24,36,.88);--sh:0 12px 32px -14px rgba(0,0,0,.7);--c-transport:#338ced;--c-food:#e76624;--c-grocery:#00a888;--c-bills:#d28e05;--c-shopping:#e24d8b;--c-home:#0aac23;--c-fun:#9887ef;--c-health:#eb6263;--c-other:#6b7280;--c-in:#34d399}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b0d14;--card:#151824;--ink:#f2f3f8;--mute:#8d93a8;--rule:#232739;--soft:#1d2132;--g1:#4338ca;--g2:#7c3aed;--g3:#db2777;--brand:#9887ef;--in:#34d399;--out:#ff6b6b;--warn:#fb7185;--on:#0b0d14;--glass:rgba(21,24,36,.88);--sh:0 12px 32px -14px rgba(0,0,0,.7);--c-transport:#338ced;--c-food:#e76624;--c-grocery:#00a888;--c-bills:#d28e05;--c-shopping:#e24d8b;--c-home:#0aac23;--c-fun:#9887ef;--c-health:#eb6263;--c-other:#6b7280;--c-in:#34d399}
 [data-sk=ledger]{color-scheme:light;--bg:#f3f4f9;--card:#fff;--ink:#141726;--mute:#7b8197;--rule:#eceef4;--soft:#f1f2f8;--g1:#5b5bf6;--g2:#8b5cf6;--g3:#ec4899;--hink:#fff;--brand:#6a4ce2;--in:#16a34a;--out:#e5484d;--warn:#e11d48;--on:#fff;--glass:rgba(255,255,255,.88);--sh:0 12px 32px -14px rgba(28,32,68,.22);--c-transport:#257de0;--c-food:#f47230;--c-grocery:#00b894;--c-bills:#f2a600;--c-shopping:#ee7fac;--c-home:#008a17;--c-fun:#6a4ce2;--c-health:#ec4647;--c-other:#9aa1b2;--c-in:#16a34a;--onb:#fff}
-:root[data-skin],[data-sk]{--on:#fff;--sh:0 12px 32px -14px rgba(28,32,68,.18);--c-transport:#257de0;--c-food:#f47230;--c-grocery:#00b894;--c-bills:#f2a600;--c-shopping:#ee7fac;--c-home:#008a17;--c-fun:#6a4ce2;--c-health:#ec4647;--c-other:#9aa1b2;--c-in:#16a34a}
+:root[data-skin]:not([data-skin=ledger]),[data-sk]:not([data-sk=ledger]){--on:#fff;--sh:0 12px 32px -14px rgba(28,32,68,.18);--c-transport:#257de0;--c-food:#f47230;--c-grocery:#00b894;--c-bills:#f2a600;--c-shopping:#ee7fac;--c-home:#008a17;--c-fun:#6a4ce2;--c-health:#ec4647;--c-other:#9aa1b2;--c-in:#16a34a}
 :root[data-skin=macaron],[data-sk=macaron]{color-scheme:light;--bg:#fff4f6;--card:#fff;--ink:#4a3f47;--mute:#968892;--rule:#f6e5ea;--soft:#fff0f3;--g1:#ffb3c8;--g2:#ffcfae;--g3:#b8e2ff;--hink:#4a3f47;--brand:#e0668d;--warn:#e0466f;--out:#e5566f;--in:#2f9e6e;--glass:rgba(255,250,251,.9);--onb:#4a3f47}
 :root[data-skin=teal],[data-sk=teal]{color-scheme:light;--bg:#eef6f5;--card:#fff;--ink:#12302f;--mute:#6b8584;--rule:#dfeceb;--soft:#e5f1f0;--g1:#1f6f8b;--g2:#2a9d8f;--g3:#7fd8b8;--hink:#fff;--onb:#fff;--brand:#1f7f86;--warn:#d64545;--out:#e0524c;--in:#16a34a;--glass:rgba(250,255,254,.9);--sh:0 12px 30px -16px rgba(20,90,100,.35)}
 :root[data-skin=sheep],[data-sk=sheep]{color-scheme:light;--bg:#f6f0e6;--card:#fffdf8;--ink:#3a2e27;--mute:#93857a;--rule:#eee4d6;--soft:#f3eadc;--g1:#ffdcb0;--g2:#f6be96;--g3:#eba48f;--hink:#3a2e27;--onb:#3a2e27;--brand:#b5632f;--warn:#d0473f;--out:#d64c45;--in:#2e9465;--c-in:#2e9465;--glass:rgba(255,252,246,.9);--sh:0 12px 30px -16px rgba(110,72,40,.28)}
 :root[data-skin=shark],[data-sk=shark]{color-scheme:light;--bg:#f5f5f5;--card:#fff;--ink:#1c1c1e;--mute:#7c7c80;--rule:#ececec;--soft:#f2f2f2;--g1:#ffdc4f;--g2:#ffd12e;--g3:#ffc81a;--hink:#1c1c1e;--onb:#1c1c1e;--brand:#1c1c1e;--warn:#e5484d;--out:#e5484d;--in:#16a34a;--glass:rgba(255,255,255,.92)}
 :root[data-skin=mono],[data-sk=mono]{color-scheme:light;--bg:#f7f7f7;--card:#fff;--ink:#111;--mute:#8a8a8a;--rule:#ebebeb;--soft:#f1f1f1;--g1:#1b1b1b;--g2:#2a2a2a;--g3:#3d3d3d;--hink:#fff;--onb:#fff;--brand:#111;--warn:#d93c3c;--out:#d93c3c;--in:#1f9d55;--c-in:#1f9d55;--glass:rgba(255,255,255,.92);--sh:0 1px 0 rgba(0,0,0,.05),0 10px 26px -18px rgba(0,0,0,.3)}
 :root[data-skin=mint],[data-sk=mint]{color-scheme:light;--bg:#f2f8f3;--card:#fff;--ink:#16211a;--mute:#6c7b71;--rule:#e1ece4;--soft:#e4f2e8;--g1:#c3ecd1;--g2:#a8e0bf;--g3:#cdeef0;--hink:#0e3a22;--onb:#0e3a22;--brand:#2c7a4b;--warn:#cf3f3f;--out:#d24646;--in:#1b8a4c;--c-in:#1b8a4c;--glass:rgba(250,255,251,.9);--sh:0 10px 28px -18px rgba(20,80,45,.3)}
-:root[data-skin=glass],[data-sk=glass]{color-scheme:light;--bg:#ebe8fb;--card:rgba(255,255,255,.6);--ink:#1b1d2b;--mute:#62678a;--rule:rgba(27,29,43,.08);--soft:rgba(255,255,255,.6);--g1:#7c9cff;--g2:#a78bfa;--g3:#f0a6e8;--hink:#fff;--onb:#fff;--brand:#5b5ce2;--warn:#e11d48;--out:#e5484d;--in:#16a34a;--glass:rgba(255,255,255,.55);--sh:0 10px 30px -16px rgba(60,50,140,.35)}
+:root[data-skin=glass],[data-sk=glass]{color-scheme:light;--bg:#ebe8fb;--card:rgba(255,255,255,.62);--ink:#1b1d2b;--mute:#62678a;--rule:rgba(98,92,226,.12);--soft:rgba(98,92,226,.08);--g1:#7c9cff;--g2:#a78bfa;--g3:#f0a6e8;--hink:#fff;--onb:#fff;--brand:#5b5ce2;--warn:#e11d48;--out:#e5484d;--in:#16a34a;--glass:rgba(255,255,255,.55);--sh:0 10px 30px -16px rgba(60,50,140,.35)}
 [data-skin=glass] body{background:radial-gradient(120% 55% at 0% 0%,#d6e1ff 0,transparent 60%),radial-gradient(90% 55% at 100% 35%,#f5d9ff 0,transparent 60%),radial-gradient(100% 55% at 25% 100%,#ffdfeb 0,transparent 60%),#ece9fb;background-attachment:fixed}
-[data-skin=glass] :is(.card,.dcard,.mnav,.search input,.owe,.tk){-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.8)}
-[data-skin=glass] .sheet{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+[data-skin=glass] :is(.card,.dcard,.pend,.mnav,.search input,.owe,.tk,.banner,.empty,.icl,.pghead button){-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),var(--sh)}
+[data-skin=glass] :is(.sheet,.sh){background:#f7f6fe}
+[data-skin=glass] :is(.seg button[aria-pressed=true],.cats button[aria-pressed=true],.icgrid button[aria-pressed=true]){background:#fff;box-shadow:0 2px 10px -5px rgba(60,50,140,.35)}
+[data-skin=glass] :is(.toast,.tip){color:#fff}
+[data-skin=glass] .keys button:not(.done){background:rgba(255,255,255,.7)}
 [data-skin=shark] .hero::before,[data-skin=shark] .hero::after{background:rgba(255,255,255,.3)}
 [data-skin=mono] .hero::before,[data-skin=mono] .hero::after{background:rgba(255,255,255,.05)}
 [data-skin=mint] :is(.card,.dcard,.hero){border-radius:28px}
@@ -48,6 +52,8 @@ button{cursor:pointer}
 #splash.out{opacity:0;visibility:hidden}
 #splash.out .sp-icon{animation:none;transform:scale(1.12)}
 .sp-icon{position:relative;width:160px;height:160px;border-radius:50%;overflow:hidden;transition:transform .38s ease;animation:spBreath .5s ease-out .05s both;box-shadow:0 18px 40px -20px rgba(20,90,100,.6)}
+.sp-bgc{background:url(img/sp_bg.png) 0 0/100% 100%}
+:root:not([data-skin=teal]) .sp-bgc{background:linear-gradient(135deg,var(--g1),var(--g2) 52%,var(--g3))}
 .sp-l,.sp-art{position:absolute;left:-40px;top:-40px;width:240px;height:240px}
 .sp-art .sp-l{left:0;top:0}
 .sp-art{transform-origin:50% 72.9%;animation:spHop .6s cubic-bezier(.3,.6,.4,1) .15s 2 both}
@@ -71,11 +77,12 @@ button{cursor:pointer}
 @keyframes spTwinkle{0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0)}50%{transform:translate(-50%,-50%) scale(1.5) rotate(45deg)}}
 @keyframes spPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(45deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(90deg)}}
 @keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.logo.icon{background:none;padding:0;overflow:hidden;box-shadow:0 6px 16px -8px rgba(20,90,100,.6)}
+.logo.icon{background:url(img/logo_bg.png) center/cover;padding:0;overflow:hidden;box-shadow:0 6px 16px -8px var(--g2)}
+:root:not([data-skin=teal]) .logo.icon{background:linear-gradient(135deg,var(--g1),var(--g2) 52%,var(--g3))}
 .logo.icon img{width:40px;height:40px;display:block}
 </style>
 <div id="splash" aria-hidden="true">
-  <div class="sp-icon"><img class="sp-l" src="img/sp_bg.png" alt=""><div class="sp-art"><img class="sp-l" src="img/sp_wallet.png" alt=""><img class="sp-l sp-sprout" src="img/sp_sprout.png" alt=""><i class="sp-shine"></i><i class="sp-spark s1"></i><i class="sp-spark s2"></i><i class="sp-spark s3"></i><i class="sp-spark s4"></i></div></div>
+  <div class="sp-icon"><i class="sp-l sp-bgc"></i><div class="sp-art"><img class="sp-l" src="img/sp_wallet.png" alt=""><img class="sp-l sp-sprout" src="img/sp_sprout.png" alt=""><i class="sp-shine"></i><i class="sp-spark s1"></i><i class="sp-spark s2"></i><i class="sp-spark s3"></i><i class="sp-spark s4"></i></div></div>
   <b class="sp-title">绵羊账目本</b>
   <small class="sp-tag">数羊，也数清每一笔</small>
 </div>
@@ -104,7 +111,7 @@ button{cursor:pointer}
 .banner.on{display:block}
 </style>
 <header class="topbar">
-  <div class="brand"><span class="logo icon" aria-hidden="true"><img src="img/icon.png" alt=""></span><div><b>绵羊账目本</b><small id="mode">载入中…</small></div></div>
+  <div class="brand"><span class="logo icon" aria-hidden="true"><img src="img/fg.png" alt=""></span><div><b>绵羊账目本</b><small id="mode">载入中…</small></div></div>
   <nav class="mnav" aria-label="切换月份"><button id="prev" aria-label="上个月">‹</button><b id="mlabel">—</b><button id="next" aria-label="下个月">›</button></nav>
 </header>
 <div id="banner" class="banner" role="status"></div>
@@ -147,7 +154,7 @@ button{cursor:pointer}
   <div class="big num" id="htotal"><span>MYR</span>0.00</div>
   <div class="minis" id="hsub"></div>
   <div class="meter" id="meter" hidden><div class="track"><div class="fill" id="mfill"></div></div><p id="mtext"></p></div>
-  <div class="fig" id="strip"><svg role="img" aria-label="本月每天的支出"></svg><div class="tip" id="tip"></div></div>
+  <div class="fig" id="strip" style="touch-action:pan-y"><svg role="img" aria-label="本月每天的支出"></svg><div class="tip" id="tip"></div></div>
 </section>
 
 <style>
@@ -203,8 +210,8 @@ button{cursor:pointer}
 .cc.over small{color:var(--warn)}
 .cc:active .bub{transform:scale(.94)}
 .search{position:relative;margin:14px 0 4px}
-.search input{width:100%;height:46px;border:0;border-radius:16px;background:var(--card);padding:0 14px 0 42px;font-size:16px;box-shadow:var(--sh)}
-.search svg{position:absolute;left:14px;top:13px;width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2}
+.search input{width:100%;height:44px;border:0;border-radius:16px;background:var(--card);padding:0 14px 0 42px;font-size:14px;box-shadow:var(--sh)}
+.search svg{position:absolute;left:14px;top:12px;width:19px;height:19px;fill:none;stroke:var(--mute);stroke-width:2}
 .owe{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;padding:12px 16px;min-height:48px;border-radius:18px;border:0;background:var(--card);box-shadow:var(--sh);color:var(--ink);font-size:15px;font-weight:600}
 .owe b{color:var(--in)}
 .day{margin-top:18px}
@@ -301,6 +308,7 @@ table.top td span{color:var(--mute);font-size:12px;margin-left:6px;font-weight:5
 .pghead b{font-size:19px;font-weight:800}
 .pgbody{max-width:560px;margin:0 auto;padding:0 16px}
 .pgsec{margin:24px 2px 10px;font-size:17px;font-weight:800}
+.look-tog{margin:0 2px 2px}.look-note{margin:4px 2px 14px 36px;font-size:12px;color:var(--mute)}
 .notes{white-space:pre-line;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink);margin:4px 0 2px}
 .upd-line:empty{display:none}
 .navrow{display:flex;align-items:center;gap:14px;width:100%;border:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
@@ -455,7 +463,7 @@ details.ocr pre{white-space:pre-wrap;font:12px/1.5 inherit;color:var(--mute);bac
 .keys .done{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onb,#fff);font-size:16px}
 .accs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
 .accs button{height:36px;padding:0 13px;border-radius:18px;border:0;background:var(--soft);font-size:13px;font-weight:600;color:var(--mute)}
-.accs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.accs button[aria-pressed=true]{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--onb,#fff);box-shadow:0 6px 14px -8px var(--g2)}
 .rcpt{width:100%;max-width:380px;display:block;margin:4px auto;border-radius:12px}
 .toast{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:150px;transform:translateY(20px);max-width:520px;background:var(--ink);color:var(--card);padding:10px 8px 10px 16px;border-radius:16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;opacity:0;pointer-events:none;transition:.2s;z-index:20;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:none;pointer-events:auto}
@@ -587,8 +595,8 @@ function streak() {
   return n;
 }
 const SKINS = [
+  ['teal', '钱包青', '默认，和图标同一套颜色', 'linear-gradient(135deg,#1f6f8b,#2a9d8f 52%,#7fd8b8)'],
   ['ledger', '极光', '鲜明，夜间自动变深色', 'linear-gradient(135deg,#5b5bf6,#8b5cf6 52%,#ec4899)'],
-  ['teal', '钱包青', '和新图标同一套颜色', 'linear-gradient(135deg,#1f6f8b,#2a9d8f 52%,#7fd8b8)'],
   ['sheep', '绵羊奶油', '暖白奶油色，软软的', 'linear-gradient(135deg,#ffdcb0,#f6be96 52%,#eba48f)'],
   ['macaron', '马卡龙', '柔和粉彩', 'linear-gradient(135deg,#ffb3c8,#ffcfae 52%,#b8e2ff)'],
   ['shark', '活力黄', '明亮黄配黑字', 'linear-gradient(135deg,#ffdc4f,#ffc81a)'],
@@ -597,14 +605,18 @@ const SKINS = [
   ['glass', '毛玻璃', '半透明、通透', 'linear-gradient(135deg,#bccbff,#e3c6ff 52%,#ffcfe0)'],
 ];
 const ICSTYLES = [['duo', '彩色块面', '浅色底 + 双色图标，默认'], ['line', '简约线条', '只有线条，更清爽'], ['solid', '实心圆标', '彩色实心圆 + 白色图标'], ['ring', '圆圈描边', '单色线框，低调耐看'], ['emoji', '可爱 Emoji', '用表情符号当图标']];
+const skinKey = () => SKINS.some(x => x[0] === S.settings.skin) ? S.settings.skin : 'teal';
 function applySkin() {
   const ics = ICSTYLES.some(x => x[0] === S.settings.iconStyle) && S.settings.iconStyle !== 'duo' ? S.settings.iconStyle : '';
   if (ics) document.documentElement.dataset.icons = ics; else delete document.documentElement.dataset.icons;
-  const sk = SKINS.some(x => x[0] === S.settings.skin) && S.settings.skin !== 'ledger' ? S.settings.skin : '';
-  if ((document.documentElement.dataset.skin || '') !== sk) {
-    if (sk) document.documentElement.dataset.skin = sk; else delete document.documentElement.dataset.skin;
+  const sk = skinKey();
+  if (document.documentElement.dataset.skin !== sk) {
+    document.documentElement.dataset.skin = sk;
+    try { localStorage.setItem('rm_skin', sk); } catch (e) { }
     if (A && A.setBackground) { try { A.setBackground(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()); } catch (e) { } }
   }
+  const iconKey = S.settings.iconFollow === false ? 'teal' : sk;
+  if (A && A.setAppIcon && S.iconSent !== iconKey) { S.iconSent = iconKey; try { A.setAppIcon(iconKey); } catch (e) { } }
 }
 const CUR = () => 'MYR';
 const money = c => CUR() + ' ' + fmt(c);
@@ -730,19 +742,44 @@ function stripAt(ev) {
   const r = strip.getBoundingClientRect(), i = Math.floor((ev.clientX - r.left) / (geo.bw + geo.gap));
   return i >= 0 && i < geo.days ? i : -1;
 }
-strip.addEventListener('pointermove', ev => {
-  const i = stripAt(ev), tip = $('#tip');
-  if (i < 0) { tip.classList.remove('on'); return; }
+// Mouse: hover shows the day, click jumps to it. Finger: tap (or slide along) shows the day; tap the same day again to jump to it.
+let tipDay = -1, tipTimer = 0;
+function showTip(i, touch) {
+  const tip = $('#tip');
+  if (i < 0) { tip.classList.remove('on'); tipDay = -1; return; }
   const [y, m] = S.ym, d = new Date(y, m, i + 1);
-  tip.textContent = (m + 1) + '月' + (i + 1) + '日 ' + WD[d.getDay()] + ' · ' + money(geo.per[i]);
-  tip.style.left = Math.min(Math.max(70, i * (geo.bw + geo.gap) + geo.bw / 2), strip.clientWidth - 70) + 'px';
-  tip.classList.add('on');
-});
-strip.addEventListener('pointerleave', () => $('#tip').classList.remove('on'));
-strip.addEventListener('click', ev => {
-  const i = stripAt(ev); if (i < 0) return;
+  tip.textContent = (m + 1) + '月' + (i + 1) + '日 ' + WD[d.getDay()] + ' · ' + money(geo.per[i]) + (touch && geo.per[i] ? ' ›' : '');
+  tip.style.left = Math.min(Math.max(80, i * (geo.bw + geo.gap) + geo.bw / 2), strip.clientWidth - 80) + 'px';
+  tip.classList.add('on'); tipDay = i;
+  clearTimeout(tipTimer);
+  if (touch) tipTimer = setTimeout(() => { tip.classList.remove('on'); tipDay = -1; }, 3000);
+}
+function jumpToDay(i) {
   const el = document.getElementById('d-' + S.ym[0] + '-' + (S.ym[1] + 1) + '-' + (i + 1));
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+let stripTouch = null;
+strip.addEventListener('pointerdown', ev => {
+  if (ev.pointerType === 'mouse') return;
+  const i = stripAt(ev); stripTouch = { i, again: i >= 0 && i === tipDay, moved: false };
+  if (i >= 0 && i !== tipDay) showTip(i, true);
+});
+strip.addEventListener('pointermove', ev => {
+  if (ev.pointerType === 'mouse') { showTip(stripAt(ev), false); return; }
+  if (!stripTouch) return;
+  const i = stripAt(ev);
+  if (i >= 0 && i !== tipDay) { stripTouch.moved = true; showTip(i, true); }
+});
+strip.addEventListener('pointerup', ev => {
+  if (ev.pointerType === 'mouse' || !stripTouch) return;
+  const t = stripTouch; stripTouch = null;
+  if (t.again && !t.moved && geo && geo.per[t.i]) { showTip(-1); jumpToDay(t.i); }
+});
+strip.addEventListener('pointercancel', () => { stripTouch = null; });
+strip.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') showTip(-1); });
+strip.addEventListener('click', ev => {
+  if (ev.pointerType && ev.pointerType !== 'mouse') return;
+  const i = stripAt(ev); if (i >= 0) jumpToDay(i);
 });
 
 // ---------- list ----------
@@ -877,7 +914,7 @@ function renderMore() {
       '<div class="btns"><button class="btn" data-act="upd">检查更新</button>' + (S.upd && S.upd.state === 'ready' ? '<button class="btn solid" data-act="updInstall">安装新版本</button>' : '') + '</div>');
     h += card('语音识别语言', '<div class="field"><select class="inpt" id="vlang">' + [['zh-CN', '普通话'], ['yue-Hant-HK', '粤语'], ['en-MY', 'English'], ['ms-MY', 'Bahasa Melayu']].map(([v, l]) => '<option value="' + v + '"' + (S.settings.voiceLang === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>');
   }
-  const skNow = SKINS.find(x => x[0] === (S.settings.skin || 'ledger')) || SKINS[0], icNow = ICSTYLES.find(x => x[0] === (S.settings.iconStyle || 'duo')) || ICSTYLES[0];
+  const skNow = SKINS.find(x => x[0] === skinKey()) || SKINS[0], icNow = ICSTYLES.find(x => x[0] === (S.settings.iconStyle || 'duo')) || ICSTYLES[0];
   h += '<button class="card navrow" id="openLook"><span class="sw" style="background:' + skNow[3] + '"></span><span class="nv"><b>外观</b><small>' + skNow[1] + ' · ' + icNow[1] + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
   const withBud = P.OUT.filter(c => catBud(c.k));
   h += card('分类预算', (withBud.length ? '<p>记账时会提醒还剩多少，超了马上告诉你。点一下可以修改。</p>' + withBud.map(c => { const B = catBud(c.k), sp = catSpent(c.k, [new Date().getFullYear(), new Date().getMonth()]); return '<button class="crow" data-ce="' + c.k + '">' + badge(c.k) + '<span>' + esc(cat(c.k).n) + '</span><span class="num">' + (sp > B ? '超出 ' + fmt(sp - B) : '剩 ' + fmt(B - sp)) + ' / ' + fmt(B) + '</span></button>'; }).join('') : '<p>还没有设分类预算。给常超支的分类（比如餐饮、购物）设一个，记账时就会提醒你还剩多少。</p>') +
@@ -1032,8 +1069,8 @@ $('#pgBack').onclick = closePage;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#page').hidden && !$('#sheet').classList.contains('on')) closePage(); });
 const PREV = ['food', 'transport', 'shopping', 'fun'];
 function lookHTML() {
-  const cur = S.settings.skin || 'ledger', ics = S.settings.iconStyle || 'duo';
-  let h = '<p class="lede">主题会同时改变页面和图标的颜色。</p><div class="skt-grid">' + SKINS.map(([k, n, d]) =>
+  const cur = skinKey(), ics = S.settings.iconStyle || 'duo';
+  let h = '<p class="lede">主题会同时改变页面和图标的颜色。</p>' + (A && A.setAppIcon ? '<label class="tog look-tog"><input type="checkbox" id="icFollow"' + (S.settings.iconFollow !== false ? ' checked' : '') + '>手机桌面上的 App 图标也跟着换颜色</label><p class="look-note">退出 App 后桌面图标才会换。小米等手机可能要等几秒，图标也可能被挪到桌面最后一页。</p>' : '') + '<div class="skt-grid">' + SKINS.map(([k, n, d]) =>
     '<button class="skt" data-sk="' + k + '" aria-pressed="' + (cur === k) + '"><span class="mk"><span class="mhero"><small>12月支出</small><b>MYR 1,286.50</b></span><span class="mrow">' + PREV.map(c => badge(c)).join('') + '</span></span><span class="nm">' + n + (cur === k ? '<i class="tick" aria-hidden="true">✓</i>' : '') + '</span><small>' + d + '</small></button>').join('') + '</div>';
   h += '<h3 class="pgsec">图标风格</h3><div class="icl" role="radiogroup" aria-label="图标风格">' + ICSTYLES.map(([k, n, d]) =>
     '<button class="icrow" role="radio" data-ics="' + k + '" aria-checked="' + (ics === k) + '"><span class="tx"><b>' + n + '</b><small>' + d + '</small></span><span class="icsp" data-ics="' + k + '">' +
@@ -1044,6 +1081,7 @@ function openLook() {
   const wire = () => {
     $('#pgBody').querySelectorAll('.skt').forEach(b => b.onclick = () => { S.settings.skin = b.dataset.sk; saveSettings(); refreshLook(); });
     $('#pgBody').querySelectorAll('.icrow').forEach(b => b.onclick = () => { S.settings.iconStyle = b.dataset.ics; saveSettings(); refreshLook(); });
+    if ($('#icFollow')) $('#icFollow').onchange = e => { S.settings.iconFollow = e.target.checked; saveSettings(); toast(e.target.checked ? '退出 App 后，桌面图标会换成这个主题的颜色' : '桌面图标会换回原来的青色'); };
   };
   const refreshLook = () => { const y = $('#page').scrollTop; $('#pgBody').innerHTML = lookHTML(); wire(); $('#page').scrollTop = y; };
   openPage('外观', lookHTML(), wire);
@@ -1162,7 +1200,7 @@ function openOwes() {
 function receiptCanvas(key) {
   const items = allTx().filter(t => dkey(t.t) === key).sort((a, b) => a.t - b.t);
   const d = new Date(items.length ? items[0].t : Date.now());
-  const sk = !!document.documentElement.dataset.skin, cs = getComputedStyle(document.documentElement), V = k => cs.getPropertyValue(k).trim();
+  const sk = !!document.documentElement.dataset.skin && document.documentElement.dataset.skin !== 'ledger', cs = getComputedStyle(document.documentElement), V = k => cs.getPropertyValue(k).trim();
   const W = 360, LH = 26, H = 304 + Math.max(1, items.length) * LH, sc = 2;
   const cv = document.createElement('canvas'); cv.width = W * sc; cv.height = H * sc;
   const g = cv.getContext('2d'); g.scale(sc, sc);

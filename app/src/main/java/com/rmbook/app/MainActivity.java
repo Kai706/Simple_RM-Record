@@ -383,6 +383,33 @@ public class MainActivity extends Activity {
         }
     }
 
+    private static final String[] ICON_KEYS = {"teal", "ledger", "sheep", "macaron", "shark", "mono", "mint", "glass"};
+
+    private void applyAppIcon() {
+        android.content.SharedPreferences p = getSharedPreferences("cfg", MODE_PRIVATE);
+        String want = p.getString("icon_want", null), now = p.getString("icon_now", "teal");
+        if (want == null || want.equals(now)) return;
+        boolean known = false;
+        for (String k : ICON_KEYS) if (k.equals(want)) known = true;
+        if (!known) return;
+        PackageManager pm = getPackageManager();
+        try {
+            // turn the new one on first, so there is never a moment without an icon
+            pm.setComponentEnabledSetting(new ComponentName(this, getPackageName() + ".Ic_" + want),
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+            for (String k : ICON_KEYS) if (!k.equals(want))
+                pm.setComponentEnabledSetting(new ComponentName(this, getPackageName() + ".Ic_" + k),
+                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+            p.edit().putString("icon_now", want).apply();
+        } catch (Exception ignored) { }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        applyAppIcon();
+    }
+
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] results) {
         super.onRequestPermissionsResult(req, perms, results);
@@ -776,6 +803,8 @@ public class MainActivity extends Activity {
             } catch (JSONException e) { return "{}"; }
         }
         @JavascriptInterface public void setReminder(boolean on, int h, int m) { Reminder.set(MainActivity.this, on, h, m); }
+        /** Home-screen icon to match the theme. Switched when the app goes to the background, so the screen you are on is not disturbed. */
+        @JavascriptInterface public void setAppIcon(String key) { getSharedPreferences("cfg", MODE_PRIVATE).edit().putString("icon_want", key).apply(); }
         @JavascriptInterface public int testReminder() { return Reminder.check(MainActivity.this, true); }
         @JavascriptInterface
         public void askPostNotif() {
