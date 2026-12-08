@@ -9,7 +9,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 
 /**
  * Keeps the app's process running with a small, silent notification, so that closing the app
@@ -18,6 +20,22 @@ import android.os.IBinder;
 public class KeepAlive extends Service {
     private static final String CHANNEL = "keep_alive";
     private static final int ID = 3001;
+    private static final long CHECK_EVERY = 10 * 60 * 1000L;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    /** Every 10 minutes: if the phone has silently dropped the notification reader, bind it again and catch up. */
+    private final Runnable watchdog = new Runnable() {
+        @Override
+        public void run() {
+            try {
+                if (Store.notifEnabled(KeepAlive.this)) {
+                    if (!TxnListener.isLive()) TxnListener.forceRebind(KeepAlive.this);
+                    else TxnListener.rescan();
+                }
+            } catch (Exception ignored) { }
+            handler.postDelayed(this, CHECK_EVERY);
+        }
+    };
 
     static boolean wanted(Context c) {
         return c.getSharedPreferences("cfg", Context.MODE_PRIVATE).getBoolean("keep_alive", true);
@@ -65,6 +83,8 @@ public class KeepAlive extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
+        handler.removeCallbacks(watchdog);
+        handler.postDelayed(watchdog, 15000);
         return START_STICKY;
     }
 
@@ -73,6 +93,12 @@ public class KeepAlive extends Service {
         // the app was swiped away: make sure we keep running
         start(this);
         super.onTaskRemoved(rootIntent);
+    }
+
+    @Override
+    public void onDestroy() {
+        handler.removeCallbacks(watchdog);
+        super.onDestroy();
     }
 
     @Override

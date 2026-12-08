@@ -7,7 +7,7 @@
 
   // ---------- categories ----------
   const OUT = [
-    { k: 'food', n: '餐饮', c: '餐', kw: ['餐', '饭', '宵夜', '夜宵', '下午茶', '吃', '咖啡', '奶茶', '饮料', '喝', '茶', '面条', '面包', '拉面', '炒面', '云吞面', '板面', '米粉', '粿条', '粥', '包子', '点心', '外卖', '火锅', '烧烤', '肉骨茶', '鸡饭', '煮炒', '甜品', '蛋糕', '星巴克', '麦当劳', '肯德基', '必胜客', '瑞幸', '蜜雪', 'kopi', 'teh', 'nasi', 'mee', 'roti', 'mamak', 'makan', 'minum', 'food', 'restaurant', 'restoran', 'cafe', 'café', 'coffee', 'starbucks', 'zus', 'tealive', 'chagee', 'mixue', 'bask bear', 'kenangan', 'luckin', 'mcd', 'mcdonald', 'kfc', 'burger', 'pizza', 'domino', 'subway', 'texas chicken', 'marrybrown', 'secret recipe', 'oldtown', 'papparich', 'sushi', 'bakery', 'grabfood', 'grab food', 'foodpanda', 'shopeefood', 'lunch', 'dinner', 'breakfast', 'supper', 'drink', 'dim sum', 'tapau', 'bubble tea', 'boba', 'dessert', 'cake'] },
+    { k: 'food', n: '餐饮', c: '餐', kw: ['餐', '饭', '宵夜', '夜宵', '下午茶', '吃', '咖啡', '奶茶', '饮料', '喝', '茶', '面条', '面包', '拉面', '炒面', '云吞面', '板面', '米粉', '粿条', '粥', '包子', '点心', '外卖', '火锅', '烧烤', '肉骨茶', '鸡饭', '煮炒', '甜品', '蛋糕', '星巴克', '麦当劳', '肯德基', '必胜客', '瑞幸', '蜜雪', 'kopi', 'kopitiam', 'teh', 'nasi', 'mee', 'roti', 'mamak', 'makan', 'minum', 'food', 'restaurant', 'restoran', 'cafe', 'café', 'coffee', 'starbucks', 'zus', 'tealive', 'chagee', 'mixue', 'bask bear', 'kenangan', 'luckin', 'mcd', 'mcdonald', 'kfc', 'burger', 'pizza', 'domino', 'subway', 'texas chicken', 'marrybrown', 'secret recipe', 'oldtown', 'papparich', 'sushi', 'bakery', 'grabfood', 'grab food', 'foodpanda', 'shopeefood', 'lunch', 'dinner', 'breakfast', 'supper', 'drink', 'dim sum', 'tapau', 'bubble tea', 'boba', 'dessert', 'cake'] },
     { k: 'grocery', n: '超市日用', c: '日', kw: ['runcit', 'minimarket', 'pasar', '超市', '买菜', '菜市', '巴刹', '水果', '日用', '纸巾', '洗衣', '99 speedmart', 'speedmart', 'lotus', 'tesco', 'aeon', 'giant', 'mydin', 'jaya grocer', 'village grocer', 'econsave', 'nsk', 'family mart', 'familymart', '7-eleven', '7eleven', '7 eleven', 'kk mart', 'kk super', 'cs grocer', 'hero market', 'grabmart', 'pasar', 'grocer', 'supermarket'] },
     { k: 'bills', n: '账单缴费', c: '账', kw: ['电费', '水费', '网费', '话费', '电话费', '手机费', '月费', '订阅', '保险', '门牌税', '地税', 'tnb', 'tenaga', 'unifi', 'maxis', 'celcom', 'digi', 'u mobile', 'umobile', 'yes 5g', 'hotlink', 'xpax', 'tonewow', 'redone', 'astro', 'indah water', 'air selangor', 'water bill', 'bill', 'jompay', 'netflix', 'spotify', 'youtube premium', 'disney', 'icloud', 'google one', 'subscription', 'insurance', 'takaful', 'prudential', 'great eastern', 'aia', 'allianz', 'etiqa', 'cukai', 'assessment', 'quit rent', 'postpaid', 'prepaid'] },
     { k: 'health', n: '医疗', c: '医', kw: ['药', '医', '诊所', '看病', '牙', '体检', '保健', '维他命', 'clinic', 'klinik', 'hospital', 'pharmacy', 'farmasi', 'doctor', 'dental', 'dentist', 'caring', 'watsons', 'guardian', 'aa pharmacy', 'big pharmacy', 'alpro', 'medical', 'ubat', 'vitamin'] },
@@ -290,7 +290,9 @@
     const app = String(opts.app || '');
     const internal = RELOAD.test(low) && (WALLET.test(low) || WALLET.test(app)) && !TELCO.test(low);
     const merchant = findMerchant(s, type);
-    let cat = guessCategory(merchant + ' ' + low, type);
+    // the shop name decides first; words like "DuitNow" in the notice only count when the name says nothing
+    let cat = guessCategory(merchant, type);
+    if (/^other/.test(cat)) cat = guessCategory(merchant + ' ' + low, type);
     if (internal) cat = type === 'in' ? 'transfer_in' : 'transfer';
     // A transfer to someone: a person stays 转账 even if the name looks like a keyword (TEH…);
     // a stall or shop that takes money by transfer (NASI LEMAK…, …ENTERPRISE) is guessed from its name.

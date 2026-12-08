@@ -808,6 +808,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void setAppIcon(String key) { getSharedPreferences("cfg", MODE_PRIVATE).edit().putString("icon_want", key).apply(); }
         @JavascriptInterface public boolean keepAlive() { return KeepAlive.wanted(MainActivity.this); }
         @JavascriptInterface public void setKeepAlive(boolean on) { KeepAlive.set(MainActivity.this, on); }
+        @JavascriptInterface public boolean listenerAlive() { return TxnListener.isLive(); }
+        @JavascriptInterface public void rescanNotifs() { TxnListener.rescan(); }
         @JavascriptInterface public String listenerDiag() { return Diag.report(MainActivity.this); }
         @JavascriptInterface public int testReminder() { return Reminder.check(MainActivity.this, true); }
         @JavascriptInterface
@@ -824,19 +826,7 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void rebind() {
-            // Switching the listener component off and on makes the system bind it again — this also works after an
-            // app update, when some phones (Xiaomi) leave it unbound while settings still say "已开启".
-            ComponentName cn = new ComponentName(MainActivity.this, TxnListener.class);
-            PackageManager pm = getPackageManager();
-            try {
-                pm.setComponentEnabledSetting(cn, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
-                pm.setComponentEnabledSetting(cn, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
-            } catch (Exception ignored) { }
-            if (Build.VERSION.SDK_INT >= 24) {
-                try { NotificationListenerService.requestRebind(cn); } catch (Exception ignored) { }
-            }
-        }
+        public void rebind() { TxnListener.forceRebind(MainActivity.this); }
 
         /** Puts a sample TNG notification in the queue, to check the parsing without a real payment. */
         @JavascriptInterface

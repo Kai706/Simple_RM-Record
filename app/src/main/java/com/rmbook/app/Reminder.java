@@ -40,7 +40,11 @@ public class Reminder extends BroadcastReceiver {
             try { check(c, false); } catch (Exception ignored) { }
         }
         schedule(c); // ACTION, BOOT_COMPLETED, MY_PACKAGE_REPLACED, TIME_SET, TIMEZONE_CHANGED
-        if ("android.intent.action.BOOT_COMPLETED".equals(a) || "android.intent.action.MY_PACKAGE_REPLACED".equals(a)) KeepAlive.start(c);
+        if ("android.intent.action.BOOT_COMPLETED".equals(a) || "android.intent.action.MY_PACKAGE_REPLACED".equals(a)) {
+            KeepAlive.start(c);
+            // after an update some phones leave the notification reader unbound — bind it again straight away
+            if ("android.intent.action.MY_PACKAGE_REPLACED".equals(a) && Store.notifEnabled(c)) TxnListener.forceRebind(c);
+        }
     }
 
     // ---------- settings (kept in SharedPreferences so this works without opening the app) ----------

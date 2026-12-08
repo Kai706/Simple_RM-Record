@@ -126,6 +126,33 @@ final class Store {
         return s;
     }
 
+    // ---------- notifications already queued (so a later scan does not queue them again) ----------
+    private static final int SEEN_MAX = 400;
+
+    static synchronized boolean wasSeen(Context c, String id) {
+        return c.getSharedPreferences("seen", Context.MODE_PRIVATE).getString("ids", "").contains("\n" + id + "\n");
+    }
+
+    static synchronized void markSeen(Context c, String id) {
+        android.content.SharedPreferences p = c.getSharedPreferences("seen", Context.MODE_PRIVATE);
+        String all = p.getString("ids", "\n");
+        if (all.contains("\n" + id + "\n")) return;
+        all = all + id + "\n";
+        String[] parts = all.split("\n");
+        if (parts.length > SEEN_MAX) {
+            StringBuilder b = new StringBuilder("\n");
+            for (int i = parts.length - SEEN_MAX; i < parts.length; i++) if (!parts[i].isEmpty()) b.append(parts[i]).append('\n');
+            all = b.toString();
+        }
+        p.edit().putString("ids", all).apply();
+    }
+
+    /** Has the user given this app notification access (in the phone's settings)? */
+    static boolean notifEnabled(Context c) {
+        String flat = android.provider.Settings.Secure.getString(c.getContentResolver(), "enabled_notification_listeners");
+        return flat != null && flat.contains(c.getPackageName());
+    }
+
     static String appLabel(Context c, String pkg) {
         try {
             PackageManager pm = c.getPackageManager();

@@ -1729,6 +1729,7 @@ function processNotifs() {
     else {
       const r = P.parseNotice(title, text, { app });
       if (r.skip) res = '跳过：' + r.skip;
+      else if (allRaw().some(x => x.src === 'notify' && x.t === time && x.amt === r.amt)) res = '已经记过，跳过';
       else {
         const t = rules({ id: newId(), amt: r.amt, type: r.type, cat: r.cat, note: r.note, t: time, src: 'notify', app, raw: (title ? title + ' · ' : '') + text, internal: r.internal });
         // a transfer to/from a name you have not sorted yet waits in 待确认, so you can tell 朋友 from 店家 once
@@ -1811,7 +1812,8 @@ function ago(t) { const m = Math.round((Date.now() - t) / 60000); return m < 1 ?
 function diagLine() {
   const d = readDiag(); if (!A.listenerDiag) return '';
   const last = d.lastTime ? '最近一次收到通知是 ' + ago(d.lastTime) + (d.lastApp ? '（' + esc(d.lastApp) + '）' : '') : '还没收到过任何通知';
-  if (d.connected === true) return '监听运行中，' + last + '。';
+  const alive = A.listenerAlive ? A.listenerAlive() : d.connected === true;
+  if (alive) return '监听运行中，' + last + '。';
   if (d.connected === false && d.disconnectedAt) return '<span class="no">监听已断开</span>（' + ago(d.disconnectedAt) + '），点「重新连接」。';
   return '<span class="no">监听还没被系统启动</span>，点「重新连接」。还不行的话，打开这个 App 的「自启动」，再重启手机。';
 }
@@ -1888,7 +1890,7 @@ function setupNative() {
     S.updAt = Date.now();
     setTimeout(() => { try { A.checkUpdate(false); } catch (e) { } }, delay);
   };
-  const keepListening = () => { try { if (A.isNotifEnabled() && readDiag().connected !== true && !S.rebound) { S.rebound = true; A.rebind(); setTimeout(() => { S.rebound = false; if (S.tab === 'more') renderMore(); }, 4000); } } catch (e) { } };
+  const keepListening = () => { try { if (!A.isNotifEnabled()) return; if (A.listenerAlive && !A.listenerAlive()) { if (!S.rebound) { S.rebound = true; A.rebind(); setTimeout(() => { S.rebound = false; if (S.tab === 'more') renderMore(); }, 4000); } } else if (A.rescanNotifs) A.rescanNotifs(); } catch (e) { } };
   autoCheck(4000); keepListening();
   window.__openTab = name => { if (['list', 'inbox', 'stats', 'more'].includes(name)) { closeSheet(); selectTab(name); } };
   syncRemind();
